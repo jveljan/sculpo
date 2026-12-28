@@ -20,7 +20,13 @@ In Claude Code:
 claude mcp add --transport http sculpo https://sculpo--demos.pronubis.space/mcp
 ```
 
-The scene is drawn inside the chat only by apps that support MCP Apps. Others can still write and check scenes.
+In Gemini CLI:
+
+```
+gemini mcp add --transport http sculpo https://sculpo--demos.pronubis.space/mcp
+```
+
+The scene plays inside the chat in apps that support MCP Apps. In other apps, your AI gives you a link that opens the scene in your browser. The scene is written in the link itself, so opening it stores nothing.
 
 ## What it offers
 

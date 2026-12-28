@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A Sculpo scene</title>
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="site.css">
+<style>
+body{margin:0;height:100dvh;overflow:hidden}
+sculpo-scene{position:fixed;inset:0;aspect-ratio:auto}
+#bar{position:fixed;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#bar>*{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:0;border-radius:22px;font:16px/1.2 system-ui,sans-serif;color:#fff;background:#000b;text-decoration:none;cursor:pointer}
+#bar>[hidden]{display:none}
+#bar>:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+</style>
+</head>
+<body>
+<sculpo-scene wheel></sculpo-scene>
+<div id="bar"><button id="play" type="button" hidden>Pause</button><a href="docs.html?page=mcp">Make your own with your AI</a><a href="./">Sculpo</a></div>
+<script type="module" src="play.js"></script>
+</body>
+</html>

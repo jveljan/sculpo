@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { inflateRawSync } = require('node:zlib');
 const { answerMcp, homeOf, PAGE } = require('../lib/mcp');
 const { createVisits, kindOf } = require('../lib/visits');
 
@@ -36,7 +37,9 @@ test('sculpo_show names every mistake, and accepts a correct scene in few words'
   assert.equal(call('sculpo_show', { title: 'x', scene: { ...SCENE, things: [{ id: 'handle' }] } }).isError, true);
   const good = call('sculpo_show', { title: 'Ball', scene: SCENE });
   assert.equal(good.isError, undefined);
-  assert.ok(JSON.stringify(good).length < 300);
+  const [link, packed] = /https:\S+#(\S+)$/.exec(good.content[0].text) ?? [];
+  assert.ok(link?.startsWith(`${HOME}/site/play.html#`));
+  assert.deepEqual(JSON.parse(inflateRawSync(Buffer.from(String(packed), 'base64url')).toString()), SCENE, 'the link holds the scene');
 });
 
 test('sculpo_guide holds the language, and its example is a correct scene', () => {

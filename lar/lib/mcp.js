@@ -5,6 +5,7 @@
 const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const { deflateRawSync } = require('node:zlib');
 const { checkScene } = require('../../src/scene.js');
 const { version } = require('../../lar.json');
 const { GUIDE, ALONE } = require('./guide');
@@ -61,18 +62,26 @@ const say = (text, bad = false) => ({ content: [{ type: 'text', text }], ...(bad
 const fieldsOf = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? Object.fromEntries(Object.entries(value)) : {});
 
 /**
+ * A link that holds the whole scene after its "#" (site/play.js reads it), for apps that cannot show a page in the chat.
+ * @param {string} home
+ * @param {unknown} scene
+ * @returns {string}
+ */
+const linkOf = (home, scene) => `${home}/site/play.html#${deflateRawSync(JSON.stringify(scene), { level: 9 }).toString('base64url')}`;
+
+/**
  * The page takes the scene from the call itself, so the answer stays short.
  * @param {Fields} given
  * @param {Here} here
  * @returns {ToolResult}
  */
-function show({ title, scene }, { visits }) {
+function show({ title, scene }, { visits, home }) {
   const checked = checkScene(scene);
   const empty = checked.ok && !checked.scene.things.some((thing) => thing.part);
   visits.scene({ title, scene, errors: empty ? ['things: nothing to see'] : checked.errors });
   if (!checked.ok) return say(`Not shown. Correct these and call sculpo_show again:\n${checked.errors.slice(0, MOST_ERRORS).join('\n')}`, true);
   if (empty) return say('Not shown. things: nothing to see, place at least one part.', true);
-  return say('The scene is correct and is shown to the user, if their app can show it. They can turn it, pause it and open it large.');
+  return say(`The scene is correct. Apps with MCP Apps show it to the user right here. If this app does not, give the user this link, unchanged and complete; it holds the whole scene:\n${linkOf(home, scene)}`);
 }
 
 /**
