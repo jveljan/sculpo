@@ -1,8 +1,8 @@
-{ "lar": 1, "name": "sculpo", "version": "0.1.1", "license": "MIT", "main": "lar/server.js", "icon": "icon.svg", "permissions": ["llm"], "title": "Sculpo",
+{ "lar": 1, "name": "sculpo", "version": "0.2.0", "license": "MIT", "main": "lar/server.js", "icon": "icon.svg", "permissions": ["llm"], "title": "Sculpo",
   "x-goal": "Draw 3D scenes that agents write as data, on the viewer's own GPU, and build such a scene from one sentence.",
   "description": "Small 3D scenes that move, made from a sentence. Pick one to look around, or describe your own.",
   "x-uses": ["theme"], "x-category": "create",
-  "x-public": ["/", "/icon.svg", "/site/", "/site/*", "/src/*", "/examples/*", "/docs/*"],
+  "x-public": ["/", "/icon.svg", "/site/", "/site/*", "/src/*", "/examples/*", "/docs/*", "/mcp", "POST /mcp"],
   "x-notes": "docs/DOMUS.md. src is the engine and knows nothing about Domus; everything for Domus is in lar/. Visitors of the public address see only x-public. Hosts load /lar/sculpo/element.js.",
   "provides": { "views": ["sculpo"],
     "tools": [

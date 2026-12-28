@@ -1,5 +1,10 @@
 # Changes
 
+## 0.2.0
+
+- A public MCP server at `/mcp`: add it to your own AI, and it shows the scenes it writes inside the chat (docs/MCP.md), or gives a link that holds the whole scene.
+- A page for the owner with what visitors make and say: numbers, scenes of the last 30 days, and feedback.
+
 ## 0.1.0
 
 First version.

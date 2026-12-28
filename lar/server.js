@@ -10,6 +10,8 @@ const lar = require('../lar.json');
 const { createStore } = require('./lib/store');
 const { createMakes } = require('./lib/makes');
 const { createShelf } = require('./lib/shelf');
+const { answerMcp, homeOf } = require('./lib/mcp');
+const { createVisits } = require('./lib/visits');
 const { briefOf, wayOf, createAsk, createHandlers, listen, post } = require('./lib/tools');
 
 const { PORT, BOX_URL, PKG_TOKEN, HOME } = process.env;
@@ -19,6 +21,7 @@ const box = { url: String(BOX_URL), token: String(PKG_TOKEN), name: lar.name };
 const home = HOME || path.join(ROOT, 'data');
 const store = createStore(home);
 const makes = createMakes({ store, shelf: createShelf(home), ask: createAsk(box) });
+const visits = createVisits(home);
 const handlers = createHandlers({ box, store, makes });
 const ready = { tools: false }; // set once the tool stream is open (healthz)
 /** @type {Record<string, string>} */
@@ -92,6 +95,18 @@ function routeScene(request, response, { id, live }) {
 }
 
 /**
+ * The public MCP server at /mcp (lib/mcp.js).
+ * @param {http.IncomingMessage} request
+ * @param {http.ServerResponse} response
+ * @returns {Promise<void>}
+ */
+async function routeMcp(request, response) {
+  if (request.method !== 'POST') { response.writeHead(405, { allow: 'POST', 'content-type': 'text/plain; charset=utf-8' }).end('This address is for AI apps. Add it to yours as a remote MCP server.'); return; }
+  const { status, body } = answerMcp(await readBody(request), { home: homeOf(request.headers), visits, asked: request.headers['mcp-protocol-version']?.toString() });
+  if (body) send(response, status, body); else response.writeHead(status).end();
+}
+
+/**
  * @param {http.IncomingMessage} request
  * @param {http.ServerResponse} response
  * @returns {Promise<void>}
@@ -104,12 +119,17 @@ async function route(request, response) {
   if (key === 'GET /api/examples') { send(response, 200, { examples: fs.readdirSync(path.join(ROOT, 'examples')).map((name) => path.basename(name, '.json')) }); return; }
   if (key === 'POST /api/make') { const { brief, way } = await readBody(request); send(response, 202, { id: makes.start(briefOf(brief), wayOf(way)).id }); return; }
   if (key === 'POST /api/show') { send(response, 200, handlers[`${lar.name}.show`](await readBody(request))); return; }
+  if (pathname === '/mcp') { await routeMcp(request, response); return; }
+  if (/^\/(api\/visits|visitors)/.test(pathname) && !request.headers['x-user']) { send(response, 404, { error: 'not found' }); return; } // only for people of the box, whatever x-public says
+  if (key === 'GET /api/visits') { send(response, 200, visits.read()); return; }
+  const [, seen] = /^GET \/api\/visits\/([0-9a-f]{16})$/.exec(key) ?? [];
+  if (seen) { const found = visits.find(seen); send(response, found ? 200 : 404, found ?? { error: 'no such scene' }); return; }
   const [, id, live] = /^\/api\/scenes\/([0-9a-f]{16})(\/live)?$/.exec(pathname) ?? [];
   if (id) { routeScene(request, response, { id, live: Boolean(live) }); return; }
   if (key === 'GET /' && !request.headers['x-user']) { response.writeHead(302, { location: 'site/', 'cache-control': 'no-store' }).end(); return; } // the core sets x-user; without it this is a visitor of the published address
   const file = request.method === 'GET' ? fileFor(pathname) : null;
   if (!file) { send(response, 404, { error: 'not found' }); return; }
-  response.writeHead(200, { 'content-type': TYPES[path.extname(file)], 'cache-control': 'no-cache' }).end(/^\/site\/([a-z]+\.html)?$/.test(pathname) ? fs.readFileSync(file, 'utf8').replace('</head>', THEME) : fs.readFileSync(file));
+  response.writeHead(200, { 'content-type': TYPES[path.extname(file)], 'cache-control': 'no-cache', ...(/^\/(src|site)\//.test(pathname) ? { 'access-control-allow-origin': '*' } : {}) }).end(/^\/site\/([a-z]+\.html)?$/.test(pathname) ? fs.readFileSync(file, 'utf8').replace('</head>', THEME) : fs.readFileSync(file));
 }
 
 const server = http.createServer((request, response) => {
