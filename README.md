@@ -2,6 +2,8 @@
 
 Sculpo draws small moving 3D scenes in the browser from a short piece of JSON. *Sculpo* is Latin for "I carve".
 
+**[See it live](https://sculpo--demos.pronubis.space/site/)**: play the scenes, turn them, and change their text. There is nothing to install.
+
 ![Six scenes: a ferris wheel at night, a teapot with a cup, a bicycle, an octopus, a temple, a chess game](site/pictures/six.jpg)
 
 ## What it is about
@@ -27,7 +29,9 @@ This is version 0.1. The language may still change.
 
 ## Try it
 
-You need Node 22 or later and a browser with WebGL2.
+The quickest way is the [live site](https://sculpo--demos.pronubis.space/site/). Its [language guide](https://sculpo--demos.pronubis.space/site/docs.html?page=language) has examples you can change.
+
+To run the same pages on your computer, you need Node 22 or later and a browser with WebGL2.
 
 ```sh
 npm start
