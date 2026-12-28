@@ -9,3 +9,4 @@
 - `lar/lib/pipeline.js` gets its model call as the argument `ask`, so tests run without a model.
 - `x-public` in lar.json is what strangers can reach. Never add `/api` or the lab to it.
 - Every JSON block in the documents is checked by a test and can be opened on the site.
+- `server.json` is the entry in the MCP registry. Its version must be that of package.json. The workflow "MCP registry" sends it, only when a person starts it.

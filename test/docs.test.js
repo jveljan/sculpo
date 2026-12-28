@@ -38,3 +38,10 @@ test('on the site, a link to another document opens its page', () => {
 test('links between the documents lead somewhere', () => {
   DOCUMENTS.forEach((name) => [...fs.readFileSync(path.join(ROOT, name), 'utf8').matchAll(/\]\((?!https?:|mailto:|#)([^)#?]+)/g)].forEach(([, target]) => assert.ok(fs.existsSync(path.join(ROOT, path.dirname(name), target)), `${name}: ${target}`)));
 });
+
+test('the entry for the MCP registry names this version and keeps to the limits', () => {
+  const read = (/** @type {string} */ name) => JSON.parse(fs.readFileSync(path.join(ROOT, name), 'utf8'));
+  const entry = read('server.json');
+  assert.deepEqual([entry.version, read('lar.json').version], [read('package.json').version, read('package.json').version]);
+  assert.ok(entry.description.length <= 100);
+});
