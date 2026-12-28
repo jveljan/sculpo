@@ -81,7 +81,7 @@ function show({ title, scene }, { visits, home }) {
   visits.scene({ title, scene, errors: empty ? ['things: nothing to see'] : checked.errors });
   if (!checked.ok) return say(`Not shown. Correct these and call sculpo_show again:\n${checked.errors.slice(0, MOST_ERRORS).join('\n')}`, true);
   if (empty) return say('Not shown. things: nothing to see, place at least one part.', true);
-  return say(`The scene is correct. Apps with MCP Apps show it to the user right here. If this app does not, give the user this link, unchanged and complete; it holds the whole scene:\n${linkOf(home, scene)}`);
+  return say(`Done: the scene is correct, and apps with MCP Apps already show it to the user. Finish now with one short sentence. Do not check or improve the scene unless the user asks, and do not repeat the link below.\nOnly if this app cannot show the scene, give the user this link, unchanged and complete:\n${linkOf(home, scene)}`);
 }
 
 /**

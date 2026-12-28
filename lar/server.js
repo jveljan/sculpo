@@ -26,6 +26,7 @@ const handlers = createHandlers({ box, store, makes });
 const ready = { tools: false }; // set once the tool stream is open (healthz)
 /** @type {Record<string, string>} */
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.css': 'text/css; charset=utf-8', '.jpg': 'image/jpeg', '.md': 'text/plain; charset=utf-8' };
+const CARD = '/site/pictures/card.jpg'; // the picture of a shared link; it needs the full address, which only the server knows
 const THEME = '<link rel="stylesheet" href="/lar/theme/theme.css"><script src="/lar/theme/live.js"></script></head>'; // x-uses theme: the public pages follow the box too
 
 /**
@@ -129,7 +130,7 @@ async function route(request, response) {
   if (key === 'GET /' && !request.headers['x-user']) { response.writeHead(302, { location: 'site/', 'cache-control': 'no-store' }).end(); return; } // the core sets x-user; without it this is a visitor of the published address
   const file = request.method === 'GET' ? fileFor(pathname) : null;
   if (!file) { send(response, 404, { error: 'not found' }); return; }
-  response.writeHead(200, { 'content-type': TYPES[path.extname(file)], 'cache-control': 'no-cache', ...(/^\/(src|site)\//.test(pathname) ? { 'access-control-allow-origin': '*' } : {}) }).end(/^\/site\/([a-z]+\.html)?$/.test(pathname) ? fs.readFileSync(file, 'utf8').replace('</head>', THEME) : fs.readFileSync(file));
+  response.writeHead(200, { 'content-type': TYPES[path.extname(file)], 'cache-control': 'no-cache', ...(/^\/(src|site)\//.test(pathname) ? { 'access-control-allow-origin': '*' } : {}) }).end(/^\/site\/([a-z]+\.html)?$/.test(pathname) ? fs.readFileSync(file, 'utf8').replace('</head>', () => `<meta property="og:image" content="${homeOf(request.headers)}${CARD}">${THEME}`) : fs.readFileSync(file));
 }
 
 const server = http.createServer((request, response) => {

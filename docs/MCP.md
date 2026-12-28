@@ -44,7 +44,7 @@ Sculpo never sees your chat. It keeps this, on the server you connect to, so tha
 - **The title and the scene, for 30 days.** Leave private things out of both.
 - **Feedback, for 180 days,** only when you send it: with the button on the scene, or through your AI.
 
-It keeps no names, no accounts and no internet addresses, so nobody can tell which scenes are yours. Nothing of this is shown in public.
+Sculpo itself stores no names, no accounts and no internet addresses with this, and shows nothing of it in public. The web server in front of it keeps ordinary logs with internet addresses for a short time. [Privacy](PRIVACY.md) says it in full for our public address.
 
 ## How it works
 

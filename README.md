@@ -25,7 +25,17 @@ This repository holds three things:
 - **Mistakes have an address.** The checker answers `parts.mug[1].size: cylinder needs [radius, height], got [1]`, so a model can repair its own answer.
 - **A new scene starts at once.** Scenes are numbers in a texture. The shaders are compiled once per page, not once per scene.
 
-This is version 0.1. The language may still change.
+The project is young, so the language may still change.
+
+## Make a scene with your own AI
+
+Sculpo is also a public MCP server, without a login. Add this address to Claude as a custom connector, or to another AI app:
+
+```
+https://sculpo--demos.pronubis.space/mcp
+```
+
+Then ask: "Use Sculpo to show me a robot drinking coffee." Your AI writes the scene, and it plays in the chat. [More about it](docs/MCP.md), and [what we keep](docs/PRIVACY.md).
 
 ## Try it
 

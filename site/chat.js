@@ -13,7 +13,7 @@ const [form, said] = ['#form', '#said'].map((name) => find(document, name, HTMLE
 const text = find(document, '#text', HTMLTextAreaElement);
 /** @type {Map<number, (result: Fields | null) => void>} */
 const waiting = new Map();
-const state = { asked: 0, title: '' };
+const state = { asked: 0, title: '', closes: false }; // closes = the app has its own way out of the large view
 
 /**
  * @param {Fields} message
@@ -44,6 +44,7 @@ function follow({ displayMode, availableDisplayModes } = {}) {
   if (!displayMode) return;
   document.body.classList.toggle('large', displayMode === 'fullscreen');
   large.textContent = displayMode === 'fullscreen' ? 'Close' : 'Open large';
+  large.style.display = displayMode === 'fullscreen' && state.closes ? 'none' : '';
 }
 
 /**
@@ -112,6 +113,7 @@ about.addEventListener('click', () => { ask('ui/open-link', { url: new URL('./',
 
 view.say('The scene is being written.');
 ask('ui/initialize', { protocolVersion: VERSION, appInfo: { name: 'sculpo', version: '1' }, appCapabilities: { availableDisplayModes: MODES } }).then((app) => {
+  state.closes = /claude/i.test(String(app?.hostInfo?.name));
   follow(app?.hostContext);
   tell.hidden = !app?.hostCapabilities?.serverTools; // without it, feedback goes through the AI
   post({ method: 'ui/notifications/initialized', params: {} });
