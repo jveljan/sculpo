@@ -1,6 +1,6 @@
 # Sculpo
 
-3D scenes as data, drawn on the viewer's GPU. Read docs/HOW-IT-WORKS.md for the engine and the agents, docs/LANGUAGE.md for the scene language, docs/DOMUS.md for the Lar, docs/MCP.md for the public MCP server.
+3D scenes as data, drawn on the viewer's GPU. Read docs/HOW-IT-WORKS.md for the engine and the agents, docs/LANGUAGE.md for the scene language, docs/DOMUS.md for the Lar, docs/MCP.md for the public MCP server. When something new is stored, docs/PRIVACY.md and docs/MCP.md must say so.
 
 - `src` = the engine. It imports only itself and knows nothing about Domus or agents (a test guards that). After a change: `npm test`, and `npm run types`.
 - A new shape needs: a size row in `SHAPES`, its box in `src/pack.js`, its distance in `src/shaders.js` and `src/distance.js`, a row in docs/LANGUAGE.md, a test.

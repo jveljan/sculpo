@@ -2,16 +2,27 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sculpo: small 3D scenes, written as text</title>
 <meta name="description" content="Moving 3D scenes written as JSON and drawn on your GPU. See the building helpers, change a scene, and compare what several language models built.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sculpo"><meta property="og:title" content="Sculpo: small 3D scenes, written as text"><meta property="og:description" content="Ask your own AI for a small moving 3D scene. It writes the scene as text, and your graphics card draws it."><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.svg"><link rel="stylesheet" href="site.css">
 </head><body>
-<nav aria-label="Sculpo"><a class="mark" href="./" aria-current="page">Sculpo</a><a href="docs.html?page=language">Language</a><a href="docs.html?page=how">How it works</a><a href="docs.html?page=domus">In Domus</a><a href="https://github.com/jveljan/sculpo">Source</a></nav>
+<nav aria-label="Sculpo"><a class="mark" href="./" aria-current="page">Sculpo</a><a href="docs.html?page=language">Language</a><a href="docs.html?page=how">How it works</a><a href="docs.html?page=mcp">Your own AI</a><a href="docs.html?page=domus">In Domus</a><a href="https://github.com/jveljan/sculpo">Source</a></nav>
 <header>
   <h1>Small 3D scenes, written as text</h1>
-  <p>Every scene below is a short list of simple shapes. Your graphics card draws it while you watch. Press Play, then drag to look around.</p>
+  <p>Every scene below is a short list of simple shapes. Your graphics card draws it while you watch. Press Play, then drag to look around. Or <a href="#ai">ask your own AI for a scene</a>.</p>
   <div class="stage" id="stage"><canvas aria-label="The chosen scene in 3D. Drag to look around." role="img"></canvas><img alt=""><button type="button" class="play">Play</button></div>
   <div class="picks" id="picks" role="group" aria-label="Scene"></div>
 </header>
 <main>
+  <section id="ai">
+    <h2>Make one with your own AI</h2>
+    <p>Sculpo is an MCP server. Add this address to Claude or another AI app, without a login, and ask for a scene. Your AI writes it, and it plays in the chat.</p>
+    <div class="copy"><code id="address">https://sculpo--demos.pronubis.space/mcp</code><button type="button" id="copy">Copy</button></div>
+    <p><b>Claude:</b> add it as a <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">custom connector</a>. This also works on the free plan.</p>
+    <p><b>Claude Code:</b> <code>claude mcp add --transport http sculpo https://sculpo--demos.pronubis.space/mcp</code></p>
+    <p><b>Gemini CLI:</b> <code>gemini mcp add --transport http sculpo https://sculpo--demos.pronubis.space/mcp</code></p>
+    <p>Then ask: “Use Sculpo to show me a robot drinking coffee.”</p>
+    <p class="soft">Apps that cannot show a scene in the chat give you a link that opens it here. Scenes are kept for 30 days so that we can improve Sculpo: <a href="docs.html?page=privacy">what we keep</a>.</p>
+  </section>
   <section>
     <h2 id="name"></h2>
     <p id="count"></p>
@@ -47,5 +58,6 @@
     <p>Or <a href="docs.html?page=domus">install it in Domus</a>, where agents build a scene from one sentence. The code is on <a href="https://github.com/jveljan/sculpo">GitHub</a>.</p>
   </section>
 </main>
+<footer>MIT license · <a href="docs.html?page=privacy">Privacy</a> · <a href="https://github.com/jveljan/sculpo">Source</a></footer>
 <script type="module" src="page.js"></script>
 </body></html>

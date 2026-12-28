@@ -71,8 +71,8 @@ function createVisits(home, now = () => new Date()) {
     fs.appendFileSync(file, line);
     return true;
   };
-  const rows = (/** @type {string} */ name) => fs.readFileSync(path.join(folder, name), 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line)).reverse();
-  const newest = (/** @type {string} */ kind) => filesOf(kind).reduce((/** @type {any[]} */ found, name) => (found.length < LISTED ? [...found, ...rows(name)].slice(0, LISTED) : found), []);
+  const linesOf = (/** @type {string} */ name) => fs.readFileSync(path.join(folder, name), 'utf8').split('\n').filter(Boolean).reverse(); // newest first
+  const newest = (/** @type {string} */ kind) => filesOf(kind).reduce((/** @type {any[]} */ found, name) => (found.length < LISTED ? [...found, ...linesOf(name).slice(0, LISTED - found.length).map((line) => JSON.parse(line))] : found), []);
   clean();
   setInterval(clean, DAY_MS / 4).unref(); // also on days without visitors
   return {
@@ -83,7 +83,13 @@ function createVisits(home, now = () => new Date()) {
     },
     feedback: ({ title, text }) => keep('feedback', { at: now().toISOString(), title: wordsOf(title, 120), text }),
     read: () => ({ days: days.slice(-30).reverse(), feedback: newest('feedback'), scenes: newest('scenes').map(({ scene: _, ...row }) => row) }),
-    find: (id) => filesOf('scenes').flatMap(rows).find((row) => row.id === id) ?? null,
+    find: (id) => {
+      for (const name of filesOf('scenes')) { // one day at a time: a month can be 600 MB
+        const line = linesOf(name).find((one) => one.startsWith(`{"id":"${id}"`));
+        if (line) return JSON.parse(line);
+      }
+      return null;
+    },
   };
 }
 

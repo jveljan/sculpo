@@ -47,6 +47,7 @@ test('pages, tools and saved scenes', NEEDS, async (t) => {
   const site = await req(port, 'GET', '/lar/sculpo/site/', HERE);
   assert.ok(site.body.indexOf('site.css') < site.body.indexOf('/lar/theme/theme.css') && site.body.indexOf('/lar/theme/theme.css') < site.body.indexOf('/lar/theme/live.js'));
   assert.equal((await req(port, 'GET', '/lar/sculpo/site/pictures/octopus.jpg', HERE)).status, 200);
+  assert.match(site.body, /property="og:image" content="https?:\/\/[^"]+\/site\/pictures\/card\.jpg"/);
   assert.equal(await direct('/'), 302, 'a visitor without a user goes to the public pages');
   assert.deepEqual(await Promise.all(['/site/docs.html', '/docs/LANGUAGE.md', '/site/site.css', '/icon.svg'].map(direct)), [200, 200, 200, 200]);
 

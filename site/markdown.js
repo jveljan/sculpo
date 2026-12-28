@@ -45,6 +45,20 @@ export const piecesOf = (text) => text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\
 /** @param {string} title @returns {string} what a link to this heading ends with */
 export const anchorOf = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+/** The documents that are pages of the site: docs.html?page=<key>. @type {Record<string, string>} */
+export const PAGES = { language: 'LANGUAGE', how: 'HOW-IT-WORKS', mcp: 'MCP', domus: 'DOMUS', privacy: 'PRIVACY' };
+
+/**
+ * Where a link in a document leads on the site: another document becomes its page.
+ * @param {string} address
+ * @returns {string}
+ */
+export function addressOf(address) {
+  const [, name, rest = ''] = /^(?:docs\/)?([A-Z-]+)\.md(#.*)?$/.exec(address) ?? [];
+  const key = Object.keys(PAGES).find((one) => PAGES[one] === name);
+  return key ? `docs.html?page=${key}${rest}` : address;
+}
+
 /**
  * @param {string} tag
  * @param {string} text
@@ -55,7 +69,7 @@ function line(tag, text) {
   made.append(...piecesOf(text).map(({ kind, text: words, address = '' }) => {
     if (kind === 'text') return words;
     const piece = Object.assign(document.createElement(kind === 'link' ? 'a' : kind), { textContent: words });
-    if (/^(https:|#|\?|[a-z./]+)/.test(address)) piece.setAttribute('href', address);
+    if (/^(https:|#|\?|[a-z./]+)/.test(addressOf(address))) piece.setAttribute('href', addressOf(address));
     return piece;
   }));
   return made;

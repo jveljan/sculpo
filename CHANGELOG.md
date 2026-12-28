@@ -1,5 +1,13 @@
 # Changes
 
+## 0.3.0
+
+- The front page shows how to use Sculpo in your own AI.
+- A privacy page. It corrects an earlier text: the web server in front of Sculpo does log internet addresses for a short time.
+- Shared links have a picture.
+- Links between the documents work on the site.
+- Opening a kept scene reads one day at a time, so a busy month cannot fill the memory.
+
 ## 0.2.1
 
 - MCP: the answer says clearly that the scene is done, so the AI does not go on working on it.

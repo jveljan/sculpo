@@ -5,10 +5,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { checkScene, SHAPES } from '../src/scene.js';
 import { sceneFrom } from '../site/alone.js';
-import { parse, piecesOf } from '../site/markdown.js';
+import { addressOf, parse, piecesOf } from '../site/markdown.js';
 
 const ROOT = path.join(import.meta.dirname, '..');
-const DOCUMENTS = ['README.md', 'docs/LANGUAGE.md', 'docs/HOW-IT-WORKS.md', 'docs/MCP.md', 'docs/DOMUS.md'];
+const DOCUMENTS = ['README.md', 'docs/LANGUAGE.md', 'docs/HOW-IT-WORKS.md', 'docs/MCP.md', 'docs/DOMUS.md', 'docs/PRIVACY.md'];
 
 test('every JSON block in the documents is correct', () => {
   const blocks = DOCUMENTS.flatMap((name) => [...fs.readFileSync(path.join(ROOT, name), 'utf8').matchAll(/```json\r?\n([\s\S]*?)```/g)].map(([, text]) => ({ name, text })));
@@ -31,6 +31,10 @@ test('the page reads the documents: nothing is left as raw marks', () => {
   });
 });
 
+test('on the site, a link to another document opens its page', () => {
+  assert.deepEqual(['PRIVACY.md', 'docs/MCP.md#add-it', 'https://x.example/A.md'].map(addressOf), ['docs.html?page=privacy', 'docs.html?page=mcp#add-it', 'https://x.example/A.md']);
+});
+
 test('links between the documents lead somewhere', () => {
-  DOCUMENTS.forEach((name) => [...fs.readFileSync(path.join(ROOT, name), 'utf8').matchAll(/\]\((?!https?:|#)([^)#?]+)/g)].forEach(([, target]) => assert.ok(fs.existsSync(path.join(ROOT, path.dirname(name), target)), `${name}: ${target}`)));
+  DOCUMENTS.forEach((name) => [...fs.readFileSync(path.join(ROOT, name), 'utf8').matchAll(/\]\((?!https?:|mailto:|#)([^)#?]+)/g)].forEach(([, target]) => assert.ok(fs.existsSync(path.join(ROOT, path.dirname(name), target)), `${name}: ${target}`)));
 });

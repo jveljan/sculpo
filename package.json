@@ -1,6 +1,6 @@
 {
   "name": "sculpo",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Small moving 3D scenes written as JSON and drawn on the GPU as distance fields. Plain JavaScript, WebGL2, no dependencies.",
   "keywords": ["sdf", "signed-distance-field", "raymarching", "webgl2", "3d", "scene", "json", "agents"],
   "license": "MIT",

@@ -62,6 +62,10 @@ picks.append(...Object.entries(SCENES).map(([name, label]) => {
   return button;
 }));
 source.addEventListener('input', followText);
+const [address, copy] = [find(document, '#address', HTMLElement), find(document, '#copy', HTMLButtonElement)];
+copy.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(address.textContent ?? ''); copy.textContent = 'Copied'; } catch { getSelection()?.selectAllChildren(address); copy.textContent = 'Selected'; } // the browser does not let us copy
+});
 find(document, '#helpers', HTMLElement).append(...HELPERS.map(({ key, name, what, part }) => {
   const [row, words] = [make('article', '', 'helper'), make('div')];
   const spaced = (/** @type {object} */ entry) => JSON.stringify(entry).replaceAll('":', '": ').replaceAll(',"', ', "');

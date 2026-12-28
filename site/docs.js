@@ -1,11 +1,9 @@
-// The documents as pages (?page=language, how, mcp or domus). An example in JSON can be changed and looked at. There is one stage,
+// The documents as pages (?page=language, how, mcp, domus or privacy). An example in JSON can be changed and looked at. There is one stage,
 // which moves to the example that is shown, so the page never holds more than one WebGL canvas.
 import { sceneFrom } from './alone.js';
-import { draw, parse } from './markdown.js';
+import { PAGES, draw, parse } from './markdown.js';
 import { createStage, find } from './stage.js';
 
-/** @type {Record<string, string>} */
-const PAGES = { language: 'LANGUAGE', how: 'HOW-IT-WORKS', mcp: 'MCP', domus: 'DOMUS' };
 const wanted = new URLSearchParams(location.search).get('page') ?? '';
 const chosen = Object.hasOwn(PAGES, wanted) ? wanted : 'language';
 const page = find(document, '#page', HTMLElement);
