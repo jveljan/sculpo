@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jveljan/sculpo",
+  "title": "Sculpo",
+  "description": "Your AI writes small moving 3D scenes, and they play in the chat. No login.",
+  "version": "0.3.0",
+  "websiteUrl": "https://sculpo--demos.pronubis.space/site/",
+  "repository": { "url": "https://github.com/jveljan/sculpo", "source": "github" },
+  "icons": [{ "src": "https://sculpo--demos.pronubis.space/icon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }],
+  "remotes": [{ "type": "streamable-http", "url": "https://sculpo--demos.pronubis.space/mcp" }]
+}

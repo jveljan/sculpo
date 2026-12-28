@@ -1,0 +1,29 @@
+# Puts server.json in the official MCP registry. It never runs by itself: press "Run workflow" on the Actions page.
+# GitHub vouches for the account (OIDC), so there is no secret. The tool is checked against its signature first.
+name: MCP registry
+on: workflow_dispatch
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: v1.8.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Get mcp-publisher and check its signature
+        run: |
+          set -euo pipefail
+          file=mcp-publisher_linux_amd64.tar.gz
+          from="https://github.com/modelcontextprotocol/registry/releases/download/${VERSION}"
+          curl --fail --location --silent --show-error --output "$file" "$from/$file"
+          curl --fail --location --silent --show-error --output "$file.sigstore.json" "$from/$file.sigstore.json"
+          cosign verify-blob --bundle "$file.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" "$file"
+          tar xzf "$file" mcp-publisher
+      - run: ./mcp-publisher validate
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish
