@@ -1,4 +1,4 @@
-export class SdfScene extends HTMLElement {
+export class SculpoScene extends HTMLElement {
     static observedAttributes: string[];
     /** @type {string[]} mistakes in the last scene that was set */
     errors: string[];

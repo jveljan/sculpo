@@ -1,0 +1,19 @@
+{ "lar": 1, "name": "sculpo", "version": "0.1.0", "license": "MIT", "main": "lar/server.js", "icon": "icon.svg", "permissions": ["llm"], "title": "Sculpo",
+  "x-goal": "Draw 3D scenes that agents write as data, on the viewer's own GPU, and build such a scene from one sentence.",
+  "description": "Small 3D scenes that move, made from a sentence. Pick one to look around, or describe your own.",
+  "x-uses": ["theme"], "x-category": "create",
+  "x-public": ["/", "/icon.svg", "/site/", "/site/*", "/src/*", "/examples/*", "/docs/*"],
+  "x-notes": "docs/DOMUS.md. src is the engine and knows nothing about Domus; everything for Domus is in lar/. Visitors of the public address see only x-public. Hosts load /lar/sculpo/element.js.",
+  "provides": { "views": ["sculpo"],
+    "tools": [
+      { "name": "sculpo.make", "kind": "write", "description": "Make a moving 3D scene from a description. Returns {id, url, state:\"building\"} at once; the scene fills in at url while its agents work (usually about a minute). Ask sculpo.status for the end. Use this unless you want to write the scene data yourself.",
+        "schema": { "type": "object", "required": ["brief"], "properties": { "brief": { "type": "string", "minLength": 3, "maxLength": 2000, "description": "What to show and what should happen in it" }, "way": { "type": "string", "enum": ["fixed", "run", "free"], "description": "How to make it (a test): fixed = the usual agents (default), run = the same work by the run engine, free = the planner chooses its own agents" } } } },
+      { "name": "sculpo.status", "kind": "read", "description": "How far a scene is: {id, title, state: building|ready|failed, url, steps:[{role, name, state, ms, note}]}.",
+        "schema": { "type": "object", "required": ["id"], "properties": { "id": { "type": "string", "maxLength": 40 } } } },
+      { "name": "sculpo.guide", "kind": "read", "description": "Read this before writing scene data yourself: the scene language with its shapes, helpers, fields and an example.",
+        "schema": { "type": "object", "properties": {} } },
+      { "name": "sculpo.check", "kind": "read", "description": "Check scene data without storing it. Returns {ok, errors}; each error names its place, for example parts.mug[1].size.",
+        "schema": { "type": "object", "required": ["scene"], "properties": { "scene": { "type": "object", "description": "Scene {light?, materials, parts, things, camera?, cues?}" } } } },
+      { "name": "sculpo.show", "kind": "write", "description": "Check scene data you wrote and store it as a scene the user can open. Returns {id, title, url}; refused with errors when the check fails.",
+        "schema": { "type": "object", "required": ["scene"], "properties": { "scene": { "type": "object", "description": "Scene {light?, materials, parts, things, camera?, cues?}" }, "title": { "type": "string", "maxLength": 120 } } } }
+    ] } }

@@ -1,5 +1,5 @@
 {
-  "name": "sdf-scenes",
+  "name": "sculpo",
   "version": "0.1.0",
   "description": "Small moving 3D scenes written as JSON and drawn on the GPU as distance fields. Plain JavaScript, WebGL2, no dependencies.",
   "keywords": ["sdf", "signed-distance-field", "raymarching", "webgl2", "3d", "scene", "json", "agents"],
@@ -15,7 +15,8 @@
   },
   "sideEffects": ["./src/element.js"],
   "files": ["src", "types", "examples", "docs"],
-  "engines": { "node": ">=22" },
+  "repository": { "type": "git", "url": "git+https://github.com/jveljan/sculpo.git" },
+  "engines": { "node": ">=22.13" },
   "scripts": {
     "start": "node scripts/serve.js",
     "test": "node --test",

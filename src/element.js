@@ -1,4 +1,4 @@
-// <sdf-scene src="scene.json"></sdf-scene>: a 3D scene in any page. Load this file with <script type="module">.
+// <sculpo-scene src="scene.json"></sculpo-scene>: a 3D scene in any page. Load this file with <script type="module">.
 //   element.scene = {...}   scene data; one with mistakes leaves the last good picture, see element.errors
 // Attribute "wheel": the wheel zooms (leave it off in a page that scrolls). Attribute "paused": starts without moving.
 import { checkScene } from './scene.js';
@@ -6,7 +6,7 @@ import { createPlayer } from './player.js';
 
 const STYLE = ':host{display:block;position:relative;aspect-ratio:16/10;min-height:0}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;border-radius:inherit}:host([wheel]) canvas{touch-action:none}p{position:absolute;inset:0;margin:0;display:grid;place-items:center;padding:16px;text-align:center;font:14px/1.4 system-ui,sans-serif;pointer-events:none}p:empty{display:none}';
 
-export class SdfScene extends HTMLElement {
+export class SculpoScene extends HTMLElement {
   static observedAttributes = ['src'];
 
   /** @type {string[]} mistakes in the last scene that was set */
@@ -82,4 +82,4 @@ export class SdfScene extends HTMLElement {
   }
 }
 
-if (!customElements.get('sdf-scene')) customElements.define('sdf-scene', SdfScene);
+if (!customElements.get('sculpo-scene')) customElements.define('sculpo-scene', SculpoScene);

@@ -1,6 +1,6 @@
-# sdf-scenes
+# Sculpo
 
-Small moving 3D scenes, written as JSON and drawn on the viewer's GPU.
+Small moving 3D scenes, written as JSON and drawn on the viewer's GPU. *Sculpo* is Latin for "I carve".
 
 ![Six scenes: a ferris wheel at night, a teapot with a cup, a bicycle, an octopus, a temple, a chess game](site/pictures/six.jpg)
 
@@ -19,7 +19,13 @@ You need Node 22 or later and a browser with WebGL2.
 npm start
 ```
 
-Then open http://localhost:4173/site/. It shows the scenes, the helpers, and a comparison of scenes that several language models built.
+Then open http://localhost:4173/site/. It shows the scenes, the helpers, a comparison of scenes that several language models built, and the documents with examples you can change.
+
+## Read about it
+
+- [The scene language](docs/LANGUAGE.md): every field, with examples.
+- [How it works](docs/HOW-IT-WORKS.md): how a picture is drawn, and how agents build a scene from one sentence.
+- [Sculpo in Domus](docs/DOMUS.md): install it as an app in Domus, and give it a public address.
 
 ## Use it in a page
 
@@ -27,13 +33,13 @@ Copy the `src` folder next to your page, or import it from the package.
 
 ```html
 <script type="module" src="./src/element.js"></script>
-<sdf-scene src="./examples/octopus.json"></sdf-scene>
+<sculpo-scene src="./examples/octopus.json"></sculpo-scene>
 ```
 
 Or with a canvas of your own:
 
 ```js
-import { checkScene, createPlayer } from 'sdf-scenes';
+import { checkScene, createPlayer } from 'sculpo';
 
 const { ok, scene, errors } = checkScene(raw);
 if (!ok) throw new Error(errors.join('\n'));
@@ -61,15 +67,7 @@ player.show(scene);
 
 Besides the simple solids there are helpers: `from`/`to`, `stand`, `repeat`, `tube`, `turned`, `outline`, `group` and `paint`. [docs/LANGUAGE.md](docs/LANGUAGE.md) explains all of them. It is also the text to give to a language model.
 
-## How it draws
-
-Every solid is a signed distance field: a formula that says how far a point is from its surface. Many renderers put the whole scene into one long formula and compile a shader for it. Here:
-
-1. The solids of every part are rows in one texture.
-2. Every thing is one box on the GPU. The pixels of that box walk through the formula of that part only, so the cost follows the pixels it covers.
-3. The same boxes seen from the sun make the shadows.
-4. A repeated solid is looked at only through its two nearest copies.
-5. While something moves, the picture gets as many pixels as the GPU can finish in time. When everything stands still, 48 slightly shifted pictures are averaged, and then drawing stops.
+## Speed
 
 Time for one picture at 1280 × 960 on a laptop with a Qualcomm Adreno X1-45:
 
@@ -97,7 +95,7 @@ That GPU needs 17 ms or less for smooth motion, so these scenes play with fewer 
 npm test
 ```
 
-The tests need no browser. The folder `types` is made from the comments in `src`; `npm run types` checks the source and writes it again (it downloads TypeScript with npx). The files in `src` import only each other, and a test keeps it that way. The distance formulas exist twice, in `src/shaders.js` for the GPU and in `src/distance.js` for the CPU, so change both.
+The tests need no browser. The folder `types` is made from the comments in `src`; `npm run types` checks the source and writes it again (it downloads TypeScript with npx). The files in `src` import only each other, and a test keeps it that way. Everything for Domus is in `lar`. The distance formulas exist twice, in `src/shaders.js` for the GPU and in `src/distance.js` for the CPU, so change both.
 
 ## License
 

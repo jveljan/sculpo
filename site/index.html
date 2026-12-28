@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Small 3D scenes, written as text</title>
+<title>Sculpo: small 3D scenes, written as text</title>
 <meta name="description" content="Moving 3D scenes written as JSON and drawn on your GPU. See the building helpers, change a scene, and compare what several language models built.">
-<link rel="stylesheet" href="site.css">
+<link rel="icon" href="../icon.svg"><link rel="stylesheet" href="site.css">
 </head><body>
+<nav aria-label="Sculpo"><a class="mark" href="./" aria-current="page">Sculpo</a><a href="docs.html?page=language">Language</a><a href="docs.html?page=how">How it works</a><a href="docs.html?page=domus">In Domus</a><a href="https://github.com/jveljan/sculpo">Source</a></nav>
 <header>
   <h1>Small 3D scenes, written as text</h1>
   <p>Every scene below is a short list of simple shapes. Your graphics card draws it while you watch. Press Play, then drag to look around.</p>
@@ -14,7 +15,7 @@
   <section>
     <h2 id="name"></h2>
     <p id="count"></p>
-    <p class="soft">Change a number or a color. The picture follows, and mistakes are named with their place.</p>
+    <p class="soft">Change a number or a color. The picture follows, and mistakes are named with their place. The <a href="docs.html?page=language">language guide</a> explains every field.</p>
     <textarea id="source" spellcheck="false" aria-label="The scene as JSON" aria-describedby="notes"></textarea>
     <pre id="notes" role="status"></pre>
   </section>
@@ -25,7 +26,7 @@
   </section>
   <section id="compare">
     <h2>What language models built</h2>
-    <p>Five sentences, each given to five teams of agents. One agent plans, others build the parts, one directs. In a fixed team the roles are given. With “own team” the planner decides which agents it needs. The scenes are shown as the agents made them, apart from three sizes named under the table.</p>
+    <p>Five sentences, each given to five teams of agents. One agent plans, others build the parts, one directs. In a fixed team the roles are given. With “own team” the planner decides which agents it needs (<a href="docs.html?page=how">how it works</a>). The scenes are shown as the agents made them, apart from three sizes named under the table.</p>
     <div class="picks words" id="topics" role="group" aria-label="Sentence"></div>
     <p id="brief"></p>
     <div class="results" id="results" role="group" aria-label="Team"></div>
@@ -36,6 +37,14 @@
     <h3>All five sentences together</h3>
     <div class="wide"><table id="totals"></table></div>
     <p class="soft">One run each, on 27 December 2026, so small differences mean nothing. These runs used the language before it had the helpers. Three parts by Opus 5.6 are shown at the size it planned, because an engine fault, fixed since, had resized them. Cost is the tokens each model reported times its list price. The five DeepSeek own-team scenes come from a second round: in the first round one of the five failed, and then the instructions and the time limit were changed. The Haiku and Sonnet flower is a second try too.</p>
+  </section>
+  <section id="use">
+    <h2>Use it</h2>
+    <p>Sculpo is free to use under the MIT license, has no dependencies and needs no build step. <code>sculpo</code> is Latin for “I carve”.</p>
+    <p>Put a scene in your own page:</p>
+    <pre>&lt;script type="module" src="./src/element.js"&gt;&lt;/script&gt;
+&lt;sculpo-scene src="./examples/octopus.json"&gt;&lt;/sculpo-scene&gt;</pre>
+    <p>Or <a href="docs.html?page=domus">install it in Domus</a>, where agents build a scene from one sentence. The code is on <a href="https://github.com/jveljan/sculpo">GitHub</a>.</p>
   </section>
 </main>
 <script type="module" src="page.js"></script>

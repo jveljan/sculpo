@@ -1,6 +1,5 @@
 // The comparison: five sentences, five teams, and what every agent made. The runs are saved data (compare.json).
-import { checkScene } from '../src/scene.js';
-import { solidBox } from '../src/field.js';
+import { partAlone } from './alone.js';
 import { createStage, find } from './stage.js';
 
 /** @typedef {{name: string, ms: number, tokens: number, state: string}} Made */
@@ -45,19 +44,6 @@ function workerRow({ name, model, about, again, made }, make, alone) {
   }));
   row.append(make('h3', `${name}, ${model}`), ...(about ? [make('p', about, 'soft')] : []), ...(again ? [make('p', 'Used again from an earlier scene.', 'soft')] : []), buttons);
   return row;
-}
-
-/**
- * One part of a run alone, seen from a distance that fits its size.
- * @param {Run['data']} data
- * @param {string} name
- * @returns {object}
- */
-function partAlone({ materials, parts }, name) {
-  const alone = { materials, parts: { [name]: parts[name] }, things: [{ id: 'part', part: name }] };
-  const { middle, half } = solidBox(checkScene(alone).scene.parts[name]);
-  const lift = Math.max(0, half[1] - middle[1]); // a wheel is built around its middle; stand it on the ground
-  return { ...alone, things: [{ id: 'part', part: name, at: [0, lift, 0] }], camera: { look: [middle[0], middle[1] + lift, middle[2]], orbit: 28, tilt: 14, distance: Math.max(0.6, Math.hypot(...half) * 4), fov: 34 } };
 }
 
 /**

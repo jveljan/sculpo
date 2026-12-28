@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg">
+<title>Domus · Sculpo</title>
+<script>/* whoever frames a page owns its title; ?embed=1 = only the picture */
+if(/[?&]embed=1(&|$)/.test(location.search))document.documentElement.classList.add('embed');</script>
+<style>
+/* Colors come from the theme (theme.css); this palette is only the fallback when the theme Lar is down. */
+@layer fallback{:root{color-scheme:light dark;--bg:light-dark(#f6f8fa,#0f1216);--panel:light-dark(#ffffff,#161b22);--line:light-dark(#d0d7de,#2a333e);--text:light-dark(#1f2328,#d7dde4);--muted:light-dark(#59636e,#8b96a3);--accent:light-dark(#1f7a55,#7cc4a4);--bad:light-dark(#c0392b,#e08a8a)}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100dvh;overflow:hidden;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+sculpo-scene{position:fixed;inset:0;aspect-ratio:auto}
+.panel{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px}
+button,select,input,textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 12px}
+button{cursor:pointer}button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#top{left:12px;top:12px;display:flex;gap:8px;max-width:calc(100% - 24px)}#pick{min-width:0;flex:1 1 140px;max-width:320px}#top{flex-wrap:wrap}#about{align-self:center;color:var(--accent);padding:8px;text-underline-offset:3px}
+#make{left:12px;right:12px;bottom:12px;max-width:760px;margin:0 auto;display:flex;gap:8px}#brief{flex:1;min-width:0}#way{max-width:34%}
+@media(max-width:560px){#make{flex-wrap:wrap}#brief{flex-basis:100%}#way{flex:1;max-width:none}}
+#work{left:12px;top:78px;width:min(300px,calc(100% - 24px));max-height:calc(100dvh - 170px);overflow:auto;font-size:13.5px}
+@media(max-width:560px){#work{top:122px;max-height:34vh;overflow:auto}#about{flex-basis:100%;padding:4px 8px}}
+#work h2{font-size:14px;margin:2px 4px 6px}#steps{list-style:none;margin:0;padding:0 4px;color:var(--muted)}
+#steps li{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}#steps button{min-height:0;padding:3px 0;border:0;background:none;color:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px}#steps .who{display:block;margin-top:8px;color:var(--text)}#steps .working{color:var(--text)}#steps .replaced{color:var(--bad)}
+#editor{right:12px;top:12px;bottom:80px;width:min(460px,calc(100% - 24px));display:flex;flex-direction:column;gap:8px}
+#source{flex:1;resize:none;padding:8px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace}
+#notes{margin:0;max-height:30%;overflow:auto;white-space:pre-wrap;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+.embed .panel{display:none!important}.embed body{background:transparent}
+</style>
+<script>/* x-uses theme: /lar/theme/; down = OS scheme */
+(()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='/lar/theme/theme.css';document.head.append(l);})();</script>
+<script>/* x-uses theme: live.js repaints on theme.set; after the theme.css link */
+(()=>{const s=document.createElement('script');s.src='/lar/theme/live.js';document.head.append(s);})();</script>
+</head><body>
+<sculpo-scene id="stage" wheel></sculpo-scene>
+<div id="top" class="panel"><select id="pick" aria-label="Scene"></select><button id="play" type="button">Pause</button><button id="edit" type="button" aria-expanded="false">Edit</button><a id="about" href="site/">About and docs</a></div>
+<section id="work" class="panel" aria-label="How the scene is made" hidden><h2 id="work-title" role="status"></h2><button id="whole" type="button" hidden>Show the whole scene</button><ul id="steps"></ul></section>
+<section id="editor" class="panel" aria-label="Scene data" hidden><textarea id="source" spellcheck="false" aria-label="Scene as JSON"></textarea><pre id="notes" role="status"></pre><button id="keep" type="button">Save as a new scene</button></section>
+<form id="make" class="panel"><input id="brief" required minlength="3" maxlength="2000" autocomplete="off" aria-label="Describe a scene" placeholder="A lighthouse at night, its lamp turning"><select id="way" aria-label="Who makes it"><option value="fixed">Fixed team</option><option value="run">Same, as a run</option><option value="free">Own team</option></select><button id="go">Make scene</button></form>
+<script type="module" src="page.js"></script>
+</body></html>
