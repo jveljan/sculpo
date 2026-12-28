@@ -1,5 +1,10 @@
 # Changes
 
+## 0.2.1
+
+- MCP: the answer says clearly that the scene is done, so the AI does not go on working on it.
+- MCP: no second Close button in Claude, which has its own.
+
 ## 0.2.0
 
 - A public MCP server at `/mcp`: add it to your own AI, and it shows the scenes it writes inside the chat (docs/MCP.md), or gives a link that holds the whole scene.
