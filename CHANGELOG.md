@@ -4,6 +4,7 @@
 
 - A page for people who want to build Sculpo together, with first tasks (CONTRIBUTING.md), and an invitation on the front page.
 - MCP: the scene in the chat says that it is kept for 30 days.
+- Visitors page: a scene that was refused shows its mistakes and what was sent, not an empty picture or the one before it.
 
 ## 0.3.0
 
