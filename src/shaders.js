@@ -131,9 +131,15 @@ out vec3 vLocal;
 flat out vec4 vPlace; flat out vec4 vRotation; flat out vec3 vMiddle; flat out vec3 vHalf; flat out vec3 vEye; flat out ivec2 vRange;
 vec3 turn(vec4 q, vec3 v) { vec3 t = 2.0 * cross(q.xyz, v); return v + q.w * t + cross(q.xyz, t); }
 vec3 turnBack(vec4 q, vec3 v) { vec3 t = 2.0 * cross(v, q.xyz); return v + q.w * t + cross(t, q.xyz); }
-const int CORNERS[36] = int[36](0,2,1, 1,2,3, 4,5,6, 5,7,6, 0,1,4, 1,5,4, 2,6,3, 3,6,7, 0,4,2, 2,4,6, 1,3,5, 3,7,5);
+// Which of the 8 corners of the cube this vertex is: 6 faces of 2 triangles. Counted, not looked up in a constant table: with a
+// table, Chrome on an Adreno 840 lost every thing as soon as the picture was wider than about 800 pixels.
+int cornerOf(int vertex) {
+  int face = vertex / 6, k = vertex % 6, axis = face >> 1, far = face & 1;
+  int u = k == 1 || k == 4 || k == 5 ? 1 : 0, v = k == 2 || k == 3 || k == 5 ? 1 : 0;
+  return (far << axis) | ((far == 1 ? u : v) << ((axis + 1) % 3)) | ((far == 1 ? v : u) << ((axis + 2) % 3));
+}
 void main() {
-  int corner = CORNERS[gl_VertexID];
+  int corner = cornerOf(gl_VertexID);
   vec3 side = vec3(corner & 1, (corner >> 1) & 1, corner >> 2) * 2.0 - 1.0;
   vLocal = aMiddle.xyz + aHalf.xyz * side;
   vPlace = aPlace; vRotation = aRotation; vMiddle = aMiddle.xyz; vHalf = aHalf.xyz;

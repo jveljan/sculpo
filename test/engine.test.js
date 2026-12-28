@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import * as shaders from '../src/shaders.js';
 import { checkScene } from '../src/scene.js';
 import { momentAt } from '../src/timeline.js';
 import { packScene, unfolded, TEXELS, WIDTH } from '../src/pack.js';
@@ -102,4 +103,8 @@ test('the camera looks at its point: that point lands in the middle of the scree
   const { view } = eyeOf({ look: [1, 2, 3], orbit: 30, tilt: 20, distance: 7, fov: 38 }, 1600, 900);
   const at = [0, 1, 3].map((row) => view[row] * 1 + view[4 + row] * 2 + view[8 + row] * 3 + view[12 + row]);
   assert.ok(Math.abs(at[0]) < 1e-9 && Math.abs(at[1]) < 1e-9 && Math.abs(at[2] - 7) < 1e-9, at.join(' '));
+});
+
+test('the shaders look nothing up in a constant table: Chrome on an Adreno 840 loses every thing in a large picture then', () => {
+  Object.entries(shaders).forEach(([name, source]) => { if (typeof source === 'string') assert.doesNotMatch(source, /const \w+ \w+\[/, name); });
 });
