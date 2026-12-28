@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg">
+<title>Domus · Sculpo visitors</title>
+<style>
+@layer fallback{:root{color-scheme:light dark;--bg:light-dark(#f6f8fa,#0f1216);--panel:light-dark(#ffffff,#161b22);--line:light-dark(#d0d7de,#2a333e);--text:light-dark(#1f2328,#d7dde4);--muted:light-dark(#59636e,#8b96a3);--accent:light-dark(#1f7a55,#7cc4a4)}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0 auto;max-width:860px;padding:16px;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}h1{font-size:22px;margin:8px 0}h2{font-size:17px;margin:28px 0 8px}
+p{margin:4px 0}.quiet{color:var(--muted);font-size:13.5px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+ul{list-style:none;margin:0;padding:0}li{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;white-space:pre-line}
+button{font:inherit;color:var(--accent);background:none;border:0;padding:6px 0;min-height:36px;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+sculpo-scene{border-radius:14px;overflow:hidden;margin:8px 0}
+</style>
+<script>/* x-uses theme: /lar/theme/; down = OS scheme */
+(()=>{const l=document.createElement('link');l.rel='stylesheet';l.href='/lar/theme/theme.css';document.head.append(l);})();</script>
+<script>/* x-uses theme: live.js repaints on theme.set; after the theme.css link */
+(()=>{const s=document.createElement('script');s.src='/lar/theme/live.js';document.head.append(s);})();</script>
+</head><body>
+<a href="./">Back to the lab</a>
+<h1>Visitors</h1>
+<p class="quiet">What people make with Sculpo in their own AI. Only you see this page. Scenes are deleted after 30 days, feedback after 180. Nothing here says who it was.</p>
+<h2>Feedback</h2><ul id="feedback"></ul>
+<h2>Days</h2><table><thead><tr><th>Day</th><th>Shown</th><th>With mistakes</th><th>AI apps</th></tr></thead><tbody id="days"></tbody></table>
+<h2>Most common mistakes</h2><ul id="mistakes"></ul>
+<h2>Latest scenes</h2><sculpo-scene id="stage" hidden></sculpo-scene><p id="notes" class="quiet" role="status"></p><ul id="scenes"></ul>
+<script type="module" src="visitors.js"></script>
+</body></html>

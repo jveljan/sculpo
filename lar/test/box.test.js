@@ -42,6 +42,8 @@ test('pages, tools and saved scenes', NEEDS, async (t) => {
   assert.equal((await req(port, 'GET', '/lar/sculpo/examples/robot.json', HERE)).status, 200);
   const direct = (/** @type {string} */ route) => req(lar.port, 'GET', route).then(({ status }) => status);
   assert.deepEqual(await Promise.all(['/lar.json', '/server.js', '/package.json', '/lar/server.js', '/site/../package.json', '/api/scenes/nope'].map(direct)), [404, 404, 404, 404, 404, 404]);
+  assert.deepEqual(await Promise.all(['/visitors.html', '/api/visits'].map(direct)), [404, 404], 'visitors never see the page about visitors');
+  assert.equal((await req(port, 'GET', '/lar/sculpo/visitors.html', HERE)).status, 200);
   const site = await req(port, 'GET', '/lar/sculpo/site/', HERE);
   assert.ok(site.body.indexOf('site.css') < site.body.indexOf('/lar/theme/theme.css') && site.body.indexOf('/lar/theme/theme.css') < site.body.indexOf('/lar/theme/live.js'));
   assert.equal((await req(port, 'GET', '/lar/sculpo/site/pictures/octopus.jpg', HERE)).status, 200);
@@ -81,8 +83,8 @@ test('sculpo.make answers at once and the scene is ready after its agents', NEED
   assert.deepEqual(status.json.steps.map((/** @type {{role: string, tokens: number}} */ step) => [step.role, step.tokens]), [['planner', 7], ['director', 7], ['builder', 7]]);
 });
 
-test('the manifest asks only for the model, and shows strangers only the engine', () => {
+test('the manifest asks only for the model, and shows strangers only the public pages and the MCP server', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(SCULPO, 'lar.json'), 'utf8'));
   assert.deepEqual(manifest.permissions, ['llm']);
-  assert.ok(manifest['x-public'].every((/** @type {string} */ route) => route === '/' || /^\/(icon\.svg|(site|src|examples|docs)\/\*?)$/.test(route)));
+  assert.ok(manifest['x-public'].every((/** @type {string} */ route) => ['/', '/mcp', 'POST /mcp'].includes(route) || /^\/(icon\.svg|(site|src|examples|docs)\/\*?)$/.test(route)));
 });

@@ -43,6 +43,7 @@ Then open http://localhost:4173/site/. It shows the scenes, the helpers, a compa
 
 - [The scene language](docs/LANGUAGE.md): every field, with examples.
 - [How it works](docs/HOW-IT-WORKS.md): how a picture is drawn, and how agents build a scene from one sentence.
+- [Sculpo in your own AI](docs/MCP.md): add Sculpo to Claude or another AI app as an MCP server, and see the scenes in the chat. It also says what is kept.
 - [Sculpo in Domus](docs/DOMUS.md): install it as an app in Domus, and give it a public address.
 
 ## Use it in a page
