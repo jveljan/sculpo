@@ -8,7 +8,7 @@ import { sceneFrom } from '../site/alone.js';
 import { addressOf, parse, piecesOf } from '../site/markdown.js';
 
 const ROOT = path.join(import.meta.dirname, '..');
-const DOCUMENTS = ['README.md', 'docs/LANGUAGE.md', 'docs/HOW-IT-WORKS.md', 'docs/MCP.md', 'docs/DOMUS.md', 'docs/PRIVACY.md'];
+const DOCUMENTS = ['README.md', 'CONTRIBUTING.md', 'docs/LANGUAGE.md', 'docs/HOW-IT-WORKS.md', 'docs/MCP.md', 'docs/DOMUS.md', 'docs/PRIVACY.md'];
 
 test('every JSON block in the documents is correct', () => {
   const blocks = DOCUMENTS.flatMap((name) => [...fs.readFileSync(path.join(ROOT, name), 'utf8').matchAll(/```json\r?\n([\s\S]*?)```/g)].map(([, text]) => ({ name, text })));

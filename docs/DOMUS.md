@@ -7,7 +7,7 @@ Domus is a self-hosted workspace for people and agents. Its apps are called Lare
 In the console of your Domus:
 
 ```
-lar add git+https://github.com/jveljan/sculpo#v0.3.0 --reason "3D scenes"
+lar add git+https://github.com/jveljan/sculpo#v0.3.1 --reason "3D scenes"
 ```
 
 The Lar has one permission, `llm`, because its agents call the model of your Domus. Scenes are files in the Lar's own folder, and the newest 200 are kept.
