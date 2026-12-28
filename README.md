@@ -1,8 +1,22 @@
 # Sculpo
 
-Small moving 3D scenes, written as JSON and drawn on the viewer's GPU. *Sculpo* is Latin for "I carve".
+Sculpo draws small moving 3D scenes in the browser from a short piece of JSON. *Sculpo* is Latin for "I carve".
 
 ![Six scenes: a ferris wheel at night, a teapot with a cup, a bicycle, an octopus, a temple, a chess game](site/pictures/six.jpg)
+
+## What it is about
+
+Language models can write, but they cannot model in 3D. They can describe a thing in simple shapes, though: a mug is a hollow turned shape with a bent tube as its handle. Sculpo is a small language for such descriptions, and an engine that turns them into a picture at once.
+
+So one sentence can become a scene. A planner agent lists the parts, one agent builds each part, and another places and moves them. You can also write a scene by hand, or change one that an agent made.
+
+This repository holds three things:
+
+1. **The engine**, which draws scenes in any web page. It works without agents.
+2. **The public pages**, with thirteen scenes, a guide with examples you can change, and a comparison of what several language models built.
+3. **An app for Domus**, a self-hosted workspace for people and agents. In it, agents build a scene from your sentence while you watch.
+
+## What is special
 
 - **A scene is data.** A person or a language model writes a list of simple solids, places them and says what moves. No code runs.
 - **No dependencies.** Plain JavaScript modules and WebGL2. No build step.
