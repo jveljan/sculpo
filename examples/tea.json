@@ -1,0 +1,53 @@
+{
+  "light": {"sky": "#f3ddc8", "ground": "#c98f72", "sun": {"orbit": -50, "tilt": 42, "strength": 2.7}},
+  "materials": {
+    "glaze": {"color": "#2f6f8f", "rough": 0.2},
+    "cream": {"color": "#f7efe0", "rough": 0.3},
+    "gold": {"color": "#d9a441", "rough": 0.25, "metal": 1},
+    "brew": {"color": "#9a4d1c", "rough": 0.1},
+    "steam": {"color": "#fff8f0", "rough": 1}
+  },
+  "parts": {
+    "pot": [
+      {"turned": [[0.5, 0], [0.64, 0.08], [0.9, 0.5], [0.78, 0.98], [0.42, 1.2]], "material": "glaze", "smooth": true},
+      {"shape": "cylinder", "size": [2, 0.26], "at": [0, 0.6, 0], "op": "paint", "material": "cream"},
+      {"repeat": "ring", "count": 8, "of": [{"shape": "ball", "size": 0.085, "at": [0.9, 0.6, 0], "op": "paint", "material": "gold"}]},
+      {"tube": [[-0.6, 0.98, 0], [-1.12, 1.02, 0], [-1.22, 0.6, 0], [-0.76, 0.3, 0]], "thick": 0.075, "material": "glaze", "smooth": true},
+      {"tube": [[0.7, 0.42, 0], [1.08, 0.58, 0], [1.2, 0.98, 0], [1.42, 1.18, 0]], "thick": [0.17, 0.085], "blend": 0.07, "material": "glaze", "smooth": true},
+      {"turned": [[0.47, 1.17], [0.44, 1.24], [0.16, 1.34], [0.06, 1.38]], "blend": 0.02, "material": "cream"},
+      {"shape": "ball", "size": 0.1, "at": [0, 1.45, 0], "material": "gold"}
+    ],
+    "cup": [
+      {"turned": [[0.2, 0.05], [0.36, 0.16], [0.44, 0.36], [0.48, 0.56]], "wall": 0.045, "material": "cream"},
+      {"shape": "cylinder", "size": [0.4, 0.2], "at": [0, 0.34, 0], "material": "brew"},
+      {"tube": [[0.42, 0.46, 0], [0.66, 0.44, 0], [0.62, 0.24, 0], [0.38, 0.2, 0]], "thick": 0.035, "material": "cream", "smooth": true},
+      {"turned": [[0.3, 0], [0.7, 0.07], [0.72, 0.1]], "material": "glaze"},
+      {"shape": "ring", "size": [0.7, 0.02], "at": [0, 0.1, 0], "material": "gold"}
+    ],
+    "puff": [
+      {"shape": "ball", "size": 0.12, "material": "steam"},
+      {"shape": "ball", "size": 0.09, "at": [0.1, 0.05, 0.02], "blend": 0.08, "material": "steam"},
+      {"shape": "ball", "size": 0.08, "at": [-0.08, 0.07, 0.03], "blend": 0.08, "material": "steam"}
+    ]
+  },
+  "things": [
+    {"id": "pot", "part": "pot", "at": [-0.7, 0, 0]},
+    {"id": "cup", "part": "cup", "at": [1.35, 0, 0.75], "turn": [0, -35, 0]},
+    {"id": "puff a", "part": "puff", "at": [1.35, 0.4, 0.75], "scale": 0.05},
+    {"id": "puff b", "part": "puff", "at": [1.35, 0.4, 0.75], "scale": 0.05},
+    {"id": "puff c", "part": "puff", "at": [0.78, 1.2, 0], "scale": 0.05}
+  ],
+  "camera": {"look": [0.1, 0.72, 0.1], "orbit": 14, "tilt": 17, "distance": 5.6, "fov": 36},
+  "cues": [
+    {"who": "puff a", "at": 0, "for": 1.6, "ease": "out", "to": {"scale": 1.1}},
+    {"who": "puff a", "at": 0, "for": 4, "ease": "linear", "to": {"at": [1.2, 1.75, 0.75]}},
+    {"who": "puff a", "at": 2.4, "for": 1.6, "ease": "in", "to": {"scale": 0.01}},
+    {"who": "puff b", "at": 2, "for": 1.6, "ease": "out", "to": {"scale": 1.1}},
+    {"who": "puff b", "at": 2, "for": 4, "ease": "linear", "to": {"at": [1.45, 1.75, 0.75]}},
+    {"who": "puff b", "at": 4.4, "for": 1.6, "ease": "in", "to": {"scale": 0.01}},
+    {"who": "puff c", "at": 1, "for": 1.4, "ease": "out", "to": {"scale": 0.9}},
+    {"who": "puff c", "at": 1, "for": 3.6, "ease": "linear", "to": {"at": [1.1, 2.1, 0]}},
+    {"who": "puff c", "at": 3, "for": 1.6, "ease": "in", "to": {"scale": 0.01}},
+    {"who": "camera", "at": 0, "for": 6, "to": {"orbit": -14}}
+  ]
+}

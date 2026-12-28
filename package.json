@@ -1,0 +1,24 @@
+{
+  "name": "sdf-scenes",
+  "version": "0.1.0",
+  "description": "Small moving 3D scenes written as JSON and drawn on the GPU as distance fields. Plain JavaScript, WebGL2, no dependencies.",
+  "keywords": ["sdf", "signed-distance-field", "raymarching", "webgl2", "3d", "scene", "json", "agents"],
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": { "types": "./types/index.d.ts", "default": "./src/index.js" },
+    "./element": { "types": "./types/element.d.ts", "default": "./src/element.js" },
+    "./examples/*.json": "./examples/*.json",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": ["./src/element.js"],
+  "files": ["src", "types", "examples", "docs"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test",
+    "types": "npx --yes --package typescript@6 tsc"
+  }
+}

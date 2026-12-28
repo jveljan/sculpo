@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "allowJs": true, "checkJs": true, "strict": true, "noUnusedLocals": true,
+    "target": "esnext", "module": "nodenext", "lib": ["esnext", "dom", "dom.iterable"], "types": [],
+    "declaration": true, "emitDeclarationOnly": true, "outDir": "types", "rootDir": "src"
+  },
+  "include": ["src"]
+}

@@ -1,0 +1,81 @@
+{
+  "light": {"sky": "#39456f", "ground": "#4a5075", "sun": {"orbit": -50, "tilt": 42, "strength": 2.2}},
+  "materials": {
+    "brass": {"color": "#e0b057", "rough": 0.24, "metal": 1},
+    "steel": {"color": "#d3d8df", "rough": 0.14, "metal": 1},
+    "copper": {"color": "#d98a5f", "rough": 0.26, "metal": 1},
+    "sun": {"color": "#ffb13d", "glow": 2.4},
+    "rock": {"color": "#a59a90", "rough": 0.8},
+    "sea": {"color": "#2f6fc4", "rough": 0.25},
+    "land": {"color": "#5da85a", "rough": 0.7},
+    "moon": {"color": "#e4e2dc", "rough": 0.8},
+    "sand": {"color": "#e3c48d", "rough": 0.45},
+    "band": {"color": "#b9774d", "rough": 0.45},
+    "ice": {"color": "#cdbfae", "rough": 0.4}
+  },
+  "parts": {
+    "arm 0": [
+      {"shape": "ring", "size": [0.1, 0.035], "material": "brass"},
+      {"shape": "capsule", "size": [0.022, 0.8], "at": [0.4, 0, 0], "turn": [0, 0, 90], "blend": 0.03, "material": "brass"},
+      {"shape": "capsule", "size": [0.018, 0.5], "at": [0.8, 0.25, 0], "blend": 0.04, "material": "brass"}
+    ],
+    "arm 1": [
+      {"shape": "ring", "size": [0.1, 0.035], "material": "brass"},
+      {"shape": "capsule", "size": [0.022, 1.35], "at": [0.675, 0, 0], "turn": [0, 0, 90], "blend": 0.03, "material": "brass"},
+      {"shape": "capsule", "size": [0.018, 0.75], "at": [1.35, 0.375, 0], "blend": 0.04, "material": "brass"}
+    ],
+    "arm 2": [
+      {"shape": "ring", "size": [0.1, 0.035], "material": "brass"},
+      {"shape": "capsule", "size": [0.022, 2], "at": [1, 0, 0], "turn": [0, 0, 90], "blend": 0.03, "material": "brass"},
+      {"shape": "capsule", "size": [0.018, 1], "at": [2, 0.5, 0], "blend": 0.04, "material": "brass"}
+    ],
+    "arm 3": [
+      {"shape": "ring", "size": [0.1, 0.035], "material": "brass"},
+      {"shape": "capsule", "size": [0.022, 2.75], "at": [1.375, 0, 0], "turn": [0, 0, 90], "blend": 0.03, "material": "brass"},
+      {"shape": "capsule", "size": [0.018, 1.25], "at": [2.75, 0.625, 0], "blend": 0.04, "material": "brass"}
+    ],
+    "stand": [
+      {"shape": "cylinder", "size": [0.85, 0.14], "round": 0.05, "at": [0, 0.07, 0], "material": "brass"},
+      {"shape": "cone", "size": [0.5, 0.36, 0.08], "at": [0, 0.3, 0], "blend": 0.16, "material": "brass"},
+      {"shape": "capsule", "size": [0.05, 1.5], "at": [0, 1, 0], "blend": 0.08, "material": "brass"},
+      {"shape": "ball", "size": 0.36, "at": [0, 1.95, 0], "material": "sun"}
+    ],
+    "small planet": [
+      {"shape": "ball", "size": 0.12, "material": "rock"},
+      {"shape": "ball", "size": 0.05, "at": [0.06, 0.06, 0.09], "op": "cut", "blend": 0.03}
+    ],
+    "earth": [
+      {"shape": "ball", "size": 0.21, "material": "sea"},
+      {"shape": "egg", "size": [0.12, 0.1, 0.06], "at": [0.03, 0.06, 0.165], "turn": [-15, 10, 20], "blend": 0.03, "material": "land"},
+      {"shape": "egg", "size": [0.06, 0.12, 0.1], "at": [-0.16, -0.03, -0.06], "blend": 0.03, "material": "land"},
+      {"shape": "egg", "size": [0.1, 0.05, 0.09], "at": [0.08, -0.13, -0.1], "blend": 0.03, "material": "land"},
+      {"shape": "egg", "size": [0.1, 0.04, 0.1], "at": [0, 0.185, 0], "blend": 0.03, "material": "moon"}
+    ],
+    "moon": [
+      {"shape": "ball", "size": 0.06, "material": "moon"}
+    ],
+    "striped": [
+      {"shape": "ball", "size": 0.33, "material": "sand"},
+      {"shape": "ring", "size": [0.3, 0.036], "at": [0, 0.09, 0], "blend": 0.01, "material": "band"},
+      {"shape": "ring", "size": [0.27, 0.036], "at": [0, -0.15, 0], "blend": 0.01, "material": "band"}
+    ],
+    "ringed": [
+      {"shape": "cylinder", "size": [0.56, 0.02], "round": 0.008, "material": "ice"},
+      {"shape": "cylinder", "size": [0.37, 0.1], "op": "cut"},
+      {"shape": "ball", "size": 0.26, "material": "sand"}
+    ]
+  },
+  "things": [
+    {"id": "stand", "part": "stand"},
+    {"id": "arm 0", "part": "arm 0", "at": [0, 1.45, 0], "turn": [0, 20, 0], "spin": [0, 58, 0]},
+    {"id": "arm 1", "part": "arm 1", "at": [0, 1.2, 0], "turn": [0, 125, 0], "spin": [0, 34, 0]},
+    {"id": "arm 2", "part": "arm 2", "at": [0, 0.95, 0], "turn": [0, 230, 0], "spin": [0, 21, 0]},
+    {"id": "arm 3", "part": "arm 3", "at": [0, 0.7, 0], "turn": [0, 335, 0], "spin": [0, 13, 0]},
+    {"id": "small planet", "part": "small planet", "on": "arm 0", "at": [0.8, 0.5, 0], "turn": [0, 0, 8], "spin": [0, 60, 0]},
+    {"id": "earth", "part": "earth", "on": "arm 1", "at": [1.35, 0.75, 0], "turn": [0, 0, 8], "spin": [0, 60, 0]},
+    {"id": "striped", "part": "striped", "on": "arm 2", "at": [2, 1, 0], "turn": [0, 0, 8], "spin": [0, 60, 0]},
+    {"id": "ringed", "part": "ringed", "on": "arm 3", "at": [2.75, 1.25, 0], "turn": [0, 0, 24]},
+    {"id": "moon", "part": "moon", "on": "earth", "at": [0.36, 0.05, 0]}
+  ],
+  "camera": {"look": [0, 1.35, 0], "orbit": 24, "tilt": 20, "distance": 8.6, "fov": 36}
+}

@@ -1,0 +1,38 @@
+{
+  "light": {"sky": "#26305e", "ground": "#2a2f4a", "sun": {"orbit": -35, "tilt": 40, "strength": 1.5}},
+  "materials": {
+    "steel": {"color": "#e9e4f2", "rough": 0.35},
+    "red": {"color": "#e0524a", "rough": 0.4},
+    "yellow": {"color": "#f2b83d", "rough": 0.4},
+    "teal": {"color": "#3fb0ac", "rough": 0.4},
+    "bulb": {"color": "#ffd98a", "glow": 2.4},
+    "dark": {"color": "#3b3f66", "rough": 0.6}
+  },
+  "parts": {
+    "wheel": [
+      {"repeat": "line", "count": 2, "step": [0, 0, 0.7], "at": [0, 0, -0.35], "of": [{"shape": "ring", "size": [2, 0.05], "turn": [90, 0, 0], "material": "steel"}, {"shape": "ring", "size": [1.15, 0.03], "turn": [90, 0, 0], "material": "red"}]},
+      {"repeat": "ring", "count": 10, "around": "z", "of": [{"shape": "cylinder", "size": [0.028], "from": [0, 0, 0.35], "to": [0, 2, 0.35], "material": "steel"}, {"shape": "cylinder", "size": [0.028], "from": [0, 0, -0.35], "to": [0, 2, -0.35], "material": "steel"}, {"shape": "cylinder", "size": [0.035], "from": [0, 2, -0.37], "to": [0, 2, 0.37], "material": "red"}, {"shape": "ball", "size": 0.075, "at": [0, 1.99, 0.42], "material": "bulb"}]},
+      {"shape": "cylinder", "size": [0.24], "from": [0, 0, -0.45], "to": [0, 0, 0.45], "round": 0.05, "material": "red"}
+    ],
+    "frame": [
+      {"shape": "box", "size": [3.2, 0.18, 1.9], "round": 0.06, "stand": true, "material": "dark"},
+      {"repeat": "line", "count": 2, "step": [0, 0, 1.24], "at": [0, 0, -0.62], "of": [{"shape": "cylinder", "size": [0.07], "from": [0, 2.75, 0], "to": [1.15, 0.1, 0], "material": "yellow", "mirror": true}, {"shape": "ball", "size": 0.14, "at": [0, 2.75, 0], "material": "yellow"}]}
+    ],
+    "cabin": [
+      {"shape": "box", "size": [0.52, 0.34, 0.46], "round": 0.08, "at": [0, -0.5, 0], "material": "teal"},
+      {"shape": "box", "size": [0.4, 0.4, 0.34], "round": 0.05, "at": [0, -0.38, 0], "op": "cut"},
+      {"shape": "box", "size": [0.9, 0.07, 0.9], "at": [0, -0.5, 0], "op": "paint", "material": "steel"},
+      {"repeat": "ring", "count": 4, "turn": [0, 45, 0], "of": [{"shape": "cylinder", "size": [0.018], "from": [0.27, -0.45, 0], "to": [0.27, -0.1, 0], "material": "steel"}]},
+      {"turned": [[0.36, -0.12], [0.3, -0.06], [0.05, 0.06]], "material": "red"}
+    ]
+  },
+  "things": [
+    {"id": "frame", "part": "frame"},
+    {"id": "wheel", "part": "wheel", "at": [0, 2.75, 0], "spin": [0, 0, 14]},
+    {"repeat": "ring", "count": 10, "around": "z", "upright": true, "of": {"id": "cabin", "part": "cabin", "on": "wheel", "spin": [0, 0, -14], "at": [0, 2, 0]}}
+  ],
+  "camera": {"look": [0, 2.35, 0], "orbit": 28, "tilt": 7, "distance": 9.5, "fov": 36},
+  "cues": [
+    {"who": "camera", "at": 0, "for": 9, "to": {"orbit": -18}}
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "light": {"sky": "#d5dbe4", "ground": "#8f8a86", "sun": {"orbit": -38, "tilt": 42, "strength": 3}},
+  "materials": {
+    "brass": {"color": "#e0b057", "rough": 0.24, "metal": 1},
+    "steel": {"color": "#d3d8df", "rough": 0.14, "metal": 1},
+    "copper": {"color": "#d98a5f", "rough": 0.26, "metal": 1},
+    "plate": {"color": "#27313f", "rough": 0.45}
+  },
+  "parts": {
+    "brass 20": [
+      {"shape": "cylinder", "size": [1.025, 0.2], "round": 0.02, "turn": [90, 0, 0], "material": "brass"},
+      {"shape": "box", "size": [2.33, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 0], "blend": 0.02, "material": "brass"},
+      {"shape": "box", "size": [2.33, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 18], "blend": 0.02, "material": "brass"},
+      {"shape": "box", "size": [2.33, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 36], "blend": 0.02, "material": "brass"},
+      {"shape": "box", "size": [2.33, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 54], "blend": 0.02, "material": "brass"},
+      {"shape": "box", "size": [2.33, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 72], "blend": 0.02, "material": "brass"},
+      {"shape": "box", "size": [2.33, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 90], "blend": 0.02, "material": "brass"},
+      {"shape": "box", "size": [2.33, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 108], "blend": 0.02, "material": "brass"},
+      {"shape": "box", "size": [2.33, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 126], "blend": 0.02, "material": "brass"},
+      {"shape": "box", "size": [2.33, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 144], "blend": 0.02, "material": "brass"},
+      {"shape": "box", "size": [2.33, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 162], "blend": 0.02, "material": "brass"},
+      {"shape": "cylinder", "size": [0.236, 0.5], "at": [0.615, 0, 0], "turn": [90, 0, 0], "op": "cut", "blend": 0.03},
+      {"shape": "cylinder", "size": [0.236, 0.5], "at": [0.19, 0.585, 0], "turn": [90, 0, 0], "op": "cut", "blend": 0.03},
+      {"shape": "cylinder", "size": [0.236, 0.5], "at": [-0.498, 0.361, 0], "turn": [90, 0, 0], "op": "cut", "blend": 0.03},
+      {"shape": "cylinder", "size": [0.236, 0.5], "at": [-0.498, -0.361, 0], "turn": [90, 0, 0], "op": "cut", "blend": 0.03},
+      {"shape": "cylinder", "size": [0.236, 0.5], "at": [0.19, -0.585, 0], "turn": [90, 0, 0], "op": "cut", "blend": 0.03},
+      {"shape": "cylinder", "size": [0.14, 0.34], "round": 0.03, "turn": [90, 0, 0], "blend": 0.04, "material": "steel"},
+      {"shape": "box", "size": [0.18, 0.03, 0.06], "at": [0, 0, 0.17], "op": "cut"}
+    ],
+    "copper 12": [
+      {"shape": "cylinder", "size": [0.585, 0.2], "round": 0.02, "turn": [90, 0, 0], "material": "copper"},
+      {"shape": "box", "size": [1.45, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 0], "blend": 0.02, "material": "copper"},
+      {"shape": "box", "size": [1.45, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 30], "blend": 0.02, "material": "copper"},
+      {"shape": "box", "size": [1.45, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 60], "blend": 0.02, "material": "copper"},
+      {"shape": "box", "size": [1.45, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 90], "blend": 0.02, "material": "copper"},
+      {"shape": "box", "size": [1.45, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 120], "blend": 0.02, "material": "copper"},
+      {"shape": "box", "size": [1.45, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 150], "blend": 0.02, "material": "copper"},
+      {"shape": "cylinder", "size": [0.135, 0.5], "at": [0.351, 0, 0], "turn": [90, 0, 0], "op": "cut", "blend": 0.03},
+      {"shape": "cylinder", "size": [0.135, 0.5], "at": [0.108, 0.334, 0], "turn": [90, 0, 0], "op": "cut", "blend": 0.03},
+      {"shape": "cylinder", "size": [0.135, 0.5], "at": [-0.284, 0.206, 0], "turn": [90, 0, 0], "op": "cut", "blend": 0.03},
+      {"shape": "cylinder", "size": [0.135, 0.5], "at": [-0.284, -0.206, 0], "turn": [90, 0, 0], "op": "cut", "blend": 0.03},
+      {"shape": "cylinder", "size": [0.135, 0.5], "at": [0.108, -0.334, 0], "turn": [90, 0, 0], "op": "cut", "blend": 0.03},
+      {"shape": "cylinder", "size": [0.14, 0.34], "round": 0.03, "turn": [90, 0, 0], "blend": 0.04, "material": "steel"},
+      {"shape": "box", "size": [0.18, 0.03, 0.06], "at": [0, 0, 0.17], "op": "cut"}
+    ],
+    "steel 8": [
+      {"shape": "cylinder", "size": [0.365, 0.2], "round": 0.02, "turn": [90, 0, 0], "material": "steel"},
+      {"shape": "box", "size": [1.01, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 0], "blend": 0.02, "material": "steel"},
+      {"shape": "box", "size": [1.01, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 45], "blend": 0.02, "material": "steel"},
+      {"shape": "box", "size": [1.01, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 90], "blend": 0.02, "material": "steel"},
+      {"shape": "box", "size": [1.01, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 135], "blend": 0.02, "material": "steel"},
+      {"shape": "cylinder", "size": [0.14, 0.34], "round": 0.03, "turn": [90, 0, 0], "blend": 0.04, "material": "steel"},
+      {"shape": "box", "size": [0.18, 0.03, 0.06], "at": [0, 0, 0.17], "op": "cut"}
+    ],
+    "steel 14": [
+      {"shape": "cylinder", "size": [0.695, 0.2], "round": 0.02, "turn": [90, 0, 0], "material": "steel"},
+      {"shape": "box", "size": [1.67, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 0], "blend": 0.02, "material": "steel"},
+      {"shape": "box", "size": [1.67, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 25.714], "blend": 0.02, "material": "steel"},
+      {"shape": "box", "size": [1.67, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 51.429], "blend": 0.02, "material": "steel"},
+      {"shape": "box", "size": [1.67, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 77.143], "blend": 0.02, "material": "steel"},
+      {"shape": "box", "size": [1.67, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 102.857], "blend": 0.02, "material": "steel"},
+      {"shape": "box", "size": [1.67, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 128.571], "blend": 0.02, "material": "steel"},
+      {"shape": "box", "size": [1.67, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 154.286], "blend": 0.02, "material": "steel"},
+      {"shape": "cylinder", "size": [0.16, 0.5], "at": [0.417, 0, 0], "turn": [90, 0, 0], "op": "cut", "blend": 0.03},
+      {"shape": "cylinder", "size": [0.16, 0.5], "at": [0.129, 0.397, 0], "turn": [90, 0, 0], "op": "cut", "blend": 0.03},
+      {"shape": "cylinder", "size": [0.16, 0.5], "at": [-0.337, 0.245, 0], "turn": [90, 0, 0], "op": "cut", "blend": 0.03},
+      {"shape": "cylinder", "size": [0.16, 0.5], "at": [-0.337, -0.245, 0], "turn": [90, 0, 0], "op": "cut", "blend": 0.03},
+      {"shape": "cylinder", "size": [0.16, 0.5], "at": [0.129, -0.397, 0], "turn": [90, 0, 0], "op": "cut", "blend": 0.03},
+      {"shape": "cylinder", "size": [0.14, 0.34], "round": 0.03, "turn": [90, 0, 0], "blend": 0.04, "material": "steel"},
+      {"shape": "box", "size": [0.18, 0.03, 0.06], "at": [0, 0, 0.17], "op": "cut"}
+    ],
+    "copper 8": [
+      {"shape": "cylinder", "size": [0.365, 0.2], "round": 0.02, "turn": [90, 0, 0], "material": "copper"},
+      {"shape": "box", "size": [1.01, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 0], "blend": 0.02, "material": "copper"},
+      {"shape": "box", "size": [1.01, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 45], "blend": 0.02, "material": "copper"},
+      {"shape": "box", "size": [1.01, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 90], "blend": 0.02, "material": "copper"},
+      {"shape": "box", "size": [1.01, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 135], "blend": 0.02, "material": "copper"},
+      {"shape": "cylinder", "size": [0.14, 0.34], "round": 0.03, "turn": [90, 0, 0], "blend": 0.04, "material": "steel"},
+      {"shape": "box", "size": [0.18, 0.03, 0.06], "at": [0, 0, 0.17], "op": "cut"}
+    ],
+    "brass 10": [
+      {"shape": "cylinder", "size": [0.475, 0.2], "round": 0.02, "turn": [90, 0, 0], "material": "brass"},
+      {"shape": "box", "size": [1.23, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 0], "blend": 0.02, "material": "brass"},
+      {"shape": "box", "size": [1.23, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 36], "blend": 0.02, "material": "brass"},
+      {"shape": "box", "size": [1.23, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 72], "blend": 0.02, "material": "brass"},
+      {"shape": "box", "size": [1.23, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 108], "blend": 0.02, "material": "brass"},
+      {"shape": "box", "size": [1.23, 0.15, 0.16], "round": 0.03, "turn": [0, 0, 144], "blend": 0.02, "material": "brass"},
+      {"shape": "cylinder", "size": [0.14, 0.34], "round": 0.03, "turn": [90, 0, 0], "blend": 0.04, "material": "steel"},
+      {"shape": "box", "size": [0.18, 0.03, 0.06], "at": [0, 0, 0.17], "op": "cut"}
+    ],
+    "plate": [
+      {"shape": "box", "size": [6.2, 3.7, 0.2], "round": 0.09, "material": "plate"},
+      {"shape": "cylinder", "size": [0.08, 0.3], "round": 0.02, "at": [2.85, 1.6, 0], "turn": [90, 0, 0], "mirror": true, "material": "brass"},
+      {"shape": "cylinder", "size": [0.08, 0.3], "round": 0.02, "at": [2.85, -1.6, 0], "turn": [90, 0, 0], "mirror": true, "material": "brass"}
+    ]
+  },
+  "things": [
+    {"id": "plate", "part": "plate", "at": [0.1, 1.86, -0.32]},
+    {"id": "gear 0", "part": "brass 20", "at": [0, 1.8, 0], "turn": [0, 0, 0], "spin": [0, 0, 18]},
+    {"id": "gear 1", "part": "copper 12", "at": [1.524, 2.68, 0], "turn": [0, 0, 245], "spin": [0, 0, -30]},
+    {"id": "gear 2", "part": "steel 8", "at": [1.989, 1.683, 0], "turn": [0, 0, -372.5], "spin": [0, 0, 45]},
+    {"id": "gear 3", "part": "steel 14", "at": [-1.806, 2.284, 0], "turn": [0, 0, 567.857], "spin": [0, 0, -25.714]},
+    {"id": "gear 4", "part": "copper 8", "at": [-1.596, 1.092, 0], "turn": [0, 0, -1056.25], "spin": [0, 0, 45]},
+    {"id": "gear 5", "part": "brass 10", "at": [1.817, 0.708, 0], "turn": [0, 0, 280], "spin": [0, 0, -36]}
+  ],
+  "camera": {"look": [0.1, 1.75, 0], "orbit": 18, "tilt": 10, "distance": 8.6, "fov": 38}
+}

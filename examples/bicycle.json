@@ -1,0 +1,56 @@
+{
+  "light": {"sky": "#cfe6ee", "ground": "#e2cfa6", "sun": {"orbit": -40, "tilt": 48, "strength": 2.7}},
+  "materials": {
+    "mint": {"color": "#3fae92", "rough": 0.25},
+    "rubber": {"color": "#2d2f38", "rough": 0.8},
+    "chrome": {"color": "#dfe4ea", "rough": 0.2, "metal": 1},
+    "leather": {"color": "#9a5a34", "rough": 0.55},
+    "red": {"color": "#e2574c", "rough": 0.4},
+    "cream": {"color": "#f5ead2", "rough": 0.5}
+  },
+  "parts": {
+    "frame": [
+      {"tube": [[-1, 0.7, 0.1], [-0.42, 1.5, 0.07]], "thick": 0.035, "material": "mint"},
+      {"tube": [[-1, 0.7, -0.1], [-0.42, 1.5, -0.07]], "thick": 0.035, "material": "mint"},
+      {"tube": [[-1, 0.7, 0.1], [-0.1, 0.66, 0.08]], "thick": 0.035, "material": "mint"},
+      {"tube": [[-1, 0.7, -0.1], [-0.1, 0.66, -0.08]], "thick": 0.035, "material": "mint"},
+      {"tube": [[-0.48, 1.72, 0], [-0.1, 0.66, 0], [0.72, 1.42, 0], [-0.42, 1.52, 0]], "thick": 0.055, "material": "mint"},
+      {"tube": [[0.66, 1.86, 0], [0.76, 1.34, 0]], "thick": 0.06, "material": "mint"},
+      {"tube": [[0.76, 1.34, 0.1], [0.86, 1, 0.1], [1.06, 0.7, 0.1]], "thick": 0.035, "material": "chrome", "smooth": true},
+      {"tube": [[0.76, 1.34, -0.1], [0.86, 1, -0.1], [1.06, 0.7, -0.1]], "thick": 0.035, "material": "chrome", "smooth": true},
+      {"shape": "capsule", "size": [0.05], "from": [0.76, 1.34, -0.1], "to": [0.76, 1.34, 0.1], "material": "chrome"},
+      {"tube": [[0.38, 1.94, 0.48], [0.74, 1.98, 0.34], [0.66, 1.9, 0], [0.74, 1.98, -0.34], [0.38, 1.94, -0.48]], "thick": 0.035, "material": "chrome", "smooth": true},
+      {"shape": "capsule", "size": [0.052], "from": [0.3, 1.93, 0.5], "to": [0.5, 1.96, 0.45], "material": "leather"},
+      {"shape": "capsule", "size": [0.052], "from": [0.3, 1.93, -0.5], "to": [0.5, 1.96, -0.45], "material": "leather"},
+      {"shape": "egg", "size": [0.24, 0.07, 0.17], "at": [-0.6, 1.79, 0], "material": "leather"},
+      {"shape": "egg", "size": [0.24, 0.05, 0.07], "at": [-0.36, 1.79, 0], "blend": 0.08, "material": "leather"},
+      {"at": [1.06, 1.76, 0], "group": [{"shape": "box", "size": [0.44, 0.34, 0.5], "round": 0.05, "material": "cream"}, {"shape": "box", "size": [0.36, 0.34, 0.42], "round": 0.03, "at": [0, 0.06, 0], "op": "cut"}, {"shape": "box", "size": [0.5, 0.07, 0.6], "at": [0, 0.04, 0], "op": "paint", "material": "red"}]}
+    ],
+    "wheel": [
+      {"shape": "ring", "size": [0.63, 0.06], "turn": [90, 0, 0], "material": "rubber"},
+      {"shape": "ring", "size": [0.565, 0.028], "turn": [90, 0, 0], "material": "cream"},
+      {"repeat": "ring", "count": 16, "around": "z", "of": [{"shape": "cylinder", "size": [0.009], "from": [0, 0, 0], "to": [0, 0.56, 0], "material": "chrome"}]},
+      {"shape": "cylinder", "size": [0.05], "from": [0, 0, -0.12], "to": [0, 0, 0.12], "round": 0.015, "material": "chrome"}
+    ],
+    "crank": [
+      {"shape": "ring", "size": [0.16, 0.02], "at": [0, 0, 0.13], "turn": [90, 0, 0], "material": "chrome"},
+      {"repeat": "ring", "count": 5, "around": "z", "of": [{"shape": "cylinder", "size": [0.013], "from": [0, 0, 0.13], "to": [0, 0.16, 0.13], "material": "chrome"}]},
+      {"shape": "cylinder", "size": [0.05], "from": [0, 0, -0.16], "to": [0, 0, 0.16], "material": "chrome"},
+      {"shape": "capsule", "size": [0.025], "from": [0, 0, 0.17], "to": [0, 0.3, 0.17], "material": "chrome"},
+      {"shape": "capsule", "size": [0.025], "from": [0, 0, -0.17], "to": [0, -0.3, -0.17], "material": "chrome"},
+      {"shape": "box", "size": [0.2, 0.05, 0.14], "round": 0.02, "at": [0, 0.3, 0.27], "material": "rubber"},
+      {"shape": "box", "size": [0.2, 0.05, 0.14], "round": 0.02, "at": [0, -0.3, -0.27], "material": "rubber"}
+    ]
+  },
+  "things": [
+    {"id": "middle"},
+    {"id": "bike", "part": "frame", "on": "middle", "at": [0, 0, 1.5]},
+    {"id": "back wheel", "part": "wheel", "on": "bike", "at": [-1, 0.69, 0], "spin": [0, 0, -100]},
+    {"id": "front wheel", "part": "wheel", "on": "bike", "at": [1.06, 0.69, 0], "spin": [0, 0, -100]},
+    {"id": "crank", "part": "crank", "on": "bike", "at": [-0.1, 0.66, 0], "spin": [0, 0, -45]}
+  ],
+  "camera": {"look": [0, 1, 1], "orbit": 18, "tilt": 9, "distance": 6.4, "fov": 34},
+  "cues": [
+    {"who": "camera", "at": 0, "for": 8, "to": {"orbit": -32}}
+  ]
+}

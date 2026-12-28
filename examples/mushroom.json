@@ -1,0 +1,26 @@
+{
+  "materials": {
+    "red": {"color": "#d8412f", "rough": 0.35},
+    "cream": {"color": "#f3e9d6"},
+    "wood": {"color": "#7a4a2a"}
+  },
+  "parts": {
+    "mushroom": [
+      {"shape": "egg", "size": [1, 0.7, 1], "at": [0, 1.05, 0], "material": "red"},
+      {"shape": "box", "size": [3, 1, 3], "at": [0, 0.45, 0], "op": "cut", "blend": 0.1},
+      {"shape": "cone", "size": [0.45, 1.1, 0.3], "round": 0.08, "at": [0, 0.55, 0], "blend": 0.15, "material": "cream"},
+      {"shape": "ball", "size": 0.14, "at": [0.45, 1.52, 0.55], "mirror": true, "material": "cream"},
+      {"shape": "ball", "size": 0.18, "at": [0, 1.72, 0], "material": "cream"},
+      {"shape": "box", "size": [0.32, 0.5, 0.14], "round": 0.06, "at": [0, 0.27, 0.38], "material": "wood"}
+    ]
+  },
+  "things": [
+    {"id": "big", "part": "mushroom"},
+    {"id": "small", "part": "mushroom", "at": [1.6, 0, 0.5], "scale": 0.01}
+  ],
+  "camera": {"look": [0.4, 0.8, 0], "orbit": 20, "tilt": 12, "distance": 6},
+  "cues": [
+    {"who": "small", "at": 1, "for": 0.8, "ease": "back", "to": {"scale": 0.5}},
+    {"who": "camera", "at": 0, "for": 4, "to": {"orbit": -20}}
+  ]
+}

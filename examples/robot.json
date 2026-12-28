@@ -1,0 +1,104 @@
+{
+  "light": {"sky": "#e6ebf2", "ground": "#dcd6cc", "sun": {"orbit": -35, "tilt": 46, "strength": 2.6}},
+  "materials": {
+    "shell": {"color": "#f2efe9", "rough": 0.35},
+    "coral": {"color": "#e8603c", "rough": 0.4},
+    "ink": {"color": "#23262d", "rough": 0.3},
+    "steel": {"color": "#c9ced6", "rough": 0.22, "metal": 1},
+    "brass": {"color": "#e0b057", "rough": 0.28, "metal": 1},
+    "rubber": {"color": "#2c2f36", "rough": 0.85},
+    "eye": {"color": "#7fe3ff", "glow": 2.2},
+    "bulb": {"color": "#ffe2ad", "glow": 3},
+    "wood": {"color": "#b98352", "rough": 0.6},
+    "mint": {"color": "#69b8a0", "rough": 0.45}
+  },
+  "parts": {
+    "torso": [
+      {"shape": "box", "size": [1.1, 1, 0.8], "round": 0.28, "at": [0, 0, 0], "material": "shell"},
+      {"shape": "cylinder", "size": [0.2, 0.25], "round": 0.04, "at": [0, 0.58, 0], "blend": 0.12, "material": "shell"},
+      {"shape": "box", "size": [0.62, 0.36, 0.2], "round": 0.06, "at": [0, 0.05, 0.42], "op": "cut"},
+      {"shape": "box", "size": [0.58, 0.32, 0.1], "round": 0.04, "at": [0, 0.05, 0.31], "material": "ink"},
+      {"shape": "ball", "size": 0.05, "at": [-0.16, 0.05, 0.36], "material": "eye"},
+      {"shape": "ball", "size": 0.05, "at": [0, 0.05, 0.36], "material": "bulb"},
+      {"shape": "ball", "size": 0.05, "at": [0.16, 0.05, 0.36], "material": "coral"},
+      {"shape": "ring", "size": [0.44, 0.045], "at": [0, -0.42, 0], "material": "coral"}
+    ],
+    "head": [
+      {"shape": "box", "size": [0.95, 0.68, 0.7], "round": 0.26, "material": "shell"},
+      {"shape": "box", "size": [0.74, 0.4, 0.3], "round": 0.14, "at": [0, 0, 0.3], "op": "cut", "blend": 0.03},
+      {"shape": "box", "size": [0.74, 0.4, 0.2], "round": 0.1, "at": [0, 0, 0.2], "material": "ink"},
+      {"shape": "capsule", "size": [0.055, 0.08], "at": [0.17, 0.01, 0.29], "mirror": true, "material": "eye"},
+      {"shape": "cylinder", "size": [0.13, 0.1], "round": 0.03, "at": [0.5, 0, 0], "turn": [0, 0, 90], "mirror": true, "material": "coral"},
+      {"shape": "capsule", "size": [0.02, 0.24], "at": [0, 0.44, 0], "material": "steel"},
+      {"shape": "ball", "size": 0.07, "at": [0, 0.62, 0], "material": "coral"}
+    ],
+    "arm": [
+      {"shape": "ball", "size": 0.16, "material": "steel"},
+      {"shape": "capsule", "size": [0.09, 0.42], "at": [0, -0.28, 0], "blend": 0.08, "material": "shell"},
+      {"shape": "ring", "size": [0.1, 0.03], "at": [0, -0.5, 0], "material": "coral"},
+      {"shape": "ball", "size": 0.13, "at": [0, -0.62, 0], "blend": 0.04, "material": "ink"},
+      {"shape": "capsule", "size": [0.045, 0.1], "at": [0.07, -0.75, 0], "turn": [0, 0, 18], "mirror": true, "blend": 0.04, "material": "ink"}
+    ],
+    "wheel": [
+      {"shape": "cylinder", "size": [0.34, 0.2], "round": 0.07, "turn": [0, 0, 90], "material": "rubber"},
+      {"shape": "cylinder", "size": [0.19, 0.24], "round": 0.03, "turn": [0, 0, 90], "material": "steel"},
+      {"shape": "box", "size": [0.26, 0.05, 0.3], "round": 0.01, "material": "coral"},
+      {"shape": "box", "size": [0.26, 0.3, 0.05], "round": 0.01, "material": "coral"}
+    ],
+    "mug": [
+      {"shape": "cylinder", "size": [0.3, 0.62], "round": 0.05, "at": [0, 0.31, 0], "material": "mint"},
+      {"shape": "ring", "size": [0.17, 0.045], "at": [0.33, 0.32, 0], "turn": [90, 0, 0], "blend": 0.05, "material": "mint"},
+      {"shape": "cylinder", "size": [0.245, 0.6], "round": 0.04, "at": [0, 0.4, 0], "op": "cut", "blend": 0.02},
+      {"shape": "cylinder", "size": [0.24, 0.4], "at": [0, 0.27, 0], "material": "wood"}
+    ],
+    "lamp": [
+      {"shape": "cylinder", "size": [0.42, 0.08], "round": 0.03, "at": [0, 0.04, 0], "material": "brass"},
+      {"shape": "capsule", "size": [0.03, 1.2], "at": [0, 0.65, 0], "material": "brass"},
+      {"shape": "ball", "size": 0.07, "at": [0, 1.27, 0], "blend": 0.05, "material": "brass"},
+      {"shape": "capsule", "size": [0.03, 0.75], "at": [0.28, 1.53, 0], "turn": [0, 0, -48], "material": "brass"},
+      {"shape": "cone", "size": [0.36, 0.4, 0.12], "round": 0.02, "at": [0.66, 1.66, 0], "turn": [0, 0, 24], "material": "coral"},
+      {"shape": "cone", "size": [0.33, 0.4, 0.09], "at": [0.675, 1.62, 0], "turn": [0, 0, 24], "op": "cut"},
+      {"shape": "ball", "size": 0.11, "at": [0.69, 1.58, 0], "material": "bulb"}
+    ],
+    "table": [
+      {"shape": "cylinder", "size": [1.05, 0.1], "round": 0.04, "at": [0, 0.9, 0], "material": "wood"},
+      {"shape": "cylinder", "size": [0.09, 0.8], "at": [0, 0.45, 0], "material": "ink"},
+      {"shape": "cone", "size": [0.5, 0.12, 0.1], "round": 0.02, "at": [0, 0.06, 0], "blend": 0.12, "material": "ink"}
+    ],
+    "marble": [
+      {"shape": "ball", "size": 0.22, "material": "steel"}
+    ]
+  },
+  "things": [
+    {"id": "robot", "at": [-4, 1, 0.4], "turn": [0, 50, 0]},
+    {"id": "body", "part": "torso", "on": "robot"},
+    {"id": "head", "part": "head", "on": "body", "at": [0, 1.02, 0]},
+    {"id": "left arm", "part": "arm", "on": "body", "at": [0.7, 0.28, 0], "turn": [0, 0, 10]},
+    {"id": "right arm", "part": "arm", "on": "body", "at": [-0.7, 0.28, 0], "turn": [0, 0, -10]},
+    {"id": "left wheel", "part": "wheel", "on": "robot", "at": [0.42, -0.66, 0]},
+    {"id": "right wheel", "part": "wheel", "on": "robot", "at": [-0.42, -0.66, 0]},
+    {"id": "table", "part": "table", "at": [1.9, 0, -0.6]},
+    {"id": "lamp", "part": "lamp", "on": "table", "at": [0.45, 0.95, -0.2], "turn": [0, 200, 0]},
+    {"id": "mug", "part": "mug", "on": "table", "at": [-0.3, 0.95, 0.35], "turn": [0, -30, 0]},
+    {"id": "marble", "part": "marble", "at": [4, 0.22, 1.7]}
+  ],
+  "camera": {"look": [-0.6, 1.1, 0], "orbit": 38, "tilt": 14, "distance": 10.5, "fov": 32},
+  "cues": [
+    {"who": "robot", "at": 0.2, "for": 2, "to": {"at": [-0.6, 1, 0.4]}},
+    {"who": "left wheel", "at": 0.2, "for": 2, "to": {"turn": [560, 0, 0]}},
+    {"who": "right wheel", "at": 0.2, "for": 2, "to": {"turn": [560, 0, 0]}},
+    {"who": "robot", "at": 2, "for": 0.8, "to": {"turn": [0, 12, 0]}},
+    {"who": "camera", "at": 0.4, "for": 3.4, "to": {"orbit": 8, "distance": 7.6, "look": [0.3, 1.15, 0]}},
+    {"who": "left arm", "at": 2.6, "for": 0.6, "ease": "back", "to": {"turn": [0, 0, 150]}},
+    {"who": "left arm", "at": 3.2, "for": 0.35, "to": {"turn": [0, 0, 120]}},
+    {"who": "left arm", "at": 3.55, "for": 0.35, "to": {"turn": [0, 0, 155]}},
+    {"who": "left arm", "at": 3.9, "for": 0.35, "to": {"turn": [0, 0, 120]}},
+    {"who": "left arm", "at": 4.4, "for": 0.7, "to": {"turn": [0, 0, 10]}},
+    {"who": "head", "at": 2.7, "for": 0.5, "to": {"turn": [0, 0, -9]}},
+    {"who": "head", "at": 4.3, "for": 0.6, "to": {"turn": [14, 34, 0]}},
+    {"who": "marble", "at": 4.2, "for": 2.6, "to": {"at": [-1.9, 0.22, 1.9]}},
+    {"who": "head", "at": 5, "for": 1.8, "to": {"turn": [14, -40, 0]}},
+    {"who": "camera", "at": 5.4, "for": 3, "to": {"orbit": -24, "tilt": 9, "distance": 6.4, "look": [0, 1.2, 0.3]}},
+    {"who": "head", "at": 7.2, "for": 0.8, "to": {"turn": [0, -20, 0]}}
+  ]
+}

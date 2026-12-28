@@ -1,0 +1,59 @@
+{
+  "light": {"sky": "#e9e4f2", "ground": "#8c7fae", "sun": {"orbit": -36, "tilt": 44, "strength": 2.8}},
+  "materials": {
+    "brass": {"color": "#e0b057", "rough": 0.24, "metal": 1},
+    "steel": {"color": "#d3d8df", "rough": 0.14, "metal": 1},
+    "copper": {"color": "#d98a5f", "rough": 0.26, "metal": 1},
+    "wood": {"color": "#6b3f2a", "rough": 0.35},
+    "thread": {"color": "#3b3550", "rough": 0.6}
+  },
+  "parts": {
+    "frame": [
+      {"shape": "box", "size": [2.9, 0.16, 1.5], "round": 0.06, "at": [0, 0.08, 0], "material": "wood"},
+      {"shape": "capsule", "size": [0.04, 2], "at": [1.2, 1.2, 0.55], "mirror": true, "material": "brass"},
+      {"shape": "capsule", "size": [0.04, 2.4], "at": [0, 2.2, 0.55], "turn": [0, 0, 90], "blend": 0.03, "material": "brass"},
+      {"shape": "capsule", "size": [0.04, 2], "at": [1.2, 1.2, -0.55], "mirror": true, "material": "brass"},
+      {"shape": "capsule", "size": [0.04, 2.4], "at": [0, 2.2, -0.55], "turn": [0, 0, 90], "blend": 0.03, "material": "brass"}
+    ],
+    "ball": [
+      {"shape": "ball", "size": 0.22, "at": [0, -1.5, 0], "material": "steel"},
+      {"shape": "capsule", "size": [0.009, 1.4], "at": [0, -0.645, 0.275], "turn": [23.1, 0, 0], "material": "thread"},
+      {"shape": "capsule", "size": [0.009, 1.4], "at": [0, -0.645, -0.275], "turn": [-23.1, 0, 0], "material": "thread"}
+    ]
+  },
+  "things": [
+    {"id": "frame", "part": "frame"},
+    {"id": "ball 0", "part": "ball", "at": [-0.88, 2.2, 0], "turn": [0, 0, -38]},
+    {"id": "ball 1", "part": "ball", "at": [-0.44, 2.2, 0], "turn": [0, 0, 0]},
+    {"id": "ball 2", "part": "ball", "at": [0, 2.2, 0], "turn": [0, 0, 0]},
+    {"id": "ball 3", "part": "ball", "at": [0.44, 2.2, 0], "turn": [0, 0, 0]},
+    {"id": "ball 4", "part": "ball", "at": [0.88, 2.2, 0], "turn": [0, 0, 0]}
+  ],
+  "camera": {"look": [0.1, 1.1, 0], "orbit": 22, "tilt": 14, "distance": 6.8, "fov": 36},
+  "cues": [
+    {"who": "ball 0", "at": 0, "for": 0.5, "ease": "in", "to": {"turn": [0, 0, 0]}},
+    {"who": "ball 4", "at": 0.5, "for": 0.5, "ease": "out", "to": {"turn": [0, 0, 38]}},
+    {"who": "ball 4", "at": 1, "for": 0.5, "ease": "in", "to": {"turn": [0, 0, 0]}},
+    {"who": "ball 0", "at": 1.5, "for": 0.5, "ease": "out", "to": {"turn": [0, 0, -38]}},
+    {"who": "ball 0", "at": 2, "for": 0.5, "ease": "in", "to": {"turn": [0, 0, 0]}},
+    {"who": "ball 4", "at": 2.5, "for": 0.5, "ease": "out", "to": {"turn": [0, 0, 38]}},
+    {"who": "ball 4", "at": 3, "for": 0.5, "ease": "in", "to": {"turn": [0, 0, 0]}},
+    {"who": "ball 0", "at": 3.5, "for": 0.5, "ease": "out", "to": {"turn": [0, 0, -38]}},
+    {"who": "ball 0", "at": 4, "for": 0.5, "ease": "in", "to": {"turn": [0, 0, 0]}},
+    {"who": "ball 4", "at": 4.5, "for": 0.5, "ease": "out", "to": {"turn": [0, 0, 38]}},
+    {"who": "ball 4", "at": 5, "for": 0.5, "ease": "in", "to": {"turn": [0, 0, 0]}},
+    {"who": "ball 0", "at": 5.5, "for": 0.5, "ease": "out", "to": {"turn": [0, 0, -38]}},
+    {"who": "ball 0", "at": 6, "for": 0.5, "ease": "in", "to": {"turn": [0, 0, 0]}},
+    {"who": "ball 4", "at": 6.5, "for": 0.5, "ease": "out", "to": {"turn": [0, 0, 38]}},
+    {"who": "ball 4", "at": 7, "for": 0.5, "ease": "in", "to": {"turn": [0, 0, 0]}},
+    {"who": "ball 0", "at": 7.5, "for": 0.5, "ease": "out", "to": {"turn": [0, 0, -38]}},
+    {"who": "ball 0", "at": 8, "for": 0.5, "ease": "in", "to": {"turn": [0, 0, 0]}},
+    {"who": "ball 4", "at": 8.5, "for": 0.5, "ease": "out", "to": {"turn": [0, 0, 38]}},
+    {"who": "ball 4", "at": 9, "for": 0.5, "ease": "in", "to": {"turn": [0, 0, 0]}},
+    {"who": "ball 0", "at": 9.5, "for": 0.5, "ease": "out", "to": {"turn": [0, 0, -38]}},
+    {"who": "ball 0", "at": 10, "for": 0.5, "ease": "in", "to": {"turn": [0, 0, 0]}},
+    {"who": "ball 4", "at": 10.5, "for": 0.5, "ease": "out", "to": {"turn": [0, 0, 38]}},
+    {"who": "ball 4", "at": 11, "for": 0.5, "ease": "in", "to": {"turn": [0, 0, 0]}},
+    {"who": "ball 0", "at": 11.5, "for": 0.5, "ease": "out", "to": {"turn": [0, 0, -38]}}
+  ]
+}

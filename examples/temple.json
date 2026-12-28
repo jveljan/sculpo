@@ -1,0 +1,65 @@
+{
+  "light": {"sky": "#f2c9a0", "ground": "#a9a26a", "sun": {"orbit": -52, "tilt": 30, "strength": 3}},
+  "materials": {
+    "marble": {"color": "#f4ecdc", "rough": 0.6},
+    "stone": {"color": "#d9cbb0", "rough": 0.8},
+    "tile": {"color": "#c4623f", "rough": 0.7},
+    "blue": {"color": "#3f6d9e", "rough": 0.6},
+    "fire": {"color": "#ffb04a", "glow": 2.6},
+    "bronze": {"color": "#a8763a", "rough": 0.35, "metal": 1},
+    "leaf": {"color": "#4d7a4a", "rough": 0.8}
+  },
+  "parts": {
+    "base": [
+      {"shape": "box", "size": [6, 0.16, 4.2], "round": 0.02, "stand": true, "at": [0, 0, 0], "material": "stone"},
+      {"shape": "box", "size": [5.6, 0.16, 3.8], "round": 0.02, "stand": true, "at": [0, 0.16, 0], "material": "stone"},
+      {"shape": "box", "size": [5.2, 0.16, 3.4], "round": 0.02, "stand": true, "at": [0, 0.32, 0], "material": "stone"},
+      {"shape": "box", "size": [3, 2.05, 1.7], "stand": true, "at": [0, 0.48, -0.3], "material": "marble"},
+      {"shape": "box", "size": [0.9, 1.5, 0.6], "stand": true, "at": [0, 0.48, 0.5], "op": "cut"},
+      {"shape": "box", "size": [0.88, 1.5, 0.05], "stand": true, "at": [0, 0.48, 0.3], "material": "blue"}
+    ],
+    "column": [
+      {"turned": [[0.2, 0.1], [0.215, 0.7], [0.165, 1.86]], "material": "marble"},
+      {"repeat": "ring", "count": 12, "of": [{"shape": "capsule", "size": [0.03], "from": [0.225, 0.2, 0], "to": [0.185, 1.76, 0], "op": "cut"}]},
+      {"shape": "cylinder", "size": [0.26, 0.1], "round": 0.03, "stand": true, "material": "marble"},
+      {"turned": [[0.17, 1.84], [0.27, 1.95]], "material": "marble"},
+      {"shape": "box", "size": [0.56, 0.1, 0.56], "round": 0.015, "stand": true, "at": [0, 1.95, 0], "material": "marble"}
+    ],
+    "roof": [
+      {"outline": [[-2.6, 0.3], [2.6, 0.3], [0, 1.3]], "depth": 3.4, "material": "marble"},
+      {"shape": "box", "size": [5.2, 0.32, 3.4], "round": 0.02, "stand": true, "material": "marble"},
+      {"shape": "box", "size": [9, 0.1, 9], "at": [0, 0.17, 0], "op": "paint", "material": "blue"},
+      {"shape": "box", "size": [0.1, 3.6], "from": [0, 1.34, 0], "to": [2.75, 0.284, 0], "round": 0.02, "material": "tile", "mirror": true},
+      {"shape": "ball", "size": 0.13, "at": [0, 1.46, 1.7], "material": "bronze"},
+      {"shape": "ball", "size": 0.1, "at": [2.66, 0.44, 1.7], "material": "bronze", "mirror": true},
+      {"shape": "ring", "size": [0.24, 0.035], "at": [0, 0.68, 1.7], "turn": [90, 0, 0], "material": "bronze"}
+    ],
+    "bowl": [
+      {"turned": [[0.2, 0], [0.09, 0.12], [0.08, 0.6], [0.32, 0.84]], "material": "bronze", "smooth": true}
+    ],
+    "flame": [
+      {"shape": "egg", "size": [0.15, 0.24, 0.15], "at": [0, 0.2, 0], "material": "fire"},
+      {"shape": "egg", "size": [0.07, 0.18, 0.07], "at": [0.05, 0.4, 0], "blend": 0.1, "material": "fire"}
+    ],
+    "cypress": [
+      {"turned": [[0.1, 0], [0.42, 0.35], [0.36, 1.3], [0.04, 2.7]], "material": "leaf", "smooth": true}
+    ]
+  },
+  "things": [
+    {"id": "base", "part": "base"},
+    {"id": "roof", "part": "roof", "at": [0, 2.53, 0]},
+    {"repeat": "line", "count": 6, "step": [0.9, 0, 0], "of": {"id": "front", "part": "column", "at": [-2.25, 0.48, 1.35]}},
+    {"repeat": "line", "count": 6, "step": [0.9, 0, 0], "of": {"id": "rear", "part": "column", "at": [-2.25, 0.48, -1.35]}},
+    {"repeat": "line", "count": 2, "step": [0, 0, 0.9], "of": {"id": "right", "part": "column", "at": [2.25, 0.48, -0.45]}},
+    {"repeat": "line", "count": 2, "step": [0, 0, 0.9], "of": {"id": "left", "part": "column", "at": [-2.25, 0.48, -0.45]}},
+    {"repeat": "line", "count": 2, "step": [3.4, 0, 0], "of": {"id": "bowl", "part": "bowl", "at": [-1.7, 0, 2.7]}},
+    {"repeat": "line", "count": 2, "step": [3.4, 0, 0], "of": {"id": "flame", "part": "flame", "spin": [0, 140, 0], "at": [-1.7, 0.78, 2.7]}},
+    {"id": "tree a", "part": "cypress", "at": [-3.9, 0, -0.6]},
+    {"id": "tree b", "part": "cypress", "at": [3.9, 0, -0.9], "scale": 1.15},
+    {"id": "tree c", "part": "cypress", "at": [-4.4, 0, -2], "scale": 0.85}
+  ],
+  "camera": {"look": [0, 1.75, 0], "orbit": 30, "tilt": 9, "distance": 12, "fov": 36},
+  "cues": [
+    {"who": "camera", "at": 0, "for": 9, "to": {"orbit": -26, "distance": 10.8}}
+  ]
+}
