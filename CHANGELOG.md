@@ -1,5 +1,10 @@
 # Changes
 
+## 0.3.1
+
+- A page for people who want to build Sculpo together, with first tasks (CONTRIBUTING.md), and an invitation on the front page.
+- MCP: the scene in the chat says that it is kept for 30 days.
+
 ## 0.3.0
 
 - The front page shows how to use Sculpo in your own AI.

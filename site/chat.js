@@ -8,7 +8,7 @@ import { find } from './stage.js';
 const VERSION = '2026-01-26';
 const MODES = ['inline', 'fullscreen'];
 const view = find(document, 'sculpo-scene', SculpoScene);
-const [play, large, about, tell, send] = ['#play', '#large', '#about', '#tell', '#send'].map((name) => find(document, name, HTMLButtonElement));
+const [play, large, about, tell, send, privacy] = ['#play', '#large', '#about', '#tell', '#send', '#privacy'].map((name) => find(document, name, HTMLButtonElement));
 const [form, said] = ['#form', '#said'].map((name) => find(document, name, HTMLElement));
 const text = find(document, '#text', HTMLTextAreaElement);
 /** @type {Map<number, (result: Fields | null) => void>} */
@@ -109,7 +109,10 @@ send.addEventListener('click', async () => {
   if (sent) text.value = '';
   send.disabled = false;
 });
-about.addEventListener('click', () => { ask('ui/open-link', { url: new URL('./', import.meta.url).href }); });
+/** @param {string} page @returns {void} */
+const visit = (page) => { ask('ui/open-link', { url: new URL(page, import.meta.url).href }); };
+about.addEventListener('click', () => visit('./'));
+privacy.addEventListener('click', () => visit('docs.html?page=privacy'));
 
 view.say('The scene is being written.');
 ask('ui/initialize', { protocolVersion: VERSION, appInfo: { name: 'sculpo', version: '1' }, appCapabilities: { availableDisplayModes: MODES } }).then((app) => {

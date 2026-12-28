@@ -37,6 +37,12 @@ https://sculpo--demos.pronubis.space/mcp
 
 Then ask: "Use Sculpo to show me a robot drinking coffee." Your AI writes the scene, and it plays in the chat. [More about it](docs/MCP.md), and [what we keep](docs/PRIVACY.md).
 
+## Build it with me
+
+I'm Jovica. Sculpo is my side project. It began as a part of Domus, a self-hosted workspace where people and agents work together, and it grew into something that can stand alone.
+
+I'm looking for people who enjoy this kind of work: graphics, small languages, agents, or just making odd little scenes. If that is you, [start here](CONTRIBUTING.md). There are first tasks of every size.
+
 ## Try it
 
 The quickest way is the [live site](https://sculpo--demos.pronubis.space/site/). Its [language guide](https://sculpo--demos.pronubis.space/site/docs.html?page=language) has examples you can change.

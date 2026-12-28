@@ -1,4 +1,4 @@
-{ "lar": 1, "name": "sculpo", "version": "0.3.0", "license": "MIT", "main": "lar/server.js", "icon": "icon.svg", "permissions": ["llm"], "title": "Sculpo",
+{ "lar": 1, "name": "sculpo", "version": "0.3.1", "license": "MIT", "main": "lar/server.js", "icon": "icon.svg", "permissions": ["llm"], "title": "Sculpo",
   "x-goal": "Draw 3D scenes that agents write as data, on the viewer's own GPU, and build such a scene from one sentence.",
   "description": "Small 3D scenes that move, made from a sentence. Pick one to look around, or describe your own.",
   "x-uses": ["theme"], "x-category": "create",

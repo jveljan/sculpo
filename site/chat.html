@@ -20,6 +20,8 @@ textarea{width:100%;min-height:84px;padding:8px 10px;font:inherit;font-size:16px
 small{opacity:.75}textarea:focus-visible{outline:2px solid #58a}
 .large form{position:absolute;right:8px;bottom:52px;width:min(420px,calc(100% - 16px))}
 button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+#kept{margin:6px 4px 0;font-size:12px;color:light-dark(#59636e,#9aa4af)}.large #kept{display:none}
+#kept button{min-height:24px;padding:0;border-radius:4px;font-size:inherit;color:inherit;background:none;text-decoration:underline}#kept button:focus-visible{outline-color:currentColor;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -27,6 +29,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 <sculpo-scene></sculpo-scene>
 <nav><button id="play" type="button" hidden>Pause</button><button id="large" type="button" hidden>Open large</button><button id="tell" type="button" aria-expanded="false" hidden>Feedback</button><button id="about" type="button">Sculpo</button></nav>
 </main>
+<p id="kept">The scene is kept for 30 days to improve Sculpo. <button id="privacy" type="button">Privacy</button></p>
 <form id="form" hidden><label for="text">What is missing? What went wrong? What did you like?</label><textarea id="text" minlength="3" maxlength="2000"></textarea><div><button id="send" type="button">Send</button><small id="said" role="status">It goes to the makers of Sculpo, without your name.</small></div></form>
 <script type="module" src="{{home}}/site/chat.js"></script>
 </body>
