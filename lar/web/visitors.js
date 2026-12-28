@@ -36,18 +36,24 @@ const listed = (/** @type {Record<string, number>} */ counts) => Object.entries(
  */
 const together = (days) => days.flatMap((day) => Object.entries(day.mistakes)).reduce((/** @type {Record<string, number>} */ sum, [kind, times]) => ({ ...sum, [kind]: (sum[kind] ?? 0) + times }), {});
 
+const MOST_SENT = 20000; // characters of a refused scene on the page
+
 /**
+ * The picture of a scene that was shown. For one that was refused: its mistakes, and what was sent, never the picture before it.
  * @param {string} id
  * @returns {Promise<void>}
  */
 async function look(id) {
   const response = await fetch(`api/visits/${id}`);
   const seen = await response.json();
+  const refused = response.ok && seen.errors.length > 0;
+  stage.hidden = !response.ok || refused;
+  part('sent').hidden = !refused;
   if (!response.ok || !(stage instanceof SculpoScene)) { part('notes').textContent = 'This scene is gone.'; return; }
-  stage.hidden = false;
-  stage.scene = seen.scene;
-  part('notes').textContent = [seen.title, ...seen.errors].join('\n');
-  stage.scrollIntoView({ block: 'center' });
+  if (!refused) stage.scene = seen.scene;
+  part('sent').textContent = refused ? (JSON.stringify(seen.scene, null, 1) ?? 'No scene was sent.').slice(0, MOST_SENT) : '';
+  part('notes').textContent = [seen.title, ...(refused ? ['The visitor saw no picture. The AI got these mistakes back:'] : []), ...seen.errors].join('\n');
+  part('notes').scrollIntoView({ block: 'center' });
 }
 
 /**
