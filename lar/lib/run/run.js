@@ -14,7 +14,7 @@ const { runErrors, additionErrors } = require('./check-run');
 /** @typedef {{role: string, name: string, model: string, state: 'working' | 'done' | 'repaired' | 'replaced', ms: number, tokens: number, note: string, calls?: import('./ask').Call[]}} Row one agent at work; replaced = it failed, something simpler stands in */
 /** @typedef {{name: string} & Record<string, unknown>} Entry one entry of an `each` list */
 /** @typedef {{about: string, entry: Entry | null}} Order what one call is about */
-/** @typedef {{opening: '{' | '[', tokens: number, messages: (order: Order) => Message[], errorsIn: (raw: unknown, order: Order) => string[], settle: (raw: unknown, order: Order, errors: string[]) => unknown}} Kind tokens = what one call usually takes; settle keeps what is good and returns the result, undefined when there is none */
+/** @typedef {{opening: '{' | '[', tokens: number, messages: (order: Order) => Message[], errorsIn: (raw: unknown, order: Order) => string[], warningsIn?: (raw: unknown, order: Order) => string[], settle: (raw: unknown, order: Order, errors: string[]) => unknown}} Kind tokens = what one call usually takes; warningsIn = what is probably wrong in a correct answer; settle keeps what is good and returns the result, undefined when there is none */
 /** @typedef {(role: string, messages: Message[], how: {model: string, signal: AbortSignal}) => Promise<import('./ask').Answer>} AskModel */
 /** @typedef {{run: Run, kinds: Record<string, Kind>, models: string[], ask: AskModel, onChange: (rows: Row[]) => void, now?: () => number}} Job */
 /** @typedef {{rows: Row[], results: Record<string, unknown>, tokens: number, agents: number}} Outcome */
@@ -79,7 +79,7 @@ async function runAgents({ run, kinds, models, ask, onChange, now = Date.now }) 
     onChange(rows);
     const checked = typeof held === 'string' ? { raw: undefined, errors: [held], tokens: 0, repaired: [], calls: [] } : await orFailed(askChecked({
       ask: (messages) => ask(step.ask, messages, { model, signal: purse.signal }), messages: kind.messages(order), opening: kind.opening,
-      errorsIn: (raw) => kind.errorsIn(raw, order), mayRepair: held.more,
+      errorsIn: (raw) => kind.errorsIn(raw, order), warningsIn: (raw) => kind.warningsIn?.(raw, order) ?? [], mayRepair: held.more,
     }));
     if (typeof held !== 'string') held.release(checked.tokens);
     end(checked);

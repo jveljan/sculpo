@@ -1,8 +1,9 @@
 'use strict';
 // From one sentence to a scene: a planner, then one builder per part and the director, all at the same time. Every answer
-// goes through the core's checker; an answer with errors gets one repair call, and what is still wrong is left out.
+// goes through the core's checker; an answer with errors or warnings gets one repair call, and what is still wrong is left out.
 // After each answer `onChange` gets a scene that can be drawn: parts that are not there yet stand in as plain blocks.
 const { checkScene, LIMITS } = require('../../src/scene.js');
+const { reviewScene } = require('../../src/review.js');
 const { solidBox } = require('../../src/field.js');
 const { resized } = require('../../src/resize.js');
 const { PLANNER, BUILDER, DIRECTOR } = require('./guide');
@@ -60,6 +61,14 @@ function readPlan(raw) {
 const partErrors = (primitives, materials) => (Array.isArray(primitives) ? checkScene({ materials, parts: { part: primitives } }).errors : ['the answer is not a JSON list of entries']);
 
 /**
+ * What is probably wrong in a correct part: pieces that almost touch the rest.
+ * @param {unknown} primitives
+ * @param {Raw} materials
+ * @returns {string[]}
+ */
+const partWarnings = (primitives, materials) => reviewScene({ materials, parts: { part: primitives } });
+
+/**
  * A block of the planned size, shown until (or instead of) the real part.
  * @param {PlannedPart} part
  * @returns {unknown[]}
@@ -89,6 +98,14 @@ function fitToPlan(primitives, { base, size }) {
 }
 
 /**
+ * A staging with blocks in place of the parts.
+ * @param {Raw} stage
+ * @param {Plan} plan
+ * @returns {Raw}
+ */
+const onBlocks = ({ light, things, camera, cues }, plan) => ({ materials: { [WAITING]: PLAIN }, parts: Object.fromEntries(plan.parts.map((part) => [part.name, standIn(part)])), light, things, camera, cues });
+
+/**
  * The director's answer, checked against blocks in place of the parts.
  * @param {unknown} raw
  * @param {Plan} plan
@@ -97,10 +114,17 @@ function fitToPlan(primitives, { base, size }) {
 function stageErrors(raw, plan) {
   const stage = fields(raw);
   if (!Array.isArray(stage.things) || stage.things.length === 0) return ['things: needs at least one'];
-  const { light, things, camera, cues, ...others } = stage;
-  const blocks = Object.fromEntries(plan.parts.map((part) => [part.name, standIn(part)]));
-  return [...Object.keys(others).map((name) => `unknown field "${name}"`), ...checkScene({ materials: { [WAITING]: PLAIN }, parts: blocks, light, things, camera, cues }).errors];
+  const { light: _light, things: _things, camera: _camera, cues: _cues, ...others } = stage;
+  return [...Object.keys(others).map((name) => `unknown field "${name}"`), ...checkScene(onBlocks(stage, plan)).errors];
 }
+
+/**
+ * What is probably wrong in a correct staging, measured with blocks of the planned sizes: things in the ground, sideways or tiny.
+ * @param {unknown} raw
+ * @param {Plan} plan
+ * @returns {string[]}
+ */
+const stageWarnings = (raw, plan) => reviewScene(onBlocks(fields(raw), plan));
 
 /**
  * Everything side by side, until the director has answered.
@@ -157,7 +181,7 @@ function settlePart(raw, plan, part) {
 async function buildPart({ ask, begin, plan, outline, part }) {
   const end = begin('builder', part.name);
   const errorsIn = (/** @type {unknown} */ raw) => partErrors(raw, plan.materials);
-  const built = await orFailed(askChecked({ ask: (messages) => ask('builder', messages), opening: '[', errorsIn,
+  const built = await orFailed(askChecked({ ask: (messages) => ask('builder', messages), opening: '[', errorsIn, warningsIn: (raw) => partWarnings(raw, plan.materials),
     messages: [{ role: 'system', content: BUILDER }, { role: 'user', content: `${outline}\n\nBuild only this part: "${part.name}", base ${part.base}, size ${JSON.stringify(part.size)}.` }] }));
   end(built);
   return settlePart(built.raw, plan, part);
@@ -170,7 +194,7 @@ async function buildPart({ ask, begin, plan, outline, part }) {
  */
 async function directScene({ ask, begin, plan, outline }) {
   const end = begin('director', 'staging');
-  const staged = await orFailed(askChecked({ ask: (messages) => ask('director', messages), opening: '{', errorsIn: (raw) => stageErrors(raw, plan),
+  const staged = await orFailed(askChecked({ ask: (messages) => ask('director', messages), opening: '{', errorsIn: (raw) => stageErrors(raw, plan), warningsIn: (raw) => stageWarnings(raw, plan),
     messages: [{ role: 'system', content: DIRECTOR }, { role: 'user', content: outline }] }));
   end(staged);
   return staged.errors.length ? null : fields(staged.raw);
@@ -213,4 +237,4 @@ async function makeScene({ brief, ask, onChange, now = Date.now }) {
   return snapshot();
 }
 
-module.exports = { makeScene, readPlan, jsonIn, fitToPlan, partErrors, stageErrors, settlePart, assemble, outlineOf };
+module.exports = { makeScene, readPlan, jsonIn, fitToPlan, partErrors, partWarnings, stageErrors, stageWarnings, settlePart, assemble, outlineOf };

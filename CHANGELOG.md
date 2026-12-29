@@ -1,5 +1,11 @@
 # Changes
 
+## 0.4.0
+
+- Camera: `frame` names what to show, and the engine finds `look` and `distance`, also for things that move.
+- `reviewScene` measures a correct scene and warns about pieces that float, things in the ground, things that move sideways and a camera too far away. The agents get these warnings back once, and so does an AI that uses the MCP server.
+- The planner, the builders and the MCP guide now have the same rule for which way things face: a train is longest along z.
+
 ## 0.3.1
 
 - A page for people who want to build Sculpo together, with first tasks (CONTRIBUTING.md), and an invitation on the front page.

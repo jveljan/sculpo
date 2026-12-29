@@ -33,7 +33,7 @@ The scene plays inside the chat in apps that support MCP Apps. In other apps, yo
 | Tool | What it does |
 |---|---|
 | `sculpo_guide` | explains the scene language and how to make a good scene |
-| `sculpo_show` | checks a scene and shows it, or names each mistake so that the AI can correct it |
+| `sculpo_show` | checks a scene and shows it, or names each mistake so that the AI can correct it; also warns about what looks wrong, such as a head that floats |
 | `sculpo_feedback` | sends the makers what you think, when you ask your AI to do so |
 
 ## What is kept

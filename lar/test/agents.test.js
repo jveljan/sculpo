@@ -56,6 +56,20 @@ test('a wrong answer gets the mistakes back once', async () => {
   assert.deepEqual(done.scene.things, STAGE.things);
 });
 
+test('a correct answer with warnings is asked for once more, and the better one stays', async () => {
+  const floating = [...PART, { shape: 'ball', size: 0.4, at: [0, 1.5, 0], material: 'red' }];
+  const fixed = [...PART, { shape: 'ball', size: 0.4, at: [0, 1.3, 0], material: 'red' }];
+  const build = async (/** @type {unknown} */ second) => {
+    const { done } = await run(model((role, call, asked) => ({ planner: PLAN, director: STAGE, builder: !asked.includes('part: "ball"') ? PART : call === 1 ? floating : second })[role]));
+    return { ...done.steps.find((step) => step.name === 'ball'), solids: Object(done.scene.parts).ball.length };
+  };
+  const good = await build(fixed);
+  assert.equal(good.state, 'repaired');
+  assert.match(String(good.note), /parts\.part\[1\]: touches nothing\. It is 0\.1 above/);
+  const [same, broken] = [await build(floating), await build('I like it so')];
+  assert.deepEqual([same.state, same.solids, broken.state, broken.solids], ['done', 2, 'done', 2]);
+});
+
 test('a builder that fails twice keeps its correct pieces, or leaves a block', async () => {
   const wrong = { shape: 'blob', size: 1 };
   const script = model((role, _, asked) => ({ planner: PLAN, director: STAGE, builder: asked.includes('part: "ball"') ? [...PART, wrong] : 'I cannot do that' })[role]);

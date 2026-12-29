@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { checkScene } = require('../../src/scene.js');
 const { solidBox } = require('../../src/field.js');
-const { GUIDE, BUILDER } = require('../lib/guide.js');
+const { GUIDE, ALONE, PLANNER, BUILDER, DIRECTOR } = require('../lib/guide.js');
 const { fitToPlan, settlePart } = require('../lib/pipeline.js');
 
 const PLAN = { title: '', materials: { m: {} }, parts: [], staging: '' };
@@ -27,6 +27,11 @@ test('the examples in the guide are correct scenes', () => {
   const { materials } = scene;
   const part = JSON.parse(BUILDER.slice(BUILDER.lastIndexOf(': [') + 2));
   assert.deepEqual(checkScene({ materials, parts: { part } }).errors, []);
+});
+
+test('everybody who sizes, builds or places something knows which way things face', () => {
+  [ALONE, PLANNER, BUILDER].forEach((text) => assert.match(text, /Everything with a front faces \+z/));
+  [ALONE, DIRECTOR].forEach((text) => assert.match(text, /To look right \(\+x\) use "turn" \[0,90,0\]/));
 });
 
 test('a part with helpers gets its planned size and stands on the ground', () => {

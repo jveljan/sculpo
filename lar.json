@@ -1,4 +1,4 @@
-{ "lar": 1, "name": "sculpo", "version": "0.3.1", "license": "MIT", "main": "lar/server.js", "icon": "icon.svg", "permissions": ["llm"], "title": "Sculpo",
+{ "lar": 1, "name": "sculpo", "version": "0.4.0", "license": "MIT", "main": "lar/server.js", "icon": "icon.svg", "permissions": ["llm"], "title": "Sculpo",
   "x-goal": "Draw 3D scenes that agents write as data, on the viewer's own GPU, and build such a scene from one sentence.",
   "description": "Small 3D scenes that move, made from a sentence. Pick one to look around, or describe your own.",
   "x-uses": ["theme"], "x-category": "create",
@@ -12,8 +12,8 @@
         "schema": { "type": "object", "required": ["id"], "properties": { "id": { "type": "string", "maxLength": 40 } } } },
       { "name": "sculpo.guide", "kind": "read", "description": "Read this before writing scene data yourself: the scene language with its shapes, helpers, fields and an example.",
         "schema": { "type": "object", "properties": {} } },
-      { "name": "sculpo.check", "kind": "read", "description": "Check scene data without storing it. Returns {ok, errors}; each error names its place, for example parts.mug[1].size.",
+      { "name": "sculpo.check", "kind": "read", "description": "Check scene data without storing it. Returns {ok, errors, warnings}; each error names its place, for example parts.mug[1].size. Warnings name what is probably not meant, such as a head that floats.",
         "schema": { "type": "object", "required": ["scene"], "properties": { "scene": { "type": "object", "description": "Scene {light?, materials, parts, things, camera?, cues?}" } } } },
-      { "name": "sculpo.show", "kind": "write", "description": "Check scene data you wrote and store it as a scene the user can open. Returns {id, title, url}; refused with errors when the check fails.",
+      { "name": "sculpo.show", "kind": "write", "description": "Check scene data you wrote and store it as a scene the user can open. Returns {id, title, url, warnings}; refused with errors when the check fails.",
         "schema": { "type": "object", "required": ["scene"], "properties": { "scene": { "type": "object", "description": "Scene {light?, materials, parts, things, camera?, cues?}" }, "title": { "type": "string", "maxLength": 120 } } } }
     ] } }

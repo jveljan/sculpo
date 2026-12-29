@@ -82,7 +82,7 @@ const player = createPlayer(document.querySelector('canvas'));
 player.show(scene);
 ```
 
-`createPlayer` returns `show`, `play`, `pause`, `seek`, `report`, `measure` and `dispose`. `checkScene`, `solidBox` (how large a part really is) and `resized` (make a written part larger) also run in Node.
+`createPlayer` returns `show`, `play`, `pause`, `seek`, `report`, `measure` and `dispose`. `checkScene`, `reviewScene` (what looks wrong in a correct scene), `solidBox` (how large a part really is) and `resized` (make a written part larger) also run in Node.
 
 ## Write a scene
 

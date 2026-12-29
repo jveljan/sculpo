@@ -42,6 +42,12 @@ test('sculpo_show names every mistake, and accepts a correct scene in few words'
   assert.deepEqual(JSON.parse(inflateRawSync(Buffer.from(String(packed), 'base64url')).toString()), SCENE, 'the link holds the scene');
 });
 
+test('sculpo_show shows a scene that looks wrong, and says what to correct', () => {
+  const { isError, content: [{ text }] } = call('sculpo_show', { title: 'Ball', scene: { ...SCENE, camera: { distance: 60 } } });
+  assert.equal(isError, undefined);
+  assert.match(text, /^Shown: [\s\S]*camera: everything together takes only [\s\S]*only once[\s\S]*play\.html#/);
+});
+
 test('sculpo_guide holds the language, and its example is a correct scene', () => {
   const { text } = call('sculpo_guide', {}).content[0];
   assert.match(text, /# Scene language[\s\S]*# Making a good scene/);

@@ -4,6 +4,7 @@ import { add, rotate, rotationOf, turnAfter, turnOf } from './pose.js';
 import { copiesIn, entries } from './part.js';
 import { posesOf } from './copies.js';
 import { SHAPES } from './shapes.js';
+import { ALL, FRAMES, framed } from './frame.js';
 import { color, complain, fields, inside, list, number, refuseUnknown, vector, word } from './read.js';
 
 /** @typedef {import('./pose.js').Vec3} Vec3 */
@@ -89,12 +90,28 @@ const CAMERA = { look: [0, 1, 0], orbit: 30, tilt: 18, distance: 8, fov: 35 };
  * @returns {Camera}
  */
 function camera(given, place) {
-  refuseUnknown(given, Object.keys(CAMERA), place);
+  refuseUnknown(given, [...Object.keys(CAMERA), 'frame'], place);
+  if (given.frame !== undefined && (given.look !== undefined || given.distance !== undefined)) complain(place, 'frame already sets look and distance: leave them out');
   return {
     look: vector(given.look, CAMERA.look, inside(place, '.look')),
     orbit: number(given.orbit, CAMERA.orbit, [-3600, 3600], inside(place, '.orbit')), tilt: number(given.tilt, CAMERA.tilt, [-5, 89], inside(place, '.tilt')),
     distance: number(given.distance, CAMERA.distance, [0.1, 500], inside(place, '.distance')), fov: number(given.fov, CAMERA.fov, [10, 100], inside(place, '.fov')),
   };
+}
+
+/**
+ * What the camera is asked to frame.
+ * @param {unknown} raw one name, or a list of names
+ * @param {string[]} ids
+ * @param {Place} place
+ * @returns {string[]} the names that exist
+ */
+function frame(raw, ids, place) {
+  if (raw === undefined) return [];
+  const names = Array.isArray(raw) ? raw : [raw];
+  if (!names.length) complain(place, `needs the id of a thing, a list of ids, or "${ALL}"`);
+  names.filter((name) => name !== ALL && !ids.includes(name)).forEach((name) => complain(place, `no thing ${JSON.stringify(name)} (the id of a thing, a list of ids, or "${ALL}")`));
+  return names.filter((name) => name === ALL || ids.includes(name));
 }
 
 /**
@@ -165,7 +182,13 @@ export function checkScene(raw) {
   Object.entries(counts).filter(([name, count]) => count > LIMITS[/** @type {keyof typeof counts} */ (name)]).forEach(([name, count]) => complain(at(name), `at most ${LIMITS[/** @type {keyof typeof counts} */ (name)]}, got ${count}`)); // the keys of counts
   const ids = written.map((one) => String(one.given.id));
   const things = written.slice(0, LIMITS.things).map((one, index) => thing(one, { parts: Object.keys(parts), earlier: ids.slice(0, index) }));
-  const cues = list(given.cues).slice(0, LIMITS.cues).map((value, index) => cue(value, ids, at(`cues[${index}]`))).toSorted((one, other) => one.at - other.at);
+  const shots = list(given.cues).slice(0, LIMITS.cues).map((value, index) => {
+    const step = cue(value, ids, at(`cues[${index}]`));
+    return { step, frame: step.who === 'camera' ? frame(fields(fields(value).to).frame, ids, at(`cues[${index}].to.frame`)) : [] };
+  }).toSorted((one, other) => one.step.at - other.step.at);
+  if (shots.filter((shot) => shot.frame.length).length > FRAMES) complain(at('cues'), `at most ${FRAMES} of them with frame`);
+  const cues = shots.map(({ step }) => step);
+  const first = frame(fields(given.camera).frame, ids, at('camera.frame'));
   const scene = { light: light(given.light, at('light')), materials, parts, things, camera: camera(fields(given.camera), at('camera')), cues, length: Math.max(0, ...cues.map((step) => step.at + step.for)) };
-  return { ok: errors.length === 0, scene, errors };
+  return { ok: errors.length === 0, scene: errors.length ? scene : framed(scene, first, shots), errors };
 }

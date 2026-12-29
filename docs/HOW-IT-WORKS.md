@@ -29,7 +29,7 @@ The distance formulas exist twice: in `src/shaders.js` for the GPU, and in `src/
 
 1. The **planner** gives the scene a title, its materials, a list of parts with exact sizes, and says in words what happens.
 2. One **builder** per part and the **director** start together. A builder writes only its part. The director places the parts and moves them, and knows them by name and size.
-3. Every answer goes through the checker. An answer with mistakes goes back once, with the place of each mistake. After that, a part keeps its correct entries or stays a plain block.
+3. Every answer goes through the checker. An answer with mistakes goes back once, with the place of each mistake. A correct answer is measured too: when pieces float or a train moves sideways, it goes back once with the numbers, and the better of the two answers is kept. After that, a part keeps its correct entries or stays a plain block.
 
 A finished part is scaled to its planned size and put on the ground, because the director works with the planned sizes. After every answer the scene is saved and drawn again. A part that is not there yet is a grey block. So the first picture appears after one model call, and the whole scene takes about as long as the planner plus the slowest of the others.
 

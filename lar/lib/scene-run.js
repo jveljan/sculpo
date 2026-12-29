@@ -5,7 +5,7 @@ const { runAgents } = require('./run/run');
 const { additionErrors, fields } = require('./run/check-run');
 const { freePlanner, LIMITS, MODELS } = require('./run-guide');
 const { PLANNER, BUILDER, DIRECTOR } = require('./guide');
-const { readPlan, partErrors, stageErrors, settlePart, assemble, outlineOf } = require('./pipeline');
+const { readPlan, partErrors, partWarnings, stageErrors, stageWarnings, settlePart, assemble, outlineOf } = require('./pipeline');
 
 /** @typedef {import('./pipeline').PlannedPart} PlannedPart */
 /** @typedef {import('./pipeline').Snapshot} Snapshot */
@@ -89,7 +89,7 @@ function sceneKinds(brief, bench) {
     plan: planner(PLANNER, (raw) => readPlan(raw).errors, () => ({})),
     'team-plan': planner(freePlanner(bench.ready), (raw) => { const { plan, errors } = readPlan(raw); return errors.length ? errors : teamErrors(raw, plan.parts, Object.keys(bench.ready)); }, (raw) => ({ agents: fields(raw).agents, steps: fields(raw).steps })),
     part: {
-      opening: '[', tokens: 8000, errorsIn: (raw) => partErrors(raw, progress().plan.materials),
+      opening: '[', tokens: 8000, errorsIn: (raw) => partErrors(raw, progress().plan.materials), warningsIn: (raw) => partWarnings(raw, progress().plan.materials),
       messages: (order) => {
         const [part, earlier] = [partOf(order), progress().parts[partOf(order).name]];
         const wish = `Build only this part: "${part.name}", base ${part.base}, size ${JSON.stringify(part.size)}.`;
@@ -103,7 +103,7 @@ function sceneKinds(brief, bench) {
       },
     },
     staging: {
-      opening: '{', tokens: 14000, errorsIn: (raw) => stageErrors(raw, progress().plan),
+      opening: '{', tokens: 14000, errorsIn: (raw) => stageErrors(raw, progress().plan), warningsIn: (raw) => stageWarnings(raw, progress().plan),
       messages: ({ about }) => [{ role: 'system', content: DIRECTOR }, { role: 'user', content: `${outlineOf(brief, progress().plan)}${special(about)}${progress().stage ? `\n\nThis is the first version. Improve it and answer with the whole staging:\n${JSON.stringify(progress().stage)}` : ''}` }],
       settle: (raw, _order, errors) => { if (!errors.length) progress().stage = fields(raw); return progress().stage ?? undefined; },
     },

@@ -31,6 +31,8 @@ A scene is one JSON object. It holds data only, never code, so a scene from a st
 
 **Mistakes.** `checkScene(raw)` returns `{ok, scene, errors}`. Every error names its place, such as `parts.mug[1].size: cylinder needs [radius, height], got [1]`. An unknown field is an error too, so a typing mistake never goes unnoticed.
 
+**Warnings.** A correct scene can still look wrong. `reviewScene(raw)` measures it and returns a list of what is probably not meant: pieces of a part that almost touch the rest, things that stay in the ground or hang just above it, long things that move sideways, wheels on the wrong axle, and a camera that is too far away. For example: `parts.robot[4]: touches nothing. It is 0.12 above parts.robot[1]; move it closer or join them`. Some of it may be meant, so a warning never stops a scene.
+
 ## Materials
 
 `{"color": "#rrggbb", "rough": 0..1, "metal": 0..1, "glow": 0..20}`
@@ -162,13 +164,28 @@ A group or repeat with a `material` gives it to every entry inside that has none
 
 `"camera": {"look": [x, y, z], "orbit", "tilt", "distance", "fov"}`. Orbit 0 is the front, 90 is from the right. Tilt is degrees above the ground.
 
+Instead of `look` and `distance`, say what the camera should show with `frame`: the id of a thing, a list of ids, or `"all"`. The engine then finds both. It keeps these things, and everything that stands `on` them, in the picture from the start until a cue sends the camera elsewhere. A camera cue can `frame` something too, in at most 12 cues.
+
+```json
+{
+  "materials": {"red": {"color": "#e2674c"}, "white": {"color": "#f6ead2"}},
+  "parts": {
+    "tower": [{"shape": "cylinder", "size": [0.4, 3], "stand": true, "material": "white"}],
+    "ball": [{"shape": "ball", "size": 0.3, "at": [0, 0.3, 0], "material": "red"}]
+  },
+  "things": [{"id": "tower", "part": "tower"}, {"id": "ball", "part": "ball", "at": [2, 0, 1]}],
+  "camera": {"frame": "all", "orbit": 20, "tilt": 15},
+  "cues": [{"who": "camera", "at": 1, "for": 2, "to": {"frame": "ball"}}]
+}
+```
+
 `"light": {"sky": "#rrggbb", "ground": "#rrggbb", "sun": {"orbit", "tilt", "strength"}}`. There is always an endless flat ground.
 
 ## Cues
 
 `{"who", "at", "for", "ease", "to"}`
 
-A cue starts at second `at` and takes `for` seconds to bring a thing to a new `at`, `turn` or `scale`, or the camera to a new `look`, `orbit`, `tilt`, `distance` or `fov`. The values say where it ends, not how far it moves. `ease` is `smooth` (default), `linear`, `in`, `out` or `back`. A scene starts over one second after its last cue.
+A cue starts at second `at` and takes `for` seconds to bring a thing to a new `at`, `turn` or `scale`, or the camera to a new `frame`, `look`, `orbit`, `tilt`, `distance` or `fov`. The values say where it ends, not how far it moves. `ease` is `smooth` (default), `linear`, `in`, `out` or `back`. A scene starts over one second after its last cue.
 
 ## Limits
 

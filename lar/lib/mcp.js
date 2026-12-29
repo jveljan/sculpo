@@ -7,6 +7,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { deflateRawSync } = require('node:zlib');
 const { checkScene } = require('../../src/scene.js');
+const { reviewScene } = require('../../src/review.js');
 const { version } = require('../../lar.json');
 const { GUIDE, ALONE } = require('./guide');
 
@@ -27,7 +28,7 @@ const TOOLS = [
     description: 'The language of Sculpo scenes: small moving 3D scenes written as JSON. Read this once before the first sculpo_show.',
     inputSchema: { type: 'object', properties: {} } },
   { name: 'sculpo_show', title: 'Show a 3D scene', annotations: { readOnlyHint: true, openWorldHint: false },
-    description: 'Check a Sculpo scene and show it, moving, in the chat. Use it when the user wants a 3D scene, model or animation. Call sculpo_guide first. A scene with mistakes is not shown: the answer names each place, for example parts.mug[1].size; correct them and call again. Sculpo keeps the title and the scene for 30 days to improve, without knowing whose they are, so put nothing private in them.',
+    description: 'Check a Sculpo scene and show it, moving, in the chat. Use it when the user wants a 3D scene, model or animation. Call sculpo_guide first. A scene with mistakes is not shown: the answer names each place, for example parts.mug[1].size; correct them and call again. A shown scene can come with warnings, such as a head that floats. Sculpo keeps the title and the scene for 30 days to improve, without knowing whose they are, so put nothing private in them.',
     inputSchema: { type: 'object', required: ['title', 'scene'], properties: {
       title: { type: 'string', maxLength: 120, description: '2 to 5 words' },
       scene: { type: 'object', description: 'The whole scene: {light?, materials, parts, things, camera?, cues?}' } } },
@@ -81,7 +82,11 @@ function show({ title, scene }, { visits, home }) {
   visits.scene({ title, scene, errors: empty ? ['things: nothing to see'] : checked.errors });
   if (!checked.ok) return say(`Not shown. Correct these and call sculpo_show again:\n${checked.errors.slice(0, MOST_ERRORS).join('\n')}`, true);
   if (empty) return say('Not shown. things: nothing to see, place at least one part.', true);
-  return say(`Done: the scene is correct, and apps with MCP Apps already show it to the user. Finish now with one short sentence. Do not check or improve the scene unless the user asks, and do not repeat the link below.\nOnly if this app cannot show the scene, give the user this link, unchanged and complete:\n${linkOf(home, scene)}`);
+  const warnings = reviewScene(scene);
+  const next = warnings.length
+    ? `Shown: the scene is correct, and apps with MCP Apps already show it to the user. But measuring it found this:\n${warnings.join('\n')}\nIf you did not mean it, correct it and call sculpo_show once more, only once. If you meant it, finish now with one short sentence. Do not repeat the link below.`
+    : 'Done: the scene is correct, and apps with MCP Apps already show it to the user. Finish now with one short sentence. Do not check or improve the scene unless the user asks, and do not repeat the link below.';
+  return say(`${next}\nOnly if this app cannot show the scene, give the user this link, unchanged and complete:\n${linkOf(home, scene)}`);
 }
 
 /**

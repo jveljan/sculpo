@@ -2,6 +2,7 @@
 // The Lar's side of the core: model calls and the tool relay. Tools answer within seconds; making a scene goes on after.
 const http = require('node:http');
 const { checkScene } = require('../../src/scene.js');
+const { reviewScene } = require('../../src/review.js');
 const { GUIDE } = require('./guide');
 const { WAYS } = require('./makes');
 
@@ -63,7 +64,7 @@ function createHandlers({ box, store, makes }) {
   const urlOf = (/** @type {string} */ id) => `/lar/${box.name}/?id=${id}`;
   return {
     [`${box.name}.guide`]: () => ({ text: GUIDE }),
-    [`${box.name}.check`]: ({ scene }) => { const { ok, errors } = checkScene(scene); return { ok, errors }; },
+    [`${box.name}.check`]: ({ scene }) => { const { ok, errors } = checkScene(scene); return { ok, errors, warnings: reviewScene(scene) }; },
     [`${box.name}.make`]: ({ brief, way }) => { const { id, state } = makes.start(briefOf(brief), wayOf(way)); return { id, state, url: urlOf(id) }; },
     [`${box.name}.status`]: ({ id }) => {
       const saved = store.get(String(id));
@@ -77,7 +78,7 @@ function createHandlers({ box, store, makes }) {
       if (!checked.scene.things.some((thing) => thing.part)) throw new Error('things: nothing to see, place at least one part');
       const saved = store.create({ title: typeof title === 'string' && title ? title.slice(0, 120) : 'Untitled scene', brief: '' });
       store.save({ ...saved, state: 'ready', scene: Object.fromEntries(Object.entries(Object(scene))) });
-      return { id: saved.id, title: saved.title, url: urlOf(saved.id) };
+      return { id: saved.id, title: saved.title, url: urlOf(saved.id), warnings: reviewScene(scene) };
     },
   };
 }
