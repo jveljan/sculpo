@@ -3,12 +3,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import * as shaders from '../src/shaders.js';
+import * as shaders from '../src/render/shaders.js';
 import { checkScene } from '../src/scene.js';
 import { momentAt } from '../src/timeline.js';
-import { packScene, unfolded, TEXELS, WIDTH } from '../src/pack.js';
-import { fieldOf, solidBox } from '../src/field.js';
-import { eyeOf, lampsOf, LAMPS } from '../src/views.js';
+import { packScene, unfolded, TEXELS, WIDTH } from '../src/shape/pack.js';
+import { fieldOf, solidBox } from '../src/shape/field.js';
+import { eyeOf, lampsOf, LAMPS } from '../src/render/views.js';
 
 const SOURCE = path.join(import.meta.dirname, '..', 'src');
 const EXAMPLES = path.join(import.meta.dirname, '..', 'examples');
@@ -24,10 +24,19 @@ test('every example passes the check and shows something', () => {
   });
 });
 
-test('the engine imports nothing but itself', () => {
-  const folder = SOURCE;
-  fs.readdirSync(folder).filter((name) => name.endsWith('.js')).forEach((name) => {
-    [...fs.readFileSync(path.join(folder, name), 'utf8').matchAll(/^(?:import|export) .* from '([^']+)'/gm)].forEach(([, from]) => assert.match(from, /^\.\/[a-z]+\.js$/, name));
+const MODULES = ['base', 'shape', 'motion', 'stage', 'render'];
+
+test('the engine imports nothing but itself, and a module only itself and the base', () => {
+  const names = fs.readdirSync(SOURCE, { recursive: true, encoding: 'utf8' }).map((name) => name.replaceAll('\\', '/')).filter((name) => name.endsWith('.js'));
+  assert.deepEqual([...new Set(names.filter((name) => name.includes('/')).map((name) => name.split('/')[0]))].toSorted(), MODULES.toSorted());
+  names.forEach((name) => {
+    const [folder, inside] = [path.posix.dirname(name), name.includes('/')];
+    [...fs.readFileSync(path.join(SOURCE, name), 'utf8').matchAll(/^(?:import|export)\b[^'"]*?\bfrom\s+['"]([^'"]+)['"]|^import\s+['"]([^'"]+)['"]/gm)].forEach(([, from, bare]) => {
+      const target = path.posix.join(folder, from ?? bare);
+      assert.match(from ?? bare, /^\.{1,2}\//, name);
+      assert.ok(names.includes(target), `${name} imports ${target}`);
+      if (inside) assert.ok([folder, 'base'].includes(path.posix.dirname(target)), `${name} may not import ${target}`);
+    });
   });
 });
 

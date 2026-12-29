@@ -7,6 +7,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const lar = require('../lar.json');
+const { fileFor } = require('./lib/files');
 const { createStore } = require('./lib/store');
 const { createMakes } = require('./lib/makes');
 const { createShelf } = require('./lib/shelf');
@@ -36,20 +37,6 @@ const THEME = '<link rel="stylesheet" href="/lar/theme/theme.css"><script src="/
  * @returns {void}
  */
 const send = (response, status, body) => { response.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(body)); };
-
-/**
- * The file behind a path: the lab from web/, the rest from known folders of the repository. Only plain names, so nothing else can be reached.
- * @param {string} pathname
- * @returns {string | null}
- */
-function fileFor(pathname) {
-  if (pathname === '/' || pathname === '/index.html') return path.join(__dirname, 'web', 'index.html');
-  if (pathname === '/icon.svg') return path.join(ROOT, 'icon.svg');
-  if (pathname === '/site/') return path.join(ROOT, 'site', 'index.html');
-  const [, folder, name] = /^\/((?:src|examples|docs|site|site\/pictures)\/)?([A-Za-z0-9-]+\.(?:js|json|css|jpg|md|html))$/.exec(pathname) ?? [];
-  const file = name ? path.join(...(folder ? [ROOT, folder] : [__dirname, 'web']), name) : '';
-  return file && fs.existsSync(file) ? file : null;
-}
 
 /**
  * @param {http.IncomingMessage} request

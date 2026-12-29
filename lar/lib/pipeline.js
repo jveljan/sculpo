@@ -4,8 +4,8 @@
 // After each answer `onChange` gets a scene that can be drawn: parts that are not there yet stand in as plain blocks.
 const { checkScene, LIMITS } = require('../../src/scene.js');
 const { reviewScene } = require('../../src/review.js');
-const { solidBox } = require('../../src/field.js');
-const { resized } = require('../../src/resize.js');
+const { solidBox } = require('../../src/shape/field.js');
+const { resized } = require('../../src/shape/resize.js');
 const { PLANNER, BUILDER, DIRECTOR } = require('./guide');
 const { askChecked, jsonIn, orFailed } = require('./run/ask');
 

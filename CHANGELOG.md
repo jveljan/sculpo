@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased
+
+- The engine is split into modules: shape, motion, stage, render, and a shared base. Scenes, pictures and what `sculpo` exports stay the same. Programs that import single files from `src` find most of them in the folder of their module.
+
 ## 0.4.0
 
 - Camera: `frame` names what to show, and the engine finds `look` and `distance`, also for things that move.

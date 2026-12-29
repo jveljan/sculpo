@@ -7,7 +7,7 @@ const { checkScene } = require('../../src/scene.js');
 
 const PLAN = { title: 'Red ball', materials: { red: { color: '#cc3322' } }, parts: [{ name: 'ball', size: [1, 1, 1], what: 'a ball' }, { name: 'base', size: [2, 0.2, 2], what: 'a plate' }], staging: 'The ball drops.' };
 const PART = [{ shape: 'ball', size: 0.5, at: [0, 0.5, 0], material: 'red' }];
-const { boxAround } = require('../../src/pack.js');
+const { boxAround } = require('../../src/shape/pack.js');
 const STAGE = { things: [{ id: 'base', part: 'base' }, { id: 'ball', part: 'ball', at: [0, 3, 0] }], cues: [{ who: 'ball', at: 0, for: 1, to: { at: [0, 0.2, 0] } }] };
 
 /**

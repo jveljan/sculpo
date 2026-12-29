@@ -130,7 +130,7 @@ That GPU needs 17 ms or less for smooth motion, so these scenes play with fewer 
 npm test
 ```
 
-The tests need no browser. The folder `types` is made from the comments in `src`; `npm run types` checks the source and writes it again (it downloads TypeScript with npx). The files in `src` import only each other, and a test keeps it that way. Everything for Domus is in `lar`. The distance formulas exist twice, in `src/shaders.js` for the GPU and in `src/distance.js` for the CPU, so change both.
+The tests need no browser. The folder `types` is made from the comments in `src`; `npm run types` checks the source and writes it again (it downloads TypeScript with npx). The files in `src` import only each other, and a test keeps it that way. Everything for Domus is in `lar`. The distance formulas exist twice, in `src/render/shaders.js` for the GPU and in `src/shape/distance.js` for the CPU, so change both.
 
 ## License
 

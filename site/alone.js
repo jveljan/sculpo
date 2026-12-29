@@ -1,6 +1,6 @@
 // Scenes around a piece of one: a part alone, or an example from the documents.
 import { checkScene } from '../src/scene.js';
-import { solidBox } from '../src/field.js';
+import { solidBox } from '../src/shape/field.js';
 
 /** The materials that the examples in the documents name. */
 export const MATERIALS = { red: { color: '#e2674c', rough: 0.4 }, blue: { color: '#3f7fb5', rough: 0.4 }, white: { color: '#f6ead2', rough: 0.45 }, wood: { color: '#a9744a', rough: 0.6 }, steel: { color: '#dfe4ea', rough: 0.25, metal: 1 }, gold: { color: '#e3aa3c', rough: 0.3 }, clay: { color: '#c9764f', rough: 0.55 } };

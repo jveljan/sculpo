@@ -1,22 +1,22 @@
 // What the checker cannot say: a scene can be correct and still look wrong. This measures it, and names what is probably a
 // mistake, with numbers. Some of it may be meant, so these are warnings and never stop a scene.
-import { add, dot, rotate, stretch, subtract } from './pose.js';
-import { bothSides, boxOf, extentOf } from './shapes.js';
-import { writtenOut } from './copies.js';
-import { copyDistance } from './distance.js';
-import { entries } from './part.js';
+import { add, dot, rotate, spread, stretch, subtract } from './base/pose.js';
+import { bothSides, boxOf, extentOf } from './shape/shapes.js';
+import { writtenOut } from './shape/copies.js';
+import { copyDistance } from './shape/distance.js';
+import { entries } from './shape/part.js';
 import { checkScene } from './scene.js';
-import { fields, list } from './read.js';
-import { boxesOf, filledAt, secondsOf, spread } from './extent.js';
-import { eyeOf } from './views.js';
+import { fields, list } from './base/read.js';
+import { boxesOf, filledAt, secondsOf } from './extent.js';
+import { eyeOf } from './render/views.js';
 import { momentAt } from './timeline.js';
 
-/** @typedef {import('./pose.js').Vec3} Vec3 */
-/** @typedef {import('./shapes.js').Primitive} Primitive */
-/** @typedef {import('./shapes.js').Box} Box */
+/** @typedef {import('./base/pose.js').Vec3} Vec3 */
+/** @typedef {import('./shape/shapes.js').Primitive} Primitive */
+/** @typedef {import('./shape/shapes.js').Box} Box */
 /** @typedef {import('./scene.js').Scene} Scene */
 /** @typedef {import('./extent.js').Filled} Filled */
-/** @typedef {{entry: number, primitive: Primitive, low: Vec3, high: Vec3, away: import('./distance.js').Distance}} Piece one solid of a part; entry = its place in the written list */
+/** @typedef {{entry: number, primitive: Primitive, low: Vec3, high: Vec3, away: import('./shape/distance.js').Distance}} Piece one solid of a part; entry = its place in the written list */
 /** @typedef {{left: number}} Purse what one review may still spend on measuring gaps, in points of solids */
 /** @typedef {{second: number, filled: Filled[], soon: Filled[]}} Look one moment, and the same things a little later */
 

@@ -44,7 +44,7 @@ Read [How it works](docs/HOW-IT-WORKS.md) first, then [the scene language](docs/
 
 - It does one thing, and says why.
 - `npm test` passes. New behavior has a test.
-- `src` imports only itself. Nothing is downloaded from elsewhere.
+- `src` imports only itself, and a module in it only itself and `base`. Nothing is downloaded from elsewhere.
 - Every function has a JSDoc comment with types. `npm run types` checks them.
 - If something new is stored about visitors, [Privacy](docs/PRIVACY.md) says so.
 

@@ -1,43 +1,12 @@
 'use strict';
-// What the agents read: the scene language, and one role text for each step of the pipeline. The sizes and shape names come
-// from the core, so the text cannot drift from the checker.
-const { LIMITS, SHAPES } = require('../../src/scene.js');
+// What the agents read: one role text for each step of the pipeline. The rules of the scene language come from the modules in
+// src, next to the checkers they describe.
+const { SPACE } = require('../../src/base/guide.js');
+const { MATERIAL_RULES, PART_RULES } = require('../../src/shape/guide.js');
+const { CUE_RULES, THING_RULES } = require('../../src/motion/guide.js');
+const { CAMERA_RULES, LIGHT_RULES } = require('../../src/stage/guide.js');
 
-const SHAPE_LINES = Object.entries(SHAPES).map(([name, sizes]) => `- "${name}": size [${sizes.join(', ')}]`).join('\n');
-
-const SPACE = `Space: x is right, y is up, z is towards the viewer. The ground is y = 0. One unit is about the height of a chair. Angles are degrees, turned around x, then y, then z.`;
-
-const PART_RULES = `A part is a JSON list of entries (at most ${LIMITS.solids} solids; 4 to 16 entries is usually right). The simple entry is one solid:
-{"shape", "size", "at": [x,y,z], "turn": [x,y,z], "round": 0.05, "op": "add"|"cut"|"keep"|"paint", "blend": 0.1, "mirror": true, "material": "name"}
-Shapes, all centred on "at"; cylinder, cone and capsule stand along y, a ring lies flat around y:
-${SHAPE_LINES}
-- "round" softens the edges of box, cylinder and cone without making them bigger. Use it almost always: hard edges look cheap.
-- Entries apply in order. "cut" removes its shape from everything BEFORE it in the list; later entries are not cut. "keep" keeps only the overlap.
-- "paint" colours the surface inside its shape and adds nothing: stripes, spots, squares. Never stick thin pieces on for colour.
-- "blend" melts an entry softly into what is already there (0.03 to 0.2). Use it where things grow together, not where they are separate pieces.
-- "mirror": true also draws the entry at -x. Use it for eyes, ears, legs, wheels.
-- Leave out fields you do not need. Everything but "cut" needs a material; a group or repeat with a material gives it to the entries inside.
-Helpers save you from calculating. Use them whenever they fit:
-- Between two points, for every rod, leg, beam and handle: {"shape": "cylinder"|"box"|"cone"|"capsule", "size": without the height (a cone: [bottom radius, top radius]), "from": [x,y,z], "to": [x,y,z]}, without "at" and "turn".
-- "stand": true on a solid: "at" is its foot, not its middle.
-- Round things with a profile (vase, bottle, column, bell, tree, chess piece): {"turned": [[radius, height], ...] from bottom to top, "smooth": true for a curve, "wall": 0.04 for a hollow vessel}.
-- Bent pipes, arms, tails, handles, ropes: {"tube": [[x,y,z], ...], "thick": radius or [first, last], "smooth": true}.
-- Flat drawings with thickness (gable, star, leaf, fin, letter): {"outline": [[x,y], ...], "depth": 0.2, "round": 0.02}. The line closes by itself.
-- Copies: {"repeat": "ring", "count": 8, "around": "y"|"x"|"z", "of": [entries]} turns them around that axis; {"repeat": "line", "count": 5, "step": [0.4,0,0], "of": [entries]} puts them in a row. Place the first copy; "at" and "turn" beside "repeat" move all of them. Never write out copies by hand.
-- Several entries that belong together at an angle: {"group": [entries], "at", "turn", "scale", "mirror"}. What it cuts or paints stays inside it. Do not put a group that cuts into another one.
-"turned", "tube", "outline" and "group" take "at", "turn", "mirror", "blend" and "material" too; all but "group" take "op".`;
-
-const MATERIAL_RULES = `Materials: {"name": {"color": "#rrggbb", "rough": 0..1, "metal": 0 or 1, "glow": 0..4}}. rough 0.25 is glossy paint, 0.8 is matte. Metal reflects the sky. Glow lights things nearby (lamps, windows, fire: 1.5 to 3).`;
-
-const STAGE_RULES = `"things": [{"id", "part", "on": "id of an earlier thing", "at", "turn", "scale": one number, "spin": [x,y,z] degrees per second}]
-- The same part can be used many times. "on" makes a thing ride on another: its "at" and "turn" are then relative to it. A thing without "part" is an invisible handle, good for groups and orbits.
-- Many equal things: {"repeat": "ring", "count": 6, "around": "y", "of": {one thing}} or {"repeat": "line", "count": 5, "step": [1,0,0], "of": {one thing}}. The copies get the ids "name 1", "name 2" and so on; cues use those. In a ring they turn along, unless "upright": true.
-"camera": {"look": [x,y,z], "orbit": 0 is the front and 90 is from the right, "tilt": degrees above the ground, "distance", "fov"}
-- Better than "look" and "distance": "frame": "thing id", or a list of ids, or "all". The camera then finds both itself, and keeps those things and what rides on them in the picture wherever they go. A camera cue can "frame" too.
-"light": {"sky": "#rrggbb", "ground": "#rrggbb", "sun": {"orbit": -40, "tilt": 45, "strength": 2.6}}. For night: sky about #1b2a4a, ground about #1a2536, strength about 1.2; darker shows nothing.
-"cues": [{"who": "thing id or camera", "at": start second, "for": seconds, "ease": "smooth"|"in"|"out"|"linear"|"back", "to": {fields to reach}}]
-- A thing can reach new "at", "turn", "scale"; the camera new "frame" (or "look" and "distance"), "orbit", "tilt", "fov". Values are where it ends, not how far it moves.
-- The scene plays in a loop and starts over one second after the last cue. A plain jump back to the start is fine: never shrink or hide things for it.`;
+const STAGE_RULES = [THING_RULES, CAMERA_RULES, LIGHT_RULES, CUE_RULES].join('\n');
 
 // Which way things face and go. Everybody who sizes, builds or places something reads the same rule.
 const LENGTH = 'Everything with a front faces +z. So a train, car, boat, cat or fish is longest along z: its depth is larger than its width.';

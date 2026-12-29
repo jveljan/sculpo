@@ -1,15 +1,15 @@
 // How much room the things of a scene take, and when. For programs that judge a scene or frame it, not for drawing.
-import { add, rotate, stretch } from './pose.js';
+import { add, aroundPoints, rotate, stretch } from './base/pose.js';
 import { momentAt } from './timeline.js';
-import { boxAround } from './pack.js';
-import { solidBox } from './field.js';
+import { boxAround } from './shape/pack.js';
+import { solidBox } from './shape/field.js';
 
 /** @typedef {import('./scene.js').Scene} Scene */
 /** @typedef {import('./scene.js').Thing} Thing */
-/** @typedef {import('./shapes.js').Box} Box */
-/** @typedef {import('./shapes.js').Primitive} Primitive */
-/** @typedef {import('./pose.js').Vec3} Vec3 */
-/** @typedef {import('./pose.js').Pose} Pose */
+/** @typedef {import('./shape/shapes.js').Box} Box */
+/** @typedef {import('./shape/shapes.js').Primitive} Primitive */
+/** @typedef {import('./base/pose.js').Vec3} Vec3 */
+/** @typedef {import('./base/pose.js').Pose} Pose */
 /** @typedef {{thing: Thing, pose: Pose, corners: Vec3[], low: Vec3, high: Vec3}} Filled the room one thing takes at one moment; corners = of its turned box */
 
 const EFFORT = 1500; // how many solids times solids are measured exactly in one scene; it keeps a server quick
@@ -27,15 +27,6 @@ export function boxesOf(parts) {
     return { boxes, left: effort > left ? left : left - effort };
   }, { boxes: /** @type {Map<string, Box>} */ (new Map()), left: EFFORT }).boxes;
 }
-
-/**
- * The smallest upright box around points.
- * @param {Vec3[]} points at least one
- * @returns {{low: Vec3, high: Vec3}}
- */
-export const aroundPoints = (points) => points.reduce(({ low, high }, [x, y, z]) => ({
-  low: [Math.min(low[0], x), Math.min(low[1], y), Math.min(low[2], z)], high: [Math.max(high[0], x), Math.max(high[1], y), Math.max(high[2], z)],
-}), { low: /** @type {Vec3} */ ([Infinity, Infinity, Infinity]), high: /** @type {Vec3} */ ([-Infinity, -Infinity, -Infinity]) });
 
 /**
  * @param {Box} box
@@ -67,12 +58,3 @@ export function filledAt(scene, boxes, second) {
  * @returns {number} how many seconds of it are worth looking at; 0 when nothing moves
  */
 export const secondsOf = (scene) => scene.length || (scene.things.some(({ spin }) => spin.some(Boolean)) ? ENDLESS : 0);
-
-/**
- * Seconds spread evenly from one to another, both included.
- * @param {number} from
- * @param {number} to
- * @param {number} count at least two; one is enough when both are the same
- * @returns {number[]}
- */
-export const spread = (from, to, count) => (to > from ? Array.from({ length: count }, (_, index) => from + (to - from) * index / (count - 1)) : [from]);

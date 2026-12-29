@@ -2,12 +2,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkScene } from '../src/scene.js';
-import { packScene, rowsOf } from '../src/pack.js';
-import { fieldOf, solidBox } from '../src/field.js';
-import { resized } from '../src/resize.js';
-import { turnOf, rotationOf } from '../src/pose.js';
+import { packScene, rowsOf } from '../src/shape/pack.js';
+import { fieldOf, solidBox } from '../src/shape/field.js';
+import { resized } from '../src/shape/resize.js';
+import { turnOf, rotationOf } from '../src/base/pose.js';
 
-/** @typedef {import('../src/pose.js').Vec3} Vec3 */
+/** @typedef {import('../src/base/pose.js').Vec3} Vec3 */
 
 /**
  * @param {object[]} entries as an agent writes them; material m when an entry has none

@@ -1,6 +1,6 @@
 # How it works
 
-Sculpo has two halves. The engine draws a scene that is written as data. The agents write such a scene from one sentence. The engine knows nothing about the agents, so you can use it alone.
+Sculpo has two halves. The engine draws a scene that is written as data. The agents write such a scene from one sentence. The engine never calls a model, so you can use it alone.
 
 | Where | What | Needs |
 |---|---|---|
@@ -10,6 +10,20 @@ Sculpo has two halves. The engine draws a scene that is written as data. The age
 | `lar/lib` | the agents and what they read | the checker, and a function that asks a model |
 | `lar/lib/run` | runs agents and steps that are written as data | nothing |
 | `lar/server.js`, `lar/web` | the app for Domus: the lab, saved scenes, tools | Domus |
+
+## The modules of the engine
+
+Each step from data to picture is a module, a folder in `src`. A language module has its own sections of the scene, a checker for them (`language.js`) and a text that explains them to an agent (`guide.js`).
+
+| Module | Its sections of the scene | What it gives to the others |
+|---|---|---|
+| `src/shape` | `materials`, `parts` | the solids, how large a part really is, and the numbers for the GPU |
+| `src/motion` | `things`, and `cues` that move them | where every thing is at any second |
+| `src/stage` | `light`, `camera`, and `cues` that move the camera | where the camera is at any second |
+| `src/render` | none: it never sees the language | the picture |
+| `src/base` | none | vectors, reading JSON, `repeat` and cues, for all of them |
+
+A module imports only itself and `base`; a test guards that. The files directly in `src` join the modules: `scene.js` checks a whole scene, `timeline.js` gives one moment of it, `renderer.js` and `player.js` draw it, and `review.js` looks for things that are correct but probably wrong.
 
 ## From numbers to a picture
 
@@ -23,7 +37,7 @@ The usual way puts the whole scene into one long formula and compiles a shader f
 4. The same boxes seen from the sun make the shadows. The eight strongest glowing solids light what is around them.
 5. While something moves, the picture gets as many pixels as the GPU can finish in time. When everything stands still, 48 slightly shifted pictures are averaged, and then drawing stops. Nothing is drawn while the canvas is out of sight.
 
-The distance formulas exist twice: in `src/shaders.js` for the GPU, and in `src/distance.js` for the CPU, which uses them to find out how large a part really is after its cuts.
+The distance formulas exist twice: in `src/render/shaders.js` for the GPU, and in `src/shape/distance.js` for the CPU, which uses them to find out how large a part really is after its cuts.
 
 ## From a sentence to a scene
 

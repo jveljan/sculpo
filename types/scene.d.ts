@@ -4,59 +4,28 @@
  * @returns {Checked}
  */
 export function checkScene(raw: unknown): Checked;
-export namespace LIMITS {
-    let solids: number;
-    let parts: number;
-    let things: number;
-    let cues: number;
-    let seconds: number;
-}
+/** @typedef {import('./shape/shapes.js').Primitive} Primitive */
+/** @typedef {import('./shape/language.js').Material} Material */
+/** @typedef {import('./motion/language.js').Thing} Thing */
+/** @typedef {import('./stage/language.js').Camera} Camera */
+/** @typedef {import('./stage/language.js').Light} Light */
+/** @typedef {import('./base/cue.js').Cue} Cue */
+/** @typedef {{light: Light, materials: Record<string, Material>, parts: Record<string, Primitive[]>, things: Thing[], camera: Camera, cues: Cue[], length: number}} Scene */
+/** @typedef {{ok: boolean, scene: Scene, errors: string[]}} Checked */
+export const LIMITS: {
+    cues: number;
+    seconds: number;
+    things: number;
+    solids: number;
+    parts: number;
+};
 export { SHAPES };
-export type Vec3 = import("./pose.js").Vec3;
-export type Primitive = import("./shapes.js").Primitive;
-export type Place = import("./read.js").Place;
-export type Fields = import("./read.js").Fields;
-/**
- * color is linear light, 0..1
- */
-export type Material = {
-    color: Vec3;
-    rough: number;
-    metal: number;
-    glow: number;
-};
-export type Thing = {
-    id: string;
-    part: string;
-    on: string;
-    at: Vec3;
-    turn: Vec3;
-    scale: number;
-    spin: Vec3;
-};
-export type Camera = {
-    look: Vec3;
-    orbit: number;
-    tilt: number;
-    distance: number;
-    fov: number;
-};
-export type Cue = {
-    who: string;
-    at: number;
-    for: number;
-    ease: "linear" | "smooth" | "in" | "out" | "back";
-    to: Partial<Omit<Thing, "id" | "part" | "on">> & Partial<Camera>;
-};
-export type Light = {
-    sky: Vec3;
-    ground: Vec3;
-    sun: {
-        orbit: number;
-        tilt: number;
-        strength: number;
-    };
-};
+export type Primitive = import("./shape/shapes.js").Primitive;
+export type Material = import("./shape/language.js").Material;
+export type Thing = import("./motion/language.js").Thing;
+export type Camera = import("./stage/language.js").Camera;
+export type Light = import("./stage/language.js").Light;
+export type Cue = import("./base/cue.js").Cue;
 export type Scene = {
     light: Light;
     materials: Record<string, Material>;
@@ -71,11 +40,4 @@ export type Checked = {
     scene: Scene;
     errors: string[];
 };
-/**
- * one thing as it was written, or a copy of it
- */
-export type Written = {
-    given: Fields;
-    place: Place;
-};
-import { SHAPES } from './shapes.js';
+import { SHAPES } from './shape/shapes.js';

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { checkScene } from '../src/scene.js';
 import { reviewScene } from '../src/review.js';
 import { boxesOf, filledAt } from '../src/extent.js';
-import { eyeOf } from '../src/views.js';
+import { eyeOf } from '../src/render/views.js';
 import { momentAt } from '../src/timeline.js';
 
 const EXAMPLES = path.join(import.meta.dirname, '..', 'examples');

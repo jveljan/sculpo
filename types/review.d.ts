@@ -5,9 +5,9 @@
  * @returns {string[]} warnings, at most 8; empty for a scene with errors
  */
 export function reviewScene(raw: unknown): string[];
-export type Vec3 = import("./pose.js").Vec3;
-export type Primitive = import("./shapes.js").Primitive;
-export type Box = import("./shapes.js").Box;
+export type Vec3 = import("./base/pose.js").Vec3;
+export type Primitive = import("./shape/shapes.js").Primitive;
+export type Box = import("./shape/shapes.js").Box;
 export type Scene = import("./scene.js").Scene;
 export type Filled = import("./extent.js").Filled;
 /**
@@ -18,7 +18,7 @@ export type Piece = {
     primitive: Primitive;
     low: Vec3;
     high: Vec3;
-    away: import("./distance.js").Distance;
+    away: import("./shape/distance.js").Distance;
 };
 /**
  * what one review may still spend on measuring gaps, in points of solids

@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { checkScene } = require('../../src/scene.js');
-const { solidBox } = require('../../src/field.js');
+const { solidBox } = require('../../src/shape/field.js');
 const { GUIDE, ALONE, PLANNER, BUILDER, DIRECTOR } = require('../lib/guide.js');
 const { fitToPlan, settlePart } = require('../lib/pipeline.js');
 
