@@ -34,5 +34,5 @@ export function lookAround(canvas, wheel) {
  */
 export function seenFrom(moment, look) {
   const { camera } = moment;
-  return { ...moment, camera: { ...camera, orbit: camera.orbit + look.orbit, tilt: Math.min(88, Math.max(1, camera.tilt + look.tilt)), distance: camera.distance * look.zoom } };
+  return { ...moment, camera: { ...camera, orbit: camera.orbit + look.orbit, tilt: Math.min(88, Math.max(1, camera.tilt + look.tilt)), distance: camera.distance * look.zoom, ...(camera.wide === undefined ? {} : { wide: camera.wide * look.zoom }) } };
 }

@@ -2,7 +2,7 @@
 
 ## 0.4.0
 
-- Camera: `frame` names what to show, and the engine finds `look` and `distance`, also for things that move.
+- Camera: `frame` names what to show, and the engine finds `look` and `distance` for the shape of the screen, also for things that move.
 - `reviewScene` measures a correct scene and warns about pieces that float, things in the ground, things that move sideways and a camera too far away. The agents get these warnings back once, and so does an AI that uses the MCP server.
 - The planner, the builders and the MCP guide now have the same rule for which way things face: a train is longest along z.
 

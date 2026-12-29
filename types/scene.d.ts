@@ -34,12 +34,16 @@ export type Thing = {
     scale: number;
     spin: Vec3;
 };
+/**
+ * wide = the distance in a wide picture, only when something is framed (frame.js)
+ */
 export type Camera = {
     look: Vec3;
     orbit: number;
     tilt: number;
     distance: number;
     fov: number;
+    wide?: number;
 };
 export type Cue = {
     who: string;

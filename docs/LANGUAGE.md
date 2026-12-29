@@ -164,7 +164,7 @@ A group or repeat with a `material` gives it to every entry inside that has none
 
 `"camera": {"look": [x, y, z], "orbit", "tilt", "distance", "fov"}`. Orbit 0 is the front, 90 is from the right. Tilt is degrees above the ground.
 
-Instead of `look` and `distance`, say what the camera should show with `frame`: the id of a thing, a list of ids, or `"all"`. The engine then finds both. It keeps these things, and everything that stands `on` them, in the picture from the start until a cue sends the camera elsewhere. A camera cue can `frame` something too, in at most 12 cues.
+Instead of `look` and `distance`, say what the camera should show with `frame`: the id of a thing, a list of ids, or `"all"`. The engine then finds both, and stands closer on a wide screen than on a narrow one when a wide scene allows it. It keeps these things, and everything that stands `on` them, in the picture from the start until a cue sends the camera elsewhere. A camera cue can `frame` something too, in at most 12 cues.
 
 ```json
 {

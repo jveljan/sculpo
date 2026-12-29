@@ -44,6 +44,13 @@ test('frame: the thing fills the picture and stays in it, on wide and upright sc
   assert.ok(Math.max(...reaches) > 0.6, `too far away: ${reaches}`);
 });
 
+test('frame: a wide scene uses the width of a wide screen, also halfway to another shot', () => {
+  const row = sceneOf({ things: [{ id: 'left', part: 'car', at: [-9, 0, 0] }, { id: 'right', part: 'car', at: [9, 0, 0] }], camera: { orbit: 0, tilt: 15, frame: 'all' }, cues: [{ who: 'camera', at: 2, for: 2, to: { distance: 40 } }] });
+  const at = (/** @type {number} */ width, second = 0) => Math.max(...['left', 'right'].map((id) => reachOf(row, { id, second, width, height: 600 })));
+  assert.deepEqual([450, 750, 900, 1067, 1200].filter((width) => at(width) > 0.81 || at(width) < 0.7), []);
+  assert.ok(at(1067, 3) < at(1067) && Math.abs(at(1067, 4) / at(750, 4) - 750 / 1067) < 0.01); // a distance written by hand is the same in every picture
+});
+
 test('frame: a cue can frame another thing, and riders come along', () => {
   const raw = sceneOf({ things: [{ id: 'car', part: 'car' }, { id: 'far', at: [9, 0, 0] }, { id: 'rider', part: 'car', on: 'far', at: [0, 1, 0] }], camera: { ...near, frame: ['car'] }, cues: [{ who: 'camera', at: 1, for: 2, to: { frame: 'far' } }] });
   const { scene } = checkScene(raw);

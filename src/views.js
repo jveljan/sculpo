@@ -1,6 +1,7 @@
 // Turns one moment of a scene into the numbers of a frame: the camera, the sun's view, where each box stands and which
 // glowing things light the scene. Pure, no WebGL.
 import { add, cross, direction, dot, rotate, stretch, subtract, unit } from './pose.js';
+import { distanceIn } from './frame.js';
 
 /** @typedef {import('./pose.js').Vec3} Vec3 */
 /** @typedef {import('./timeline.js').Moment} Moment */
@@ -21,7 +22,7 @@ const FAR = 1000;
  * @returns {Eye}
  */
 export function eyeOf(camera, width, height) {
-  const [x, y, z] = add(camera.look, stretch(direction(camera.orbit, camera.tilt), camera.distance));
+  const [x, y, z] = add(camera.look, stretch(direction(camera.orbit, camera.tilt), distanceIn(camera, width / height)));
   /** @type {Vec3} */
   const eye = [x, Math.max(y, 0.05), z];
   const forward = unit(subtract(camera.look, eye));

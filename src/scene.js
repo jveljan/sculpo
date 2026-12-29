@@ -13,7 +13,7 @@ import { color, complain, fields, inside, list, number, refuseUnknown, vector, w
 /** @typedef {import('./read.js').Fields} Fields */
 /** @typedef {{color: Vec3, rough: number, metal: number, glow: number}} Material color is linear light, 0..1 */
 /** @typedef {{id: string, part: string, on: string, at: Vec3, turn: Vec3, scale: number, spin: Vec3}} Thing */
-/** @typedef {{look: Vec3, orbit: number, tilt: number, distance: number, fov: number}} Camera */
+/** @typedef {{look: Vec3, orbit: number, tilt: number, distance: number, fov: number, wide?: number}} Camera wide = the distance in a wide picture, only when something is framed (frame.js) */
 /** @typedef {{who: string, at: number, for: number, ease: 'linear' | 'smooth' | 'in' | 'out' | 'back', to: Partial<Omit<Thing, 'id' | 'part' | 'on'>> & Partial<Camera>}} Cue */
 /** @typedef {{sky: Vec3, ground: Vec3, sun: {orbit: number, tilt: number, strength: number}}} Light */
 /** @typedef {{light: Light, materials: Record<string, Material>, parts: Record<string, Primitive[]>, things: Thing[], camera: Camera, cues: Cue[], length: number}} Scene */

@@ -1,5 +1,5 @@
 // The camera that frames itself: from "show me the train" to where to look and from how far.
-import { add, cross, direction, dot, stretch, subtract, unit } from './pose.js';
+import { add, cross, direction, dot, mix, stretch, subtract, unit } from './pose.js';
 import { momentAt } from './timeline.js';
 import { aroundPoints, boxesOf, filledAt, secondsOf, spread } from './extent.js';
 
@@ -12,7 +12,8 @@ import { aroundPoints, boxesOf, filledAt, secondsOf, spread } from './extent.js'
 
 export const ALL = 'all'; // frame everything
 const FILL = 0.8; // share of the picture that the framed things take at most
-const NARROW = 1.25; // width by height that always fits: an upright picture is opened up to this (views.js)
+const NARROW = 1.25; // width by height: what the distance is for. An upright picture is opened up to this (views.js)
+const WIDE = 2; // and what the closer distance of a wide picture is for
 const LOOKS = 25; // moments of a shot that are measured, fewer in a crowded scene
 const EFFORT = 40000; // things times moments in one scene; it keeps a server quick
 export const FRAMES = 12; // framed shots in one scene
@@ -32,28 +33,42 @@ function withRiders({ things }, names) {
  * How far away the camera has to be for one point to stay in the picture.
  * @param {Vec3} point relative to where the camera looks
  * @param {View} view
+ * @param {number} shape width by height of the picture
  * @returns {number}
  */
-function distanceFor(point, { orbit, tilt, fov }) {
+function distanceFor(point, { orbit, tilt, fov }, shape) {
   const back = direction(orbit, tilt);
   const right = unit(cross([0, 1, 0], back));
   const tall = Math.tan(fov * Math.PI / 360) * FILL;
-  return dot(point, back) + Math.max(Math.abs(dot(point, right)) / NARROW, Math.abs(dot(point, cross(back, right)))) / tall;
+  return dot(point, back) + Math.max(Math.abs(dot(point, right)) / shape, Math.abs(dot(point, cross(back, right)))) / tall;
 }
 
 /**
- * Look and distance that keep some things in the picture from one second to another, wherever they and the camera go.
+ * Look and distances that keep some things in the picture from one second to another, wherever they and the camera go.
  * @param {Scene} scene
  * @param {import('./extent.js').Filled[][]} moments the things at every one of the seconds
  * @param {number[]} seconds
- * @returns {{look: Vec3, distance: number}}
+ * @returns {{look: Vec3, distance: number, wide: number}}
  */
 function fitted(scene, moments, seconds) {
   const seen = moments.map((filled) => filled.flatMap(({ corners }) => corners.map(([x, y, z]) => /** @type {Vec3} */ ([x, Math.max(0, y), z])))); // nobody sees what is under the ground
   const { low, high } = aroundPoints(seen.flat());
   const look = stretch(add(low, high), 0.5);
-  const far = seen.map((points, index) => { const { camera } = momentAt(scene, seconds[index]); return Math.max(...points.map((point) => distanceFor(subtract(point, look), camera))); });
-  return { look, distance: Math.min(500, Math.max(0.1, ...far)) };
+  const cameras = seconds.map((second) => momentAt(scene, second).camera);
+  const far = (/** @type {number} */ shape) => Math.min(500, Math.max(0.1, ...seen.map((points, index) => Math.max(...points.map((point) => distanceFor(subtract(point, look), cameras[index], shape))))));
+  return { look, distance: far(NARROW), wide: far(WIDE) };
+}
+
+/**
+ * How far away the camera stands in a picture of this shape. Between the two shapes that were measured this is never too close:
+ * what one point needs grows evenly with height by width, and the largest of such lines never rises above the line between two of its points.
+ * @param {Camera} camera
+ * @param {number} shape width by height
+ * @returns {number}
+ */
+export function distanceIn({ distance, wide = distance }, shape) {
+  const share = (1 / NARROW - 1 / shape) / (1 / NARROW - 1 / WIDE);
+  return mix(distance, wide, Math.min(1, Math.max(0, share)));
 }
 
 /**
@@ -75,7 +90,10 @@ export function framed(scene, first, shots) {
     return moments[0].length ? fitted(scene, moments, seconds) : {}; // only invisible handles: the camera stays
   };
   return {
-    ...scene, camera: { ...scene.camera, ...(first.length ? aim(first, 0, shots) : {}) },
-    cues: shots.map(({ step, frame }, index) => (frame.length ? { ...step, to: { ...step.to, ...aim(frame, step.at + step.for, shots.slice(index + 1)) } } : step)),
+    ...scene, camera: { ...scene.camera, wide: scene.camera.distance, ...(first.length ? aim(first, 0, shots) : {}) },
+    cues: shots.map(({ step, frame }, index) => {
+      if (frame.length) return { ...step, to: { ...step.to, ...aim(frame, step.at + step.for, shots.slice(index + 1)) } };
+      return step.who === 'camera' && step.to.distance !== undefined ? { ...step, to: { ...step.to, wide: step.to.distance } } : step; // written by hand: the same in every picture
+    }),
   };
 }
