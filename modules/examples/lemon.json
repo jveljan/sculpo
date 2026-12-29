@@ -1,0 +1,36 @@
+{
+  "shape": {
+    "materials": {
+      "yellow": {"color": "#f2c230", "rough": 0.45}, "red": {"color": "#c8372d", "rough": 0.25},
+      "stalk": {"color": "#5b3d22", "rough": 0.8}, "leaf": {"color": "#4c9a3a", "rough": 0.5}
+    },
+    "parts": {
+      "lemon": [
+        {"name": "body", "shape": "egg", "size": [0.4, 0.4, 0.56], "at": [0, 0.4, 0], "material": "yellow"},
+        {"shape": "egg", "size": [0.12, 0.12, 0.18], "next": "body", "side": "front", "sink": 0.12, "blend": 0.12, "material": "yellow"},
+        {"shape": "egg", "size": [0.1, 0.1, 0.12], "next": "body", "side": "back", "sink": 0.1, "blend": 0.1, "material": "yellow"}
+      ],
+      "apple": [
+        {"name": "body", "turned": [[0.1, 0.05], [0.38, 0.02], [0.58, 0.4], [0.5, 0.82], [0.22, 0.92], [0, 0.8]], "smooth": true, "material": "red"},
+        {"shape": "capsule", "size": [0.03], "from": [0, 0.78, 0], "to": [0.06, 1.05, 0], "material": "stalk"},
+        {"outline": [[0, 0], [0.13, 0.09], [0.3, 0.05], [0.42, -0.02], [0.28, -0.08], [0.12, -0.07]], "smooth": true, "depth": 0.03, "round": 0.012, "at": [0.05, 0.98, 0], "turn": [-60, 0, 15], "material": "leaf"}
+      ]
+    }
+  },
+  "motion": {
+    "things": [
+      {"id": "apple", "part": "apple"},
+      {"id": "lemon", "part": "lemon", "near": "apple", "side": "left", "gap": "far"}
+    ],
+    "moves": [
+      {"who": "lemon", "do": "moveNear", "target": "apple", "attraction": 0.5},
+      {"who": "apple", "do": "hop", "when": "lemon.arrives", "times": 2},
+      {"who": "lemon", "do": "squash", "when": "lemon.arrives"}
+    ]
+  },
+  "stage": {
+    "light": {"look": "golden hour"},
+    "cameras": {"wide": {"frame": "all", "orbit": 20}, "close": {"frame": ["apple", "lemon"], "orbit": 30, "tilt": 10}}
+  },
+  "film": {"shots": [{"camera": "wide", "until": "lemon.arrives"}, {"camera": "close", "move": "push in", "enter": "dissolve"}]}
+}
