@@ -1,6 +1,6 @@
 // The language of motion: "things" say where the parts stand, "moves" say what they do and when.
 import { add, rotate, rotationOf, turnAfter, turnOf } from '../base/pose.js';
-import { complain, fields, inside, list, number, refuseUnknown, vector } from '../base/read.js';
+import { complain, fields, inside, list, number, refuseUnknown, vector, word } from '../base/read.js';
 import { copiesIn, posesOf } from '../base/repeat.js';
 import { SECONDS, when } from '../base/when.js';
 import { placing, PLACING } from './placing.js';
@@ -9,11 +9,14 @@ import { VERBS } from './verbs.js';
 /** @typedef {import('../base/pose.js').Vec3} Vec3 */
 /** @typedef {import('../base/read.js').Place} Place */
 /** @typedef {import('../base/read.js').Fields} Fields */
-/** @typedef {{id: string, part: string, on: string, at: Vec3, turn: Vec3, scale: number, rolls: number, placing: import('./placing.js').Placing}} Thing rolls = radius of a wheel that turns by itself as it goes; 0 = no, -1 = take the size of the part */
+/** @typedef {{id: string, part: string, on: string, at: Vec3, turn: Vec3, scale: number, rolls: number, spot: string, body: BodyPlan | null, placing: import('./placing.js').Placing}} Thing rolls = radius of a wheel that turns by itself as it goes; 0 = no, -1 = take the size of the part */
+/** @typedef {{weight: number, bounce: number, grip: number}} BodyPlan weight = times that of wood; 0 = it stands fixed */
 /** @typedef {{who: string, name: string, when: import('../base/when.js').When | null, start: ReturnType<import('./verbs.js').Verb['read']>, place: Place}} Move when = null: after the move before it */
-/** @typedef {{things: Thing[], moves: Move[], length: number}} Motion length 0 = as long as the moves take */
+/** @typedef {{things: Thing[], moves: Move[], length: number, gravity: number}} Motion length 0 = as long as the moves take */
 /** @typedef {{given: Fields, place: Place}} Written one thing as it was written, or a copy of it */
 
+/** @type {Record<string, number>} */
+const GRAVITY = { earth: 9.8, moon: 1.6, none: 0 };
 export const LIMITS = { things: 512, moves: 400 };
 
 /**
@@ -35,13 +38,29 @@ function copied(raw, place) {
   }));
 }
 
+/** @type {Record<string, number>} */
+const WEIGHTS = { solid: 1, light: 0.25, heavy: 6, fixed: 0 };
+
+/**
+ * What physics does with a thing.
+ * @param {Fields} given
+ * @param {Place} place
+ * @returns {BodyPlan | null} null = nothing: others go through it
+ */
+function body(given, place) {
+  const own = { weight: WEIGHTS[word(given.body, Object.keys(WEIGHTS), inside(place, '.body'))], bounce: number(given.bounce, 0.2, [0, 0.95], inside(place, '.bounce')), grip: number(given.grip, 0.6, [0, 2], inside(place, '.grip')) };
+  if (given.body === undefined && (given.bounce !== undefined || given.grip !== undefined)) complain(place, 'bounce and grip need a body');
+  if (own.weight && given.body !== undefined && given.on !== undefined) complain(inside(place, '.body'), 'what rides on another thing can only be "fixed" to it');
+  return given.body === undefined ? null : own;
+}
+
 /**
  * @param {Written} written
  * @param {{parts: string[], earlier: Map<string, string>}} names parts that exist, and the things listed before this one with what they ride on
  * @returns {Thing}
  */
 function thing({ given, place }, { parts, earlier }) {
-  refuseUnknown(given, ['id', 'part', 'on', 'at', 'turn', 'scale', 'rolls', ...PLACING], place);
+  refuseUnknown(given, ['id', 'part', 'on', 'at', 'turn', 'scale', 'rolls', 'spot', 'body', 'bounce', 'grip', ...PLACING], place);
   const id = typeof given.id === 'string' ? given.id : '';
   if (!id || earlier.has(id)) complain(inside(place, '.id'), `needs its own name, got ${JSON.stringify(given.id)}`);
   if (given.part !== undefined && !parts.includes(String(given.part))) complain(inside(place, '.part'), `no part ${JSON.stringify(given.part)}`);
@@ -50,6 +69,7 @@ function thing({ given, place }, { parts, earlier }) {
     id, part: typeof given.part === 'string' ? given.part : '', on: typeof given.on === 'string' ? given.on : '',
     at: vector(given.at, [0, 0, 0], inside(place, '.at')), turn: vector(given.turn, [0, 0, 0], inside(place, '.turn')), scale: number(given.scale, 1, [0.001, 1000], inside(place, '.scale')),
     rolls: given.rolls === true ? -1 : given.rolls === false ? 0 : number(given.rolls, 0, [0.001, 1000], inside(place, '.rolls')),
+    spot: given.spot === undefined ? '' : String(given.spot), body: body(given, place),
     placing: placing(given, (other) => earlier.get(other) === (typeof given.on === 'string' ? given.on : ''), place),
   };
 }
@@ -83,7 +103,7 @@ function move(raw, ids, place) {
  */
 export function checkMotion(raw, parts, place) {
   const given = fields(raw);
-  refuseUnknown(given, ['things', 'moves', 'length'], place);
+  refuseUnknown(given, ['things', 'moves', 'length', 'gravity'], place);
   const [thingsPlace, movesPlace] = [inside(place, '.things'), inside(place, '.moves')];
   const written = list(given.things).flatMap((value, index) => copied(value, inside(thingsPlace, `[${index}]`)));
   if (written.length > LIMITS.things) complain(thingsPlace, `at most ${LIMITS.things}, got ${written.length}`);
@@ -92,5 +112,5 @@ export function checkMotion(raw, parts, place) {
   const things = written.slice(0, LIMITS.things).map((one) => { const made = thing(one, { parts, earlier }); earlier.set(made.id, made.on); return made; });
   const moves = list(given.moves).flatMap((value, index) => move(value, [...earlier.keys()], inside(movesPlace, `[${index}]`)));
   if (moves.length > LIMITS.moves) complain(movesPlace, `at most ${LIMITS.moves}, got ${moves.length}`);
-  return { things, moves: moves.slice(0, LIMITS.moves), length: number(given.length, 0, [0.5, SECONDS], inside(place, '.length')) };
+  return { things, moves: moves.slice(0, LIMITS.moves), length: number(given.length, 0, [0.5, SECONDS], inside(place, '.length')), gravity: typeof given.gravity === 'number' ? number(given.gravity, 9.8, [-100, 100], inside(place, '.gravity')) : GRAVITY[word(given.gravity, Object.keys(GRAVITY), inside(place, '.gravity'))] };
 }

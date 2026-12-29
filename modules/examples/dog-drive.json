@@ -1,0 +1,148 @@
+{
+  "shape": {
+    "materials": {
+      "red": {"color": "#d63a2f", "rough": 0.22}, "cream": {"color": "#f3e3c3", "rough": 0.5}, "tyre": {"color": "#26262b", "rough": 0.8}, "chrome": {"color": "#d5d9de", "rough": 0.2, "metal": 1},
+      "glass": {"color": "#bfe3ef", "rough": 0.08}, "lamp": {"color": "#fff0b8", "glow": 0.8}, "fur": {"color": "#c98945", "rough": 0.85}, "pale": {"color": "#f4e2c4", "rough": 0.85}, "dark": {"color": "#2b1c16", "rough": 0.4},
+      "scarf": {"color": "#2f7fd6", "rough": 0.7}, "tongue": {"color": "#e8707e", "rough": 0.4}, "leather": {"color": "#7a4a2b", "rough": 0.6}, "road": {"color": "#5b5f66", "rough": 0.9}, "line": {"color": "#f6f3e6", "rough": 0.8},
+      "grass": {"color": "#7fb554", "rough": 0.95}, "bark": {"color": "#7b5637", "rough": 0.9}, "leaf": {"color": "#4f9a45", "rough": 0.8}, "leaf2": {"color": "#8bbf3f", "rough": 0.8},
+      "wall1": {"color": "#f2c79b", "rough": 0.8}, "wall2": {"color": "#a8cbe0", "rough": 0.8}, "roof": {"color": "#b5523c", "rough": 0.7}, "roof2": {"color": "#4d6485", "rough": 0.7}, "door": {"color": "#6b3f2a", "rough": 0.6}, "window": {"color": "#ffeab0", "rough": 0.2, "glow": 0.3},
+      "white": {"color": "#ffffff", "rough": 0.7}, "duck": {"color": "#ffd23e", "rough": 0.7}, "beak": {"color": "#f08a24", "rough": 0.5}
+    },
+    "parts": {
+      "car": [
+        {"group": [
+          {"name": "hull", "shape": "box", "size": [1.5, 0.5, 3.2], "at": [0, 0.62, 0], "round": 0.2, "material": "red"},
+          {"shape": "box", "size": [1.3, 0.3, 1.1], "at": [0, 0.9, 1.0], "round": 0.14, "blend": 0.15, "material": "red"},
+          {"shape": "box", "size": [1.3, 0.3, 0.8], "at": [0, 0.9, -1.15], "round": 0.14, "blend": 0.15, "material": "red"},
+          {"shape": "box", "size": [1.2, 0.8, 1.35], "at": [0, 1.02, -0.1], "round": 0.08, "op": "cut"},
+          {"shape": "cylinder", "size": [0.42, 1.8], "at": [0, 0.38, 1.0], "turn": [0, 0, 90], "op": "cut"},
+          {"shape": "cylinder", "size": [0.42, 1.8], "at": [0, 0.38, -1.0], "turn": [0, 0, 90], "op": "cut"}
+        ]},
+        {"name": "bench", "shape": "box", "size": [1.1, 0.16, 0.5], "at": [0, 0.7, -0.4], "round": 0.07, "material": "leather"},
+        {"shape": "box", "size": [1.1, 0.5, 0.14], "at": [0, 0.95, -0.68], "turn": [-10, 0, 0], "round": 0.06, "material": "leather"},
+        {"shape": "box", "size": [1.2, 0.42, 0.04], "at": [0, 1.25, 0.52], "turn": [-22, 0, 0], "round": 0.02, "material": "glass"},
+        {"shape": "ring", "size": [0.17, 0.025], "at": [0.28, 1.06, 0.3], "turn": [65, 0, 0], "material": "dark"},
+        {"shape": "ball", "size": [0.13], "at": [0.5, 0.75, 1.55], "mirror": true, "material": "lamp"},
+        {"shape": "capsule", "size": [0.06], "from": [-0.7, 0.42, 1.66], "to": [0.7, 0.42, 1.66], "material": "chrome"},
+        {"shape": "capsule", "size": [0.06], "from": [-0.7, 0.42, -1.66], "to": [0.7, 0.42, -1.66], "material": "chrome"},
+        {"spot": "seat", "next": "bench", "side": "top", "at": [0.28, 0, 0]},
+        {"spot": "front right", "at": [0.7, 0.38, 1.0]}, {"spot": "front left", "at": [-0.7, 0.38, 1.0]}, {"spot": "back right", "at": [0.7, 0.38, -1.0]}, {"spot": "back left", "at": [-0.7, 0.38, -1.0]}
+      ],
+      "wheel": [
+        {"shape": "cylinder", "size": [0.36, 0.24], "turn": [0, 0, 90], "round": 0.07, "material": "tyre"},
+        {"shape": "cylinder", "size": [0.21, 0.27], "turn": [0, 0, 90], "round": 0.02, "material": "cream"},
+        {"repeat": "ring", "count": 5, "around": "x", "of": [{"shape": "ball", "size": [0.035], "at": [0.13, 0.13, 0], "mirror": true, "material": "chrome"}]}
+      ],
+      "dog": [
+        {"name": "body", "shape": "egg", "size": [0.2, 0.28, 0.18], "at": [0, 0.27, 0], "material": "fur"},
+        {"shape": "egg", "size": [0.13, 0.2, 0.08], "at": [0, 0.26, 0.12], "blend": 0.05, "material": "pale"},
+        {"shape": "capsule", "size": [0.055], "from": [0.14, 0.4, 0.06], "to": [0.14, 0.3, 0.52], "mirror": true, "blend": 0.05, "material": "fur"},
+        {"shape": "ball", "size": [0.07], "at": [0.14, 0.31, 0.56], "mirror": true, "material": "pale"},
+        {"shape": "capsule", "size": [0.075], "from": [0.12, 0.08, 0.05], "to": [0.13, 0.06, 0.3], "mirror": true, "material": "fur"},
+        {"shape": "ring", "size": [0.13, 0.05], "at": [0, 0.52, 0], "material": "scarf"},
+        {"spot": "neck", "at": [0, 0.55, 0]}, {"spot": "scarf", "at": [0, 0.52, -0.14]}
+      ],
+      "head": [
+        {"name": "skull", "shape": "ball", "size": [0.22], "at": [0, 0.17, 0], "material": "fur"},
+        {"shape": "egg", "size": [0.12, 0.1, 0.15], "at": [0, 0.11, 0.2], "blend": 0.06, "material": "pale"},
+        {"shape": "egg", "size": [0.05, 0.038, 0.035], "at": [0, 0.17, 0.34], "material": "dark"},
+        {"shape": "ball", "size": [0.036], "at": [0.09, 0.23, 0.185], "mirror": true, "material": "dark"},
+        {"shape": "ball", "size": [0.012], "at": [0.1, 0.245, 0.218], "mirror": true, "material": "white"},
+        {"shape": "egg", "size": [0.045, 0.015, 0.09], "at": [0.03, 0.035, 0.27], "turn": [35, 0, 0], "material": "tongue"},
+        {"spot": "right ear", "at": [0.17, 0.3, -0.02]}, {"spot": "left ear", "at": [-0.17, 0.3, -0.02]}
+      ],
+      "ear": [{"shape": "egg", "size": [0.035, 0.15, 0.08], "at": [0, -0.12, 0], "material": "bark"}],
+      "scarf end": [{"tube": [[0, 0, 0], [0.02, 0.03, -0.2], [-0.03, 0, -0.42]], "thick": [0.05, 0.035], "smooth": true, "material": "scarf"}],
+      "road": [{"shape": "box", "size": [5, 0.04, 90], "round": 0.01, "material": "road"}, {"repeat": "line", "count": 22, "step": [0, 0, 4], "of": [{"shape": "box", "size": [0.14, 0.05, 1.6], "at": [0, 0, -42], "round": 0.01, "material": "line"}]}],
+      "lawn": [{"shape": "box", "size": [60, 0.02, 100], "material": "grass"}],
+      "tree": [
+        {"shape": "cone", "size": [0.2, 1.4, 0.12], "stand": true, "material": "bark"},
+        {"shape": "ball", "size": [0.85], "at": [0, 2.0, 0], "material": "leaf"},
+        {"shape": "ball", "size": [0.6], "at": [0.55, 1.7, 0.2], "blend": 0.2, "material": "leaf"}, {"shape": "ball", "size": [0.55], "at": [-0.5, 1.8, -0.2], "blend": 0.2, "material": "leaf"}, {"shape": "ball", "size": [0.5], "at": [0.1, 2.65, 0], "blend": 0.2, "material": "leaf"}
+      ],
+      "bush": [{"shape": "ball", "size": [0.4], "at": [0, 0.25, 0], "material": "leaf2"}, {"shape": "ball", "size": [0.32], "at": [0.35, 0.2, 0.05], "blend": 0.12, "material": "leaf2"}, {"shape": "ball", "size": [0.3], "at": [-0.32, 0.2, -0.05], "blend": 0.12, "material": "leaf2"}],
+      "house": [
+        {"name": "walls", "shape": "box", "size": [3.2, 2.2, 3], "stand": true, "round": 0.05, "material": "wall1"},
+        {"outline": [[-1.9, 2.1], [1.9, 2.1], [0, 3.7]], "depth": 3.4, "round": 0.06, "material": "roof"},
+        {"shape": "box", "size": [0.5, 1.1, 0.5], "at": [0.9, 3.4, -0.6], "round": 0.03, "material": "wall1"},
+        {"shape": "box", "size": [0.7, 1.4, 0.1], "at": [0, 0.7, 1.5], "round": 0.03, "material": "door"},
+        {"shape": "box", "size": [0.65, 0.65, 0.1], "at": [1.0, 1.25, 1.5], "round": 0.03, "mirror": true, "material": "window"},
+        {"shape": "box", "size": [0.8, 0.08, 0.2], "at": [1.0, 0.88, 1.55], "round": 0.02, "mirror": true, "material": "white"}
+      ],
+      "house blue": [
+        {"shape": "box", "size": [2.6, 3.2, 2.8], "stand": true, "round": 0.05, "material": "wall2"},
+        {"outline": [[-1.6, 3.1], [1.6, 3.1], [0, 4.6]], "depth": 3.2, "round": 0.06, "material": "roof2"},
+        {"shape": "box", "size": [0.7, 1.4, 0.1], "at": [-0.6, 0.7, 1.4], "round": 0.03, "material": "door"},
+        {"shape": "box", "size": [0.6, 0.7, 0.1], "at": [0.6, 1.1, 1.4], "round": 0.03, "material": "window"},
+        {"shape": "box", "size": [0.6, 0.7, 0.1], "at": [0.6, 2.4, 1.4], "round": 0.03, "mirror": true, "material": "window"}
+      ],
+      "street lamp": [{"shape": "cylinder", "size": [0.06, 2.8], "stand": true, "material": "tyre"}, {"tube": [[0, 2.8, 0], [0, 3.1, 0.1], [0, 3.15, 0.5]], "thick": 0.05, "smooth": true, "material": "tyre"}, {"shape": "egg", "size": [0.16, 0.1, 0.16], "at": [0, 3.05, 0.55], "material": "lamp"}],
+      "duck": [
+        {"name": "body", "shape": "egg", "size": [0.15, 0.13, 0.21], "at": [0, 0.17, 0], "material": "duck"},
+        {"shape": "ball", "size": [0.1], "at": [0, 0.37, 0.12], "blend": 0.06, "material": "duck"},
+        {"shape": "egg", "size": [0.05, 0.02, 0.07], "at": [0, 0.35, 0.23], "material": "beak"},
+        {"shape": "ball", "size": [0.016], "at": [0.055, 0.4, 0.2], "mirror": true, "material": "dark"},
+        {"shape": "egg", "size": [0.03, 0.07, 0.12], "at": [0.14, 0.19, -0.02], "mirror": true, "material": "duck"},
+        {"shape": "capsule", "size": [0.018], "from": [0.06, 0.07, 0], "to": [0.06, 0.015, 0.04], "mirror": true, "material": "beak"}
+      ],
+      "cloud": [{"shape": "ball", "size": [1], "material": "white"}, {"shape": "ball", "size": [0.8], "at": [1, -0.15, 0], "blend": 0.3, "material": "white"}, {"shape": "ball", "size": [0.7], "at": [-1, -0.2, 0], "blend": 0.3, "material": "white"}]
+    }
+  },
+  "motion": {
+    "things": [
+      {"id": "lawn", "part": "lawn", "at": [0, 0, 0]}, {"id": "road", "part": "road", "at": [0, 0.01, 0]},
+      {"id": "car", "part": "car", "at": [0, 0.03, -17]},
+      {"id": "wheel fr", "part": "wheel", "on": "car", "spot": "front right", "rolls": true}, {"id": "wheel fl", "part": "wheel", "on": "car", "spot": "front left", "rolls": true},
+      {"id": "wheel br", "part": "wheel", "on": "car", "spot": "back right", "rolls": true}, {"id": "wheel bl", "part": "wheel", "on": "car", "spot": "back left", "rolls": true},
+      {"id": "dog", "part": "dog", "on": "car", "spot": "seat"}, {"id": "head", "part": "head", "on": "dog", "spot": "neck"},
+      {"id": "ear r", "part": "ear", "on": "head", "spot": "right ear", "turn": [30, 0, 25]}, {"id": "ear l", "part": "ear", "on": "head", "spot": "left ear", "turn": [30, 0, -25]},
+      {"id": "scarf", "part": "scarf end", "on": "dog", "spot": "scarf"},
+      {"repeat": "line", "count": 9, "step": [0, 0, 8], "of": {"id": "tree", "part": "tree", "at": [4.2, 0, -34]}},
+      {"repeat": "line", "count": 9, "step": [0, 0, 8], "of": {"id": "left tree", "part": "tree", "at": [-4.2, 0, -30], "turn": [0, 70, 0], "scale": 0.85}},
+      {"repeat": "line", "count": 9, "step": [0, 0, 8], "of": {"id": "bush", "part": "bush", "at": [-3.4, 0, -33]}},
+      {"repeat": "line", "count": 5, "step": [0, 0, 14], "of": {"id": "house", "part": "house", "at": [8, 0, -30], "turn": [0, -90, 0]}},
+      {"repeat": "line", "count": 5, "step": [0, 0, 14], "of": {"id": "tall house", "part": "house blue", "at": [-8, 0, -26], "turn": [0, 90, 0]}},
+      {"repeat": "line", "count": 5, "step": [0, 0, 14], "of": {"id": "tall house b", "part": "house blue", "at": [8, 0, -23], "turn": [0, -90, 0]}},
+      {"repeat": "line", "count": 5, "step": [0, 0, 14], "of": {"id": "house b", "part": "house", "at": [-8, 0, -33], "turn": [0, 90, 0]}},
+      {"repeat": "line", "count": 6, "step": [0, 0, 12], "of": {"id": "lamp", "part": "street lamp", "at": [2.8, 0, -28], "turn": [0, -90, 0]}},
+      {"repeat": "line", "count": 5, "step": [5, 0.5, 16], "of": {"id": "cloud", "part": "cloud", "at": [-13, 11, -25], "scale": 1.5}},
+      {"id": "mum", "part": "duck", "at": [3.1, 0.04, 6], "turn": [0, -90, 0], "scale": 1.5},
+      {"id": "chick 1", "part": "duck", "near": "mum", "side": "right", "gap": "touching", "tall": 0.5, "as": "mum", "turn": [0, -90, 0]},
+      {"id": "chick 2", "part": "duck", "near": "chick 1", "side": "right", "gap": "touching", "tall": 1, "as": "chick 1", "turn": [0, -90, 0]},
+      {"id": "chick 3", "part": "duck", "near": "chick 2", "side": "right", "gap": "touching", "tall": 1, "as": "chick 2", "turn": [0, -90, 0]}
+    ],
+    "moves": [
+      {"who": "car", "do": "along", "path": [[0.5, 0.03, -8], [0, 0.03, 1.2]], "for": 6, "ease": "out"},
+      {"who": "mum", "do": "moveTo", "to": [-3.6, 0.04, 6], "when": 3.5, "for": 6.5, "ease": "linear"},
+      {"who": "mum", "do": "hop", "height": 0.07, "times": 18, "when": 3.5, "for": 6.5, "squash": 0.5},
+      {"who": "chick 1", "do": "follow", "target": "mum", "gap": "touching"}, {"who": "chick 2", "do": "follow", "target": "chick 1", "gap": "touching"}, {"who": "chick 3", "do": "follow", "target": "chick 2", "gap": "touching"},
+      {"who": ["chick 1", "chick 2", "chick 3"], "do": "hop", "height": 0.1, "times": 24, "when": 3.7, "for": 7, "stagger": 0.13, "squash": 0.6},
+      {"who": "head", "do": "turnTo", "turn": [0, -35, 0], "when": 6.2, "for": 0.5}, {"who": "head", "do": "turnTo", "turn": [0, 35, 0], "when": 7.5, "for": 2},
+      {"who": "head", "do": "turnTo", "turn": [0, 0, 0], "for": 0.4},
+      {"who": "dog", "do": "hop", "height": 0.08, "times": 2, "when": 10},
+      {"who": "head", "do": "bob", "height": 0.02, "every": 0.5},
+      {"who": ["ear r", "ear l"], "do": "swing", "around": "x", "degrees": 22, "every": 0.45, "for": 6.5}, {"who": "scarf", "do": "swing", "around": "y", "degrees": 25, "every": 0.6, "for": 6.5},
+      {"who": "scarf", "do": "swing", "around": "x", "degrees": 10, "every": 0.37, "when": 0, "for": 6.5},
+      {"who": "car", "do": "bob", "height": 0.02, "every": 0.31},
+      {"who": "car", "do": "along", "path": [[0, 0.03, 10], [0, 0.03, 30]], "when": "mum.arrives + 0.6", "for": 4, "ease": "in"}
+    ]
+  },
+  "stage": {
+    "light": {"look": "day"},
+    "cameras": {
+      "side": {"frame": "car", "orbit": 62, "tilt": 12, "fill": 0.6},
+      "driver": {"frame": ["dog"], "behind": "car", "orbit": 150, "tilt": 10, "fill": 0.55},
+      "crossing": {"frame": ["car", "mum", "chick 3"], "orbit": 38, "tilt": 20, "fill": 0.8},
+      "ducks": {"frame": ["mum", "chick 1", "chick 2", "chick 3"], "orbit": -25, "tilt": 9, "fill": 0.7},
+      "chase": {"frame": "car", "behind": "car", "orbit": 18, "tilt": 16, "fill": 0.5}
+    }
+  },
+  "film": {
+    "filter": {"look": "natural", "saturation": 1.15},
+    "shots": [
+      {"camera": "side", "for": 3}, {"camera": "driver", "until": "car.arrives", "move": "orbit left"}, {"camera": "ducks", "for": 2.2, "move": "push in"}, {"camera": "crossing", "until": "mum.arrives", "enter": "dissolve"},
+      {"camera": "chase", "move": "rise"}
+    ],
+    "fadeIn": 0.6, "fadeOut": 0.8
+  }
+}

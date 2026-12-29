@@ -16,11 +16,11 @@
  * @typedef {{vertices: Float32Array<ArrayBuffer>, triangles: Uint32Array<ArrayBuffer>}} Mesh
  */
 /**
- * What physics needs about a part. `away` is its distance field (negative inside), `points` lie spread over its surface; ball = its
- * radius when it is one plain ball, else 0. middle = center of mass, volume, and spin = how hard it is to turn around x, y, z, per unit of volume.
- * @typedef {{ball: number, points: Vec3[], away: (x: number, y: number, z: number) => number, middle: Vec3, volume: number, spin: Vec3}} Body
+ * What physics needs about a part. `away` is its distance field (negative inside), `points` lie spread just under its surface, `skin` deep: what they feel is
+ * felt there. ball = its radius when it is one plain ball, else 0. middle = center of mass, volume, and spin = how hard it is to turn around x, y, z, per unit of volume.
+ * @typedef {{ball: number, skin: number, points: Vec3[], away: (x: number, y: number, z: number) => number, middle: Vec3, volume: number, spin: Vec3}} Body
  */
-/** @typedef {{name: string, box: Box, glows: Glow[], body: () => Body}} PartFacts what the other modules may know about a part; body is made when it is asked for */
+/** @typedef {{name: string, box: Box, glows: Glow[], spots: Record<string, {at: Vec3, turn: Vec3}>, body: () => Body}} PartFacts what the other modules may know about a part; spots = named places such as a seat or a hand; body is made when it is asked for */
 /** @typedef {{parts: PartFacts[], solids: () => Solids, mesh: (part: number) => Mesh}} ShapeData solids and meshes are made when a renderer asks for them; mesh takes the index in parts */
 
 // ---- motion gives ----

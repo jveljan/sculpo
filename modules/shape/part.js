@@ -11,7 +11,8 @@ import { complain, fields, inside, list, number, points, refuseUnknown, vector, 
 /** @typedef {import('../base/pose.js').Vec3} Vec3 */
 /** @typedef {import('../base/read.js').Place} Place */
 /** @typedef {import('../base/read.js').Fields} Fields */
-/** @typedef {{materials: string[], material: string}} Colors material = the one a surrounding group or repeat gives */
+/** @typedef {Record<string, {at: Vec3, turn: Vec3}>} Spots */
+/** @typedef {{materials: string[], material: string, spots?: Spots}} Colors material = the one a surrounding group or repeat gives; spots = where the named spots are written, only outside of groups */
 /** @typedef {(given: Fields, colors: Colors, place: Place) => Primitive[]} Reader */
 
 /** @type {('add' | 'cut' | 'keep' | 'paint')[]} */
@@ -140,7 +141,7 @@ function moved(primitives, { at, turn, scale }) {
 /** @type {Reader} Several entries that move together. What it cuts and paints stays inside. */
 function group(given, colors, place) {
   refuseUnknown(given, ['group', 'at', 'turn', 'scale', 'mirror', 'blend', 'material'], place);
-  const children = entries(given.group, { ...colors, material: String(given.material ?? colors.material) }, inside(place, '.group'));
+  const children = entries(given.group, { materials: colors.materials, material: String(given.material ?? colors.material) }, inside(place, '.group'));
   const pose = { at: vector(given.at, [0, 0, 0], inside(place, '.at')), turn: vector(given.turn, [0, 0, 0], inside(place, '.turn')), scale: number(given.scale, 1, [0.001, 1000], inside(place, '.scale')) };
   const blend = number(given.blend, 0, [0, 10], inside(place, '.blend'));
   const here = moved(children, pose);
@@ -157,7 +158,7 @@ function group(given, colors, place) {
 function repeat(given, colors, place) {
   refuseUnknown(given, ['repeat', 'count', 'around', 'step', 'of', 'at', 'turn', 'material'], place);
   const copies = copiesIn(given, place);
-  const once = entries(given.of, { ...colors, material: String(given.material ?? colors.material) }, inside(place, '.of')).flatMap(bothSides);
+  const once = entries(given.of, { materials: colors.materials, material: String(given.material ?? colors.material) }, inside(place, '.of')).flatMap(bothSides);
   if (once.some(({ op }) => op === 'keep')) complain(inside(place, '.of'), 'cannot repeat "keep": nothing lies in all copies at once');
   const several = once.flatMap((primitive) => {
     if (primitive.op === 'open' || primitive.op === 'close') return [primitive];
@@ -171,6 +172,7 @@ function repeat(given, colors, place) {
 const HELPERS = { group, repeat, turned, tube, outline };
 
 const PLACING = ['name', 'next', 'side', 'sink'];
+const SPOT = { ...PLAIN, size: [0, 0, 0] }; // a spot is placed like a solid without size
 /** @type {Record<string, Vec3>} */
 const SIDES = { top: [0, 1, 0], bottom: [0, -1, 0], right: [1, 0, 0], left: [-1, 0, 0], front: [0, 0, 1], back: [0, 0, -1] };
 
@@ -196,6 +198,21 @@ function against(given, { own, named }, place) {
 }
 
 /**
+ * A named spot of a part, such as a seat or a hand: other things sit there or are held there.
+ * @param {Fields} given
+ * @param {{spots?: Spots, named: Map<string, Primitive[]>}} known
+ * @param {Place} place
+ * @returns {void}
+ */
+function spot(given, { spots, named }, place) {
+  refuseUnknown(given, ['spot', 'next', 'side', 'sink', 'at', 'turn'], place);
+  if (typeof given.spot !== 'string' || !given.spot) complain(inside(place, '.spot'), 'needs a name');
+  if (!spots) { complain(place, 'a spot belongs to the part itself, not into a group or repeat'); return; }
+  const [{ at }] = against(given, { own: [{ ...SPOT, at: vector(given.at, [0, 0, 0], inside(place, '.at')) }], named }, place);
+  spots[String(given.spot)] = { at, turn: vector(given.turn, [0, 0, 0], inside(place, '.turn')) };
+}
+
+/**
  * Read the entries of a part, a group or a repeat.
  * @param {unknown} raw
  * @param {Colors} colors
@@ -208,6 +225,7 @@ export function entries(raw, colors, place) {
   const named = new Map();
   return list(raw).flatMap((value, index) => {
     const all = fields(value);
+    if (Object.hasOwn(all, 'spot')) { spot(all, { spots: colors.spots, named }, inside(place, `[${index}]`)); return []; }
     const given = Object.fromEntries(Object.entries(all).filter(([name]) => !PLACING.includes(name)));
     const helper = Object.keys(HELPERS).find((name) => Object.hasOwn(given, name));
     const here = inside(place, `[${index}]`);

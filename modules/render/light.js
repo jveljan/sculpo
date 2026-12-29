@@ -21,7 +21,7 @@ uniform float uSpread; uniform float uTurn; uniform float uBias;
 uniform float uBands;    // steps of light, 0 = smooth
 uniform float uHaze; uniform float uWide; // wide = how large the scene is
 uniform vec3 uEyeWorld;
-uniform int uGlows; uniform vec3 uGlowAt[8]; uniform vec3 uGlow[8];
+uniform int uGlows; uniform vec3 uGlowAt[12]; uniform vec3 uGlow[12];
 
 // Light from the glowing things (no shadows: a lamp also reaches behind other things).
 vec3 glowlight(vec3 world, vec3 normal) {

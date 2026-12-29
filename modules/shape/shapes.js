@@ -22,7 +22,7 @@ export const SHAPES = {
   ring: ['ring radius', 'tube radius'],
   egg: ['x radius', 'y radius', 'z radius'],
 };
-export const POINT_SHAPES = ['turned', 'tube', 'outline'];
+const POINT_SHAPES = ['turned', 'tube', 'outline'];
 export const SHAPE_CODE = [...Object.keys(SHAPES), ...POINT_SHAPES];
 /** @type {Op[]} */
 export const OP_CODE = ['add', 'cut', 'keep', 'paint', 'open', 'close'];

@@ -12,11 +12,11 @@ export const ALL = 'all';
 export const LIMITS = { cameras: 32 };
 /** @type {Record<string, {sky: string, horizon: string, ground: string, sun: [number, number, number, string], haze: number}>} sun = orbit, tilt, strength, color */
 export const LOOKS = {
-  day: { sky: '#7fb4e6', horizon: '#dcebf5', ground: '#cfd3c4', sun: [-40, 50, 2.7, '#fff6e6'], haze: 0.35 },
+  day: { sky: '#7fb4e6', horizon: '#dcebf5', ground: '#cfd3c4', sun: [-40, 50, 2.35, '#fff6e6'], haze: 0.35 },
   studio: { sky: '#dfe6ee', horizon: '#eef1f4', ground: '#d8d5cf', sun: [-40, 52, 2.5, '#fffaf2'], haze: 0.2 },
   'golden hour': { sky: '#8fa6c9', horizon: '#ffcf9a', ground: '#c9b79c', sun: [-65, 20, 3.4, '#ffb869'], haze: 0.6 },
   overcast: { sky: '#b9c2ca', horizon: '#d6dbdf', ground: '#b6b8b4', sun: [-30, 65, 0.9, '#ffffff'], haze: 0.7 },
-  night: { sky: '#0b1430', horizon: '#1d2a50', ground: '#2b3148', sun: [35, 45, 0.55, '#9db8ff'], haze: 0.4 },
+  night: { sky: '#10162a', horizon: '#2a3047', ground: '#3b3d48', sun: [35, 45, 0.7, '#a9bbe8'], haze: 0.4 },
   candy: { sky: '#ffc3dd', horizon: '#ffe9d6', ground: '#f6c9d8', sun: [-35, 48, 2.6, '#fff0dd'], haze: 0.5 },
 };
 

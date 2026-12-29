@@ -197,7 +197,7 @@ export function meshOf(primitives, materials) {
     return Math.max(0, Math.min(1, 1 - near * 0.75));
   };
   piecesOf(every, materials).forEach(({ triangles, paint }, order) => {
-    const lift = size * 0.0003 * Math.min(order, 40); // where two faces lie in one plane, the later one shows
+    const lift = Math.min(size * 0.0003, 0.0006) * Math.min(order, 40); // where two faces lie in one plane, the later one shows
     shortened(triangles, size * 0.35).forEach((triangle) => {
       const middle = stretch(add(add(triangle[0].place, triangle[1].place), triangle[2].place), 1 / 3);
       triangle.forEach(({ place: [x, y, z], normal }) => {

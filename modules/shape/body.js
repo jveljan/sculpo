@@ -1,11 +1,13 @@
 // What physics needs to know about a part, all from its distance field: the same field that draws it decides what it touches, so
 // a ball can lie in a bowl and roll through a pipe.
+import { stretch, subtract } from '../base/pose.js';
 import { VERTEX } from '../contract.js';
+import { slopeOf } from './distance.js';
 import { fieldOf, singles, solidBox, solidsOf } from './field.js';
 
 /** @typedef {import('../base/pose.js').Vec3} Vec3 */
 
-const POINTS = 56; // on the surface; corners come first
+const POINTS = 30; // on the surface; corners come first
 const GRID = 14; // along each side, to weigh it
 
 /**
@@ -48,8 +50,11 @@ export function bodyOf(primitives, { vertices }) {
   const single = every.length === 1 && every[0].shape === 'ball' && every[0].op === 'add' ? every[0] : null;
   const step = Math.max(1, Math.floor(vertices.length / VERTEX / 2500)); // a few thousand candidates are plenty
   const corners = Array.from({ length: Math.floor(vertices.length / VERTEX / step) }, (_, index) => /** @type {Vec3} */ ([0, 1, 2].map((axis) => vertices[index * step * VERTEX + axis]))).filter((point) => Math.abs(away(...point)) < 0.01 * Math.max(...half)); // three numbers; what lies inside another solid is left out
+  const skin = Math.min(...half) * 0.08;
+  // At the very edge of a box it is unclear which way another box should be pushed; a little further in it is not.
+  const under = (/** @type {Vec3} */ point) => Array.from({ length: 5 }).reduce((/** @type {Vec3} */ at) => { const deep = away(...at) + skin; return deep > 0 ? subtract(at, stretch(slopeOf(away, at, skin * 0.05), deep)) : at; }, point);
   return {
-    ball: single ? single.size[0] : 0, points: single ? [] : spreadOut(corners, middle), away, middle: single ? single.at : middle,
+    ball: single ? single.size[0] : 0, points: single ? [] : spreadOut(corners, middle).map(under), skin, away, middle: single ? single.at : middle,
     volume: points.length * cell[0] * cell[1] * cell[2], spin: [wide[1] + wide[2], wide[0] + wide[2], wide[0] + wide[1]],
   };
 }

@@ -11,8 +11,8 @@ import { rotate } from '../base/pose.js';
 /** @typedef {import('../contract.js').Glow} Glow */
 /** @typedef {{primitive: Primitive, material: Material, points: number, second: boolean}} Row points = texel of the first point; second = this row is for the neighbor of the nearest copy */
 
-export const WIDTH = 256; // texels per line; the shader reads texel i at (i & 255, i >> 8)
-export const TEXELS = 8; // texels per solid
+const WIDTH = 256; // texels per line; the shader reads texel i at (i & 255, i >> 8)
+const TEXELS = 8; // texels per solid
 /** @type {Material} */
 const PLAIN = { color: [0.5, 0.5, 0.5], rough: 0.5, metal: 0, glow: 0 };
 
@@ -54,7 +54,7 @@ function rowTexels({ primitive, material, points, second }) {
  * @param {Primitive} primitive without copies
  * @returns {Extent[]}
  */
-export const reachOf = (primitive) => bothSides(primitive).map(extentOf).map(({ low, high }) => {
+const reachOf = (primitive) => bothSides(primitive).map(extentOf).map(({ low, high }) => {
   const more = primitive.blend / 4 + 0.002;
   return { low: [low[0] - more, low[1] - more, low[2] - more], high: [high[0] + more, high[1] + more, high[2] + more] };
 });
@@ -64,7 +64,7 @@ export const reachOf = (primitive) => bothSides(primitive).map(extentOf).map(({ 
  * @param {Primitive[]} primitives
  * @returns {Box}
  */
-export function boxAround(primitives) {
+function boxAround(primitives) {
   const melts = Math.max(0, ...primitives.filter(({ op }) => op === 'close').map(({ blend }) => blend / 4));
   const { middle, half } = boxOf(primitives.filter(({ op }) => op === 'add').flatMap(writtenOut).flatMap(reachOf));
   return { middle, half: [half[0] + melts, half[1] + melts, half[2] + melts] };
@@ -76,7 +76,7 @@ export function boxAround(primitives) {
  * @param {Primitive[]} primitives
  * @returns {Primitive[]}
  */
-export const unfolded = (primitives) => primitives.flatMap((primitive) => {
+const unfolded = (primitives) => primitives.flatMap((primitive) => {
   if (!primitive.mirror) return [primitive];
   const right = primitive.at[0] < 0 ? { ...reflected(primitive) } : primitive;
   const across = extentOf(right).low[0] < 0;
@@ -104,7 +104,7 @@ export const glowsOf = (primitives, materials) => primitives.filter(({ op, mater
  * @param {Primitive[]} primitives
  * @returns {{primitive: Primitive, second: boolean}[]}
  */
-export const rowsOf = (primitives) => unfolded(primitives).flatMap((primitive) => (primitive.copies ? [{ primitive, second: false }, { primitive, second: true }] : [{ primitive, second: false }]));
+const rowsOf = (primitives) => unfolded(primitives).flatMap((primitive) => (primitive.copies ? [{ primitive, second: false }, { primitive, second: true }] : [{ primitive, second: false }]));
 
 /**
  * Every part as numbers for the ray renderer.

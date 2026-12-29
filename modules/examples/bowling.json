@@ -1,0 +1,440 @@
+{
+ "shape": {
+  "materials": {
+   "wood": {
+    "color": "#d9a566",
+    "rough": 0.3
+   },
+   "dark": {
+    "color": "#8a5a33",
+    "rough": 0.4
+   },
+   "pin": {
+    "color": "#f7f4ee",
+    "rough": 0.2
+   },
+   "stripe": {
+    "color": "#d0342c",
+    "rough": 0.3
+   },
+   "ball": {
+    "color": "#2b57c9",
+    "rough": 0.12
+   },
+   "hole": {
+    "color": "#10182e",
+    "rough": 0.6
+   },
+   "wall": {
+    "color": "#5d3a8c",
+    "rough": 0.7
+   },
+   "neon": {
+    "color": "#ff5fa2",
+    "glow": 2.2
+   },
+   "neon2": {
+    "color": "#4fd8ff",
+    "glow": 2.2
+   }
+  },
+  "parts": {
+   "lane": [
+    {
+     "shape": "box",
+     "size": [
+      2.1,
+      0.1,
+      14
+     ],
+     "at": [
+      0,
+      -0.05,
+      0
+     ],
+     "round": 0.02,
+     "material": "wood"
+    },
+    {
+     "repeat": "line",
+     "count": 7,
+     "step": [
+      0.3,
+      0,
+      0
+     ],
+     "of": [
+      {
+       "shape": "box",
+       "size": [
+        0.02,
+        0.012,
+        14
+       ],
+       "at": [
+        -0.9,
+        0,
+        0
+       ],
+       "material": "dark"
+      }
+     ]
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.35,
+      0.18,
+      14
+     ],
+     "at": [
+      1.25,
+      -0.04,
+      0
+     ],
+     "round": 0.06,
+     "mirror": true,
+     "material": "dark"
+    }
+   ],
+   "pin": [
+    {
+     "turned": [
+      [
+       0.07,
+       0
+      ],
+      [
+       0.09,
+       0.02
+      ],
+      [
+       0.15,
+       0.3
+      ],
+      [
+       0.13,
+       0.46
+      ],
+      [
+       0.065,
+       0.68
+      ],
+      [
+       0.06,
+       0.76
+      ],
+      [
+       0.085,
+       0.88
+      ],
+      [
+       0.07,
+       0.97
+      ],
+      [
+       0,
+       1.01
+      ]
+     ],
+     "smooth": true,
+     "material": "pin"
+    },
+    {
+     "shape": "ring",
+     "size": [
+      0.066,
+      0.012
+     ],
+     "at": [
+      0,
+      0.7,
+      0
+     ],
+     "material": "stripe"
+    },
+    {
+     "shape": "ring",
+     "size": [
+      0.066,
+      0.012
+     ],
+     "at": [
+      0,
+      0.76,
+      0
+     ],
+     "material": "stripe"
+    }
+   ],
+   "ball": [
+    {
+     "shape": "ball",
+     "size": [
+      0.3
+     ],
+     "at": [
+      0,
+      0.3,
+      0
+     ],
+     "material": "ball"
+    }
+   ],
+   "back": [
+    {
+     "shape": "box",
+     "size": [
+      5,
+      2.6,
+      0.2
+     ],
+     "stand": true,
+     "round": 0.05,
+     "material": "wall"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.05
+     ],
+     "from": [
+      -2.2,
+      2.2,
+      0.15
+     ],
+     "to": [
+      2.2,
+      2.2,
+      0.15
+     ],
+     "material": "neon"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.05
+     ],
+     "from": [
+      -2.2,
+      1.95,
+      0.15
+     ],
+     "to": [
+      2.2,
+      1.95,
+      0.15
+     ],
+     "material": "neon2"
+    }
+   ]
+  }
+ },
+ "motion": {
+  "things": [
+   {
+    "id": "lane",
+    "part": "lane",
+    "body": "fixed",
+    "grip": 0.4
+   },
+   {
+    "id": "back",
+    "part": "back",
+    "at": [
+     0,
+     0,
+     -7.2
+    ],
+    "body": "fixed"
+   },
+   {
+    "id": "pin 1",
+    "part": "pin",
+    "at": [
+     0,
+     0,
+     -4.2
+    ],
+    "body": "solid",
+    "bounce": 0.3
+   },
+   {
+    "id": "pin 2",
+    "part": "pin",
+    "at": [
+     -0.26,
+     0,
+     -4.65
+    ],
+    "body": "solid",
+    "bounce": 0.3
+   },
+   {
+    "id": "pin 3",
+    "part": "pin",
+    "at": [
+     0.26,
+     0,
+     -4.65
+    ],
+    "body": "solid",
+    "bounce": 0.3
+   },
+   {
+    "id": "pin 4",
+    "part": "pin",
+    "at": [
+     -0.52,
+     0,
+     -5.1000000000000005
+    ],
+    "body": "solid",
+    "bounce": 0.3
+   },
+   {
+    "id": "pin 5",
+    "part": "pin",
+    "at": [
+     0,
+     0,
+     -5.1000000000000005
+    ],
+    "body": "solid",
+    "bounce": 0.3
+   },
+   {
+    "id": "pin 6",
+    "part": "pin",
+    "at": [
+     0.52,
+     0,
+     -5.1000000000000005
+    ],
+    "body": "solid",
+    "bounce": 0.3
+   },
+   {
+    "id": "pin 7",
+    "part": "pin",
+    "at": [
+     -0.78,
+     0,
+     -5.550000000000001
+    ],
+    "body": "solid",
+    "bounce": 0.3
+   },
+   {
+    "id": "pin 8",
+    "part": "pin",
+    "at": [
+     -0.26,
+     0,
+     -5.550000000000001
+    ],
+    "body": "solid",
+    "bounce": 0.3
+   },
+   {
+    "id": "pin 9",
+    "part": "pin",
+    "at": [
+     0.26,
+     0,
+     -5.550000000000001
+    ],
+    "body": "solid",
+    "bounce": 0.3
+   },
+   {
+    "id": "pin 10",
+    "part": "pin",
+    "at": [
+     0.78,
+     0,
+     -5.550000000000001
+    ],
+    "body": "solid",
+    "bounce": 0.3
+   },
+   {
+    "id": "ball",
+    "part": "ball",
+    "at": [
+     0.25,
+     0,
+     6.2
+    ],
+    "body": "heavy"
+   }
+  ],
+  "moves": [
+   {
+    "who": "ball",
+    "do": "push",
+    "target": "pin 1",
+    "speed": "fast",
+    "when": 1
+   }
+  ]
+ },
+ "stage": {
+  "light": {
+   "look": "night",
+   "sun": {
+    "strength": 2.2,
+    "tilt": 60,
+    "orbit": 20,
+    "color": "#fff0e0"
+   }
+  },
+  "cameras": {
+   "bowler": {
+    "frame": "ball",
+    "behind": "lane",
+    "orbit": 180,
+    "tilt": 14,
+    "fill": 0.22
+   },
+   "pins": {
+    "frame": [
+     "pin 1",
+     "pin 7",
+     "pin 10"
+    ],
+    "orbit": 32,
+    "tilt": 20,
+    "fill": 0.55
+   },
+   "top": {
+    "frame": [
+     "pin 1",
+     "pin 7",
+     "pin 10"
+    ],
+    "orbit": 0,
+    "tilt": 55,
+    "fill": 0.6
+   }
+  }
+ },
+ "film": {
+  "filter": "natural",
+  "shots": [
+   {
+    "camera": "bowler",
+    "until": "ball.hits - 0.35"
+   },
+   {
+    "camera": "pins",
+    "for": 3
+   },
+   {
+    "camera": "top",
+    "move": "push in",
+    "enter": "dissolve"
+   }
+  ]
+ }
+}

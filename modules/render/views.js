@@ -10,7 +10,7 @@ import { add, cross, direction, dot, rotate, stretch, subtract, unit } from '../
 /** @typedef {{view: number[], sun: Vec3, spread: number, bias: number, wide: number}} Sun wide = how large the scene is */
 /** @typedef {{count: number, places: Float32Array, lights: Float32Array}} Lamps */
 
-export const LAMPS = 8; // the strongest glowing things light the others; the shader has room for this many
+const LAMPS = 12; // the glowing things that matter most light the others; the shader has room for this many
 const NEAR = 0.05;
 const FAR = 1000;
 
@@ -83,16 +83,17 @@ export const ballsOf = ({ things }, parts) => things.map(({ part, place: { at, r
 });
 
 /**
- * The strongest glowing solids of the moment, in world space.
+ * The glowing solids that matter most at the moment, in world space.
  * @param {Moment} moment
  * @param {PartFacts[]} parts
  * @returns {Lamps}
  */
 export function lampsOf(moment, parts) {
+  const { look } = moment.views[moment.views.length - 1].camera; // lamps near what is looked at come first
   const strongest = moment.things.flatMap(({ part, place: { at, rotation, scale } }) => parts[part].glows.map((glow) => {
     const size = Math.cbrt(scale[0] * scale[1] * scale[2]) ** 2;
     return { at: add(at, rotate(rotation, [glow.at[0] * scale[0], glow.at[1] * scale[1], glow.at[2] * scale[2]])), light: stretch(glow.light, size), power: glow.power * size };
-  })).toSorted((one, other) => other.power - one.power).slice(0, LAMPS);
+  })).map((lamp) => ({ ...lamp, matters: lamp.power / (4 + dot(subtract(lamp.at, look), subtract(lamp.at, look))) })).toSorted((one, other) => other.matters - one.matters).slice(0, LAMPS);
   const filled = [...strongest, ...Array.from({ length: LAMPS - strongest.length }, () => ({ at: [0, 0, 0], light: [0, 0, 0] }))]; // the shader always gets LAMPS rows
   return { count: strongest.length, places: Float32Array.from(filled.flatMap((lamp) => lamp.at)), lights: Float32Array.from(filled.flatMap((lamp) => lamp.light)) };
 }

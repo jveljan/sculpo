@@ -19,7 +19,7 @@ import { atLeast, ballsOf, eyeOf, lampsOf, scatter, sunOf } from './views.js';
 /** @typedef {{drawn: Picture, light: Picture, sum: Picture, small: [Picture, Picture], ready: Picture}} Pictures drawn = with several samples per pixel; light = one, before the filter; ready = after it */
 /** @typedef {{load: (movie: Movie, kind?: Kind) => void, prepare: () => boolean, resize: (width: number, height: number) => void, draw: (second: number, still: boolean) => boolean, keepsUp: () => boolean, finish: () => void, dispose: () => void}} Renderer */
 
-export const STILL_FRAMES = 32; // while nothing moves this many frames are averaged: soft shadows, smooth edges
+const STILL_FRAMES = 32; // while nothing moves this many frames are averaged: soft shadows, smooth edges
 const SHADOW_SIZE = 2048;
 const NIGHT = { fill: 0.16, ground: 0.08 }; // a night is dark blue, not black: a dark ground under a dark sky would show nothing
 const [SHADOW_UNIT, PICTURE_UNIT, GLOW_UNIT] = [1, 2, 3];

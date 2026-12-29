@@ -1,5 +1,5 @@
 // Placing in words: beside, on top of, as tall as. The sizes come from the shapes, so the agent never has to know them.
-import { add, rotate, rotationOf } from '../base/pose.js';
+import { add, rotate, rotationOf, turnAfter } from '../base/pose.js';
 import { complain, inside, number, word } from '../base/read.js';
 import { gap, long } from '../base/far.js';
 
@@ -53,12 +53,14 @@ export function boxAt({ at, rotation, scale }, { middle, half }) {
  * @param {{at: Vec3, turn: Vec3, scale: number, placing: Placing}} thing
  * @param {Box} box of its part
  * @param {(id: string) => Box} other the box of another thing
+ * @param {{at: Vec3, turn: Vec3}} [spot] of what it rides on
  * @returns {Own}
  */
-export function placeOf({ at, turn, scale, placing: { near, side, gap: wide, tall, as } }, box, other) {
+export function placeOf({ at, turn, scale, placing: { near, side, gap: wide, tall, as } }, box, other, spot) {
   const rotation = rotationOf(turn);
   const height = as ? tall * 2 * other(as).half[1] : tall;
   const size = height ? height / Math.max(1e-6, 2 * boxAt({ at: [0, 0, 0], rotation, scale: 1 }, box).half[1]) : scale;
+  if (spot) return { at: add(spot.at, rotate(rotationOf(spot.turn), at)), rotation: turnAfter(rotationOf(spot.turn), rotation), scale: size };
   if (!near) return { at, rotation, scale: size };
   const [goal, own, way] = [other(near), boxAt({ at: [0, 0, 0], rotation, scale: size }, box), WAYS[side]];
   const space = long(wide, way.reduce((sum, part, axis) => sum + Math.abs(part) * (goal.half[axis] + own.half[axis]), 0));

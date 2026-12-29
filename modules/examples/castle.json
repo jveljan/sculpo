@@ -1,0 +1,1616 @@
+{
+ "shape": {
+  "materials": {
+   "stone": {
+    "color": "#b9b2a6",
+    "rough": 0.85
+   },
+   "stone2": {
+    "color": "#a39c92",
+    "rough": 0.9
+   },
+   "wood": {
+    "color": "#8d5f38",
+    "rough": 0.8
+   },
+   "iron": {
+    "color": "#5a5f68",
+    "rough": 0.4,
+    "metal": 1
+   },
+   "roof": {
+    "color": "#3f6fb0",
+    "rough": 0.6
+   },
+   "flag": {
+    "color": "#d8392f",
+    "rough": 0.7
+   },
+   "grass": {
+    "color": "#86b05a",
+    "rough": 0.95
+   },
+   "rope": {
+    "color": "#cdb083",
+    "rough": 0.9
+   },
+   "dark": {
+    "color": "#2c2a2c",
+    "rough": 0.9
+   },
+   "leaf": {
+    "color": "#4b8f4a",
+    "rough": 0.85
+   },
+   "shot": {
+    "color": "#4a4a52",
+    "rough": 0.7
+   }
+  },
+  "parts": {
+   "brick": [
+    {
+     "shape": "box",
+     "size": [
+      0.6,
+      0.35,
+      0.5
+     ],
+     "stand": true,
+     "round": 0.03,
+     "material": "stone"
+    }
+   ],
+   "half brick": [
+    {
+     "shape": "box",
+     "size": [
+      0.6,
+      0.5,
+      0.5
+     ],
+     "stand": true,
+     "round": 0.03,
+     "material": "stone2"
+    }
+   ],
+   "tower": [
+    {
+     "name": "shaft",
+     "shape": "cylinder",
+     "size": [
+      1.05,
+      3.6
+     ],
+     "stand": true,
+     "round": 0.04,
+     "material": "stone"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      1.25,
+      0.5
+     ],
+     "at": [
+      0,
+      3.6,
+      0
+     ],
+     "round": 0.05,
+     "material": "stone2"
+    },
+    {
+     "repeat": "ring",
+     "count": 10,
+     "around": "y",
+     "of": [
+      {
+       "shape": "box",
+       "size": [
+        0.4,
+        0.4,
+        0.25
+       ],
+       "at": [
+        0,
+        3.95,
+        1.12
+       ],
+       "round": 0.03,
+       "material": "stone"
+      }
+     ]
+    },
+    {
+     "shape": "cone",
+     "size": [
+      1.15,
+      1.7,
+      0
+     ],
+     "at": [
+      0,
+      4.75,
+      0
+     ],
+     "material": "roof"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.03,
+      1
+     ],
+     "at": [
+      0,
+      5.9,
+      0
+     ],
+     "material": "wood"
+    },
+    {
+     "outline": [
+      [
+       0,
+       0
+      ],
+      [
+       0.8,
+       0.2
+      ],
+      [
+       0,
+       0.4
+      ]
+     ],
+     "depth": 0.03,
+     "at": [
+      0,
+      5.95,
+      0
+     ],
+     "material": "flag"
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.3,
+      0.7,
+      0.3
+     ],
+     "at": [
+      0,
+      2.2,
+      0.95
+     ],
+     "round": 0.1,
+     "material": "dark"
+    }
+   ],
+   "keep": [
+    {
+     "shape": "box",
+     "size": [
+      4,
+      3.4,
+      2.4
+     ],
+     "stand": true,
+     "round": 0.05,
+     "material": "stone2"
+    },
+    {
+     "repeat": "line",
+     "count": 6,
+     "step": [
+      0.7,
+      0,
+      0
+     ],
+     "of": [
+      {
+       "shape": "box",
+       "size": [
+        0.4,
+        0.4,
+        0.35
+       ],
+       "at": [
+        -1.75,
+        3.6,
+        1.05
+       ],
+       "round": 0.03,
+       "material": "stone"
+      }
+     ]
+    },
+    {
+     "outline": [
+      [
+       -0.55,
+       0
+      ],
+      [
+       0.55,
+       0
+      ],
+      [
+       0.55,
+       1
+      ],
+      [
+       0.3,
+       1.4
+      ],
+      [
+       0,
+       1.52
+      ],
+      [
+       -0.3,
+       1.4
+      ],
+      [
+       -0.55,
+       1
+      ]
+     ],
+     "depth": 0.12,
+     "at": [
+      0,
+      0,
+      1.2
+     ],
+     "material": "wood"
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.35,
+      0.6,
+      0.1
+     ],
+     "at": [
+      1.2,
+      2.2,
+      1.2
+     ],
+     "round": 0.03,
+     "mirror": true,
+     "material": "dark"
+    }
+   ],
+   "catapult": [
+    {
+     "shape": "box",
+     "size": [
+      0.18,
+      0.2,
+      2.6
+     ],
+     "at": [
+      0.55,
+      0.45,
+      0
+     ],
+     "round": 0.03,
+     "mirror": true,
+     "material": "wood"
+    },
+    {
+     "shape": "box",
+     "size": [
+      1.2,
+      0.16,
+      0.2
+     ],
+     "at": [
+      0,
+      0.45,
+      1.1
+     ],
+     "round": 0.03,
+     "material": "wood"
+    },
+    {
+     "shape": "box",
+     "size": [
+      1.2,
+      0.16,
+      0.2
+     ],
+     "at": [
+      0,
+      0.45,
+      -1.1
+     ],
+     "round": 0.03,
+     "material": "wood"
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.14,
+      0.16
+     ],
+     "from": [
+      0.55,
+      0.5,
+      0.7
+     ],
+     "to": [
+      0.55,
+      1.6,
+      0.25
+     ],
+     "mirror": true,
+     "material": "wood"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.09
+     ],
+     "from": [
+      -0.65,
+      1.6,
+      0.25
+     ],
+     "to": [
+      0.65,
+      1.6,
+      0.25
+     ],
+     "material": "wood"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.36,
+      0.14
+     ],
+     "at": [
+      0.74,
+      0.36,
+      0.8
+     ],
+     "turn": [
+      0,
+      0,
+      90
+     ],
+     "round": 0.03,
+     "mirror": true,
+     "material": "wood"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.36,
+      0.14
+     ],
+     "at": [
+      0.74,
+      0.36,
+      -0.8
+     ],
+     "turn": [
+      0,
+      0,
+      90
+     ],
+     "round": 0.03,
+     "mirror": true,
+     "material": "wood"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.12,
+      0.2
+     ],
+     "at": [
+      0.76,
+      0.36,
+      0.8
+     ],
+     "turn": [
+      0,
+      0,
+      90
+     ],
+     "mirror": true,
+     "material": "iron"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.12,
+      0.2
+     ],
+     "at": [
+      0.76,
+      0.36,
+      -0.8
+     ],
+     "turn": [
+      0,
+      0,
+      90
+     ],
+     "mirror": true,
+     "material": "iron"
+    },
+    {
+     "spot": "axle",
+     "at": [
+      0,
+      0.6,
+      0
+     ]
+    }
+   ],
+   "arm": [
+    {
+     "shape": "capsule",
+     "size": [
+      0.08
+     ],
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      0,
+      0.15,
+      -1.7
+     ],
+     "material": "wood"
+    },
+    {
+     "turned": [
+      [
+       0.05,
+       0
+      ],
+      [
+       0.24,
+       0.05
+      ],
+      [
+       0.3,
+       0.2
+      ]
+     ],
+     "wall": 0.04,
+     "at": [
+      0,
+      0.14,
+      -1.75
+     ],
+     "material": "iron"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.12
+     ],
+     "from": [
+      -0.5,
+      0,
+      0
+     ],
+     "to": [
+      0.5,
+      0,
+      0
+     ],
+     "material": "rope"
+    },
+    {
+     "spot": "cup",
+     "at": [
+      0,
+      0.2,
+      -1.75
+     ]
+    }
+   ],
+   "shot": [
+    {
+     "shape": "ball",
+     "size": [
+      0.26
+     ],
+     "at": [
+      0,
+      0.26,
+      0
+     ],
+     "material": "shot"
+    }
+   ],
+   "meadow": [
+    {
+     "shape": "cylinder",
+     "size": [
+      30,
+      0.04
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "grass"
+    }
+   ],
+   "pine": [
+    {
+     "shape": "cylinder",
+     "size": [
+      0.12,
+      0.6
+     ],
+     "stand": true,
+     "material": "wood"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.75,
+      1.2,
+      0
+     ],
+     "at": [
+      0,
+      1.1,
+      0
+     ],
+     "round": 0.03,
+     "material": "leaf"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.6,
+      1,
+      0
+     ],
+     "at": [
+      0,
+      1.75,
+      0
+     ],
+     "round": 0.03,
+     "material": "leaf"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.42,
+      0.85,
+      0
+     ],
+     "at": [
+      0,
+      2.3,
+      0
+     ],
+     "round": 0.03,
+     "material": "leaf"
+    }
+   ]
+  }
+ },
+ "motion": {
+  "length": 8.5,
+  "things": [
+   {
+    "id": "meadow",
+    "part": "meadow"
+   },
+   {
+    "id": "brick 1",
+    "part": "brick",
+    "at": [
+     -2.48,
+     0,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 2",
+    "part": "brick",
+    "at": [
+     -1.8599999999999999,
+     0,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 3",
+    "part": "brick",
+    "at": [
+     -1.24,
+     0,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 4",
+    "part": "brick",
+    "at": [
+     -0.62,
+     0,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 5",
+    "part": "brick",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 6",
+    "part": "brick",
+    "at": [
+     0.62,
+     0,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 7",
+    "part": "brick",
+    "at": [
+     1.24,
+     0,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 8",
+    "part": "brick",
+    "at": [
+     1.8599999999999999,
+     0,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 9",
+    "part": "brick",
+    "at": [
+     2.48,
+     0,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 10",
+    "part": "brick",
+    "at": [
+     -2.17,
+     0.36,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 11",
+    "part": "brick",
+    "at": [
+     -1.5499999999999998,
+     0.36,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 12",
+    "part": "brick",
+    "at": [
+     -0.9299999999999999,
+     0.36,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 13",
+    "part": "brick",
+    "at": [
+     -0.31,
+     0.36,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 14",
+    "part": "brick",
+    "at": [
+     0.31,
+     0.36,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 15",
+    "part": "brick",
+    "at": [
+     0.9299999999999999,
+     0.36,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 16",
+    "part": "brick",
+    "at": [
+     1.55,
+     0.36,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 17",
+    "part": "brick",
+    "at": [
+     2.17,
+     0.36,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 18",
+    "part": "brick",
+    "at": [
+     2.79,
+     0.36,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 19",
+    "part": "brick",
+    "at": [
+     -2.48,
+     0.72,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 20",
+    "part": "brick",
+    "at": [
+     -1.8599999999999999,
+     0.72,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 21",
+    "part": "brick",
+    "at": [
+     -1.24,
+     0.72,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 22",
+    "part": "brick",
+    "at": [
+     -0.62,
+     0.72,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 23",
+    "part": "brick",
+    "at": [
+     0,
+     0.72,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 24",
+    "part": "brick",
+    "at": [
+     0.62,
+     0.72,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 25",
+    "part": "brick",
+    "at": [
+     1.24,
+     0.72,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 26",
+    "part": "brick",
+    "at": [
+     1.8599999999999999,
+     0.72,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 27",
+    "part": "brick",
+    "at": [
+     2.48,
+     0.72,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 28",
+    "part": "brick",
+    "at": [
+     -2.17,
+     1.08,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 29",
+    "part": "brick",
+    "at": [
+     -1.5499999999999998,
+     1.08,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 30",
+    "part": "brick",
+    "at": [
+     -0.9299999999999999,
+     1.08,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 31",
+    "part": "brick",
+    "at": [
+     -0.31,
+     1.08,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 32",
+    "part": "brick",
+    "at": [
+     0.31,
+     1.08,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 33",
+    "part": "brick",
+    "at": [
+     0.9299999999999999,
+     1.08,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 34",
+    "part": "brick",
+    "at": [
+     1.55,
+     1.08,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 35",
+    "part": "brick",
+    "at": [
+     2.17,
+     1.08,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 36",
+    "part": "brick",
+    "at": [
+     2.79,
+     1.08,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 37",
+    "part": "brick",
+    "at": [
+     -2.48,
+     1.44,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 38",
+    "part": "brick",
+    "at": [
+     -1.8599999999999999,
+     1.44,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 39",
+    "part": "brick",
+    "at": [
+     -1.24,
+     1.44,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 40",
+    "part": "brick",
+    "at": [
+     -0.62,
+     1.44,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 41",
+    "part": "brick",
+    "at": [
+     0,
+     1.44,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 42",
+    "part": "brick",
+    "at": [
+     0.62,
+     1.44,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 43",
+    "part": "brick",
+    "at": [
+     1.24,
+     1.44,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 44",
+    "part": "brick",
+    "at": [
+     1.8599999999999999,
+     1.44,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 45",
+    "part": "brick",
+    "at": [
+     2.48,
+     1.44,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 46",
+    "part": "brick",
+    "at": [
+     -2.17,
+     1.7999999999999998,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 47",
+    "part": "brick",
+    "at": [
+     -1.5499999999999998,
+     1.7999999999999998,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 48",
+    "part": "brick",
+    "at": [
+     -0.9299999999999999,
+     1.7999999999999998,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 49",
+    "part": "brick",
+    "at": [
+     -0.31,
+     1.7999999999999998,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 50",
+    "part": "brick",
+    "at": [
+     0.31,
+     1.7999999999999998,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 51",
+    "part": "brick",
+    "at": [
+     0.9299999999999999,
+     1.7999999999999998,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 52",
+    "part": "brick",
+    "at": [
+     1.55,
+     1.7999999999999998,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 53",
+    "part": "brick",
+    "at": [
+     2.17,
+     1.7999999999999998,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 54",
+    "part": "brick",
+    "at": [
+     2.79,
+     1.7999999999999998,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 55",
+    "part": "brick",
+    "at": [
+     -2.48,
+     2.16,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 56",
+    "part": "half brick",
+    "at": [
+     -1.8599999999999999,
+     2.16,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 57",
+    "part": "brick",
+    "at": [
+     -1.24,
+     2.16,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 58",
+    "part": "half brick",
+    "at": [
+     -0.62,
+     2.16,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 59",
+    "part": "brick",
+    "at": [
+     0,
+     2.16,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 60",
+    "part": "half brick",
+    "at": [
+     0.62,
+     2.16,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 61",
+    "part": "brick",
+    "at": [
+     1.24,
+     2.16,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 62",
+    "part": "half brick",
+    "at": [
+     1.8599999999999999,
+     2.16,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "brick 63",
+    "part": "brick",
+    "at": [
+     2.48,
+     2.16,
+     0
+    ],
+    "body": "light",
+    "bounce": 0.05,
+    "grip": 0.6
+   },
+   {
+    "id": "tower l",
+    "part": "tower",
+    "at": [
+     -4.35,
+     0,
+     -0.3
+    ],
+    "body": "fixed"
+   },
+   {
+    "id": "tower r",
+    "part": "tower",
+    "at": [
+     4.65,
+     0,
+     -0.3
+    ],
+    "body": "fixed"
+   },
+   {
+    "id": "keep",
+    "part": "keep",
+    "at": [
+     0,
+     0,
+     -4.5
+    ],
+    "body": "fixed"
+   },
+   {
+    "id": "tower bl",
+    "part": "tower",
+    "at": [
+     -3.4,
+     0,
+     -5.5
+    ],
+    "scale": 1.15
+   },
+   {
+    "id": "tower br",
+    "part": "tower",
+    "at": [
+     3.4,
+     0,
+     -5.5
+    ],
+    "scale": 1.15
+   },
+   {
+    "id": "catapult",
+    "part": "catapult",
+    "at": [
+     0,
+     0,
+     9
+    ],
+    "turn": [
+     0,
+     180,
+     0
+    ]
+   },
+   {
+    "id": "arm",
+    "part": "arm",
+    "on": "catapult",
+    "spot": "axle"
+   },
+   {
+    "id": "shot",
+    "part": "shot",
+    "at": [
+     0,
+     0.8,
+     10.75
+    ],
+    "body": "heavy"
+   },
+   {
+    "id": "shot 2",
+    "part": "shot",
+    "near": "catapult",
+    "side": "right",
+    "gap": "close"
+   },
+   {
+    "id": "shot 3",
+    "part": "shot",
+    "near": "shot 2",
+    "side": "right",
+    "gap": "touching"
+   },
+   {
+    "id": "shot 4",
+    "part": "shot",
+    "near": "shot 2",
+    "side": "behind",
+    "gap": "touching"
+   },
+   {
+    "repeat": "ring",
+    "count": 14,
+    "around": "y",
+    "of": {
+     "id": "pine",
+     "part": "pine",
+     "at": [
+      0,
+      0,
+      15
+     ]
+    }
+   },
+   {
+    "repeat": "ring",
+    "count": 11,
+    "around": "y",
+    "of": {
+     "id": "far pine",
+     "part": "pine",
+     "at": [
+      4,
+      0,
+      20
+     ],
+     "scale": 1.4
+    }
+   }
+  ],
+  "moves": [
+   {
+    "who": "arm",
+    "do": "turnTo",
+    "turn": [
+     80,
+     0,
+     0
+    ],
+    "when": 1.2,
+    "for": 0.28,
+    "ease": "in"
+   },
+   {
+    "who": "arm",
+    "do": "turnTo",
+    "turn": [
+     0,
+     0,
+     0
+    ],
+    "when": 2.6,
+    "for": 1.5
+   },
+   {
+    "who": "shot",
+    "do": "push",
+    "way": [
+     0,
+     0,
+     -1
+    ],
+    "speed": 19,
+    "up": 3.6,
+    "when": 1.38
+   },
+   {
+    "who": "catapult",
+    "do": "shake",
+    "amount": 0.05,
+    "when": 1.45
+   }
+  ]
+ },
+ "stage": {
+  "light": {
+   "look": "golden hour",
+   "sun": {
+    "tilt": 28,
+    "orbit": 50
+   }
+  },
+  "cameras": {
+   "gun": {
+    "frame": [
+     "catapult",
+     "shot 2"
+    ],
+    "orbit": -140,
+    "tilt": 14,
+    "fill": 0.45
+   },
+   "ball": {
+    "frame": [
+     "shot",
+     "tower r",
+     "tower l"
+    ],
+    "orbit": 28,
+    "tilt": 12,
+    "fill": 0.95
+   },
+   "wall": {
+    "frame": [
+     "brick 1",
+     "brick 9",
+     "brick 63"
+    ],
+    "orbit": 24,
+    "tilt": 14,
+    "fill": 0.75
+   },
+   "over": {
+    "frame": [
+     "tower l",
+     "tower r",
+     "keep"
+    ],
+    "orbit": -20,
+    "tilt": 32,
+    "fill": 0.85
+   }
+  }
+ },
+ "film": {
+  "filter": "warm film",
+  "fadeIn": 0.5,
+  "shots": [
+   {
+    "camera": "gun",
+    "until": 1.55
+   },
+   {
+    "camera": "wall",
+    "for": 3.2
+   },
+   {
+    "camera": "over",
+    "move": "pull out",
+    "enter": "dissolve"
+   }
+  ]
+ }
+}

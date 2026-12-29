@@ -20,6 +20,7 @@
   "scripts": {
     "start": "node scripts/serve.js",
     "test": "node --test",
-    "types": "npx --yes --package typescript@6 tsc"
+    "types": "npx --yes --package typescript@6 tsc",
+    "types:modules": "npx --yes --package typescript@6 tsc -p tsconfig.modules.json"
   }
 }

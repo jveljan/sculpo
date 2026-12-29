@@ -1,0 +1,1698 @@
+{
+ "shape": {
+  "materials": {
+   "white": {
+    "color": "#f5f1ea",
+    "rough": 0.4
+   },
+   "red": {
+    "color": "#d9322e",
+    "rough": 0.35
+   },
+   "gold": {
+    "color": "#e8b13a",
+    "rough": 0.25,
+    "metal": 1
+   },
+   "blue": {
+    "color": "#2f6fd0",
+    "rough": 0.4
+   },
+   "teal": {
+    "color": "#25a69a",
+    "rough": 0.4
+   },
+   "pink": {
+    "color": "#f07ba8",
+    "rough": 0.45
+   },
+   "steel": {
+    "color": "#aeb6c2",
+    "rough": 0.35,
+    "metal": 1
+   },
+   "bulb": {
+    "color": "#ffdf9e",
+    "glow": 2.4
+   },
+   "bulb2": {
+    "color": "#ff7fc0",
+    "glow": 2
+   },
+   "bulb3": {
+    "color": "#7fe0ff",
+    "glow": 2
+   },
+   "stone": {
+    "color": "#6c6f80",
+    "rough": 0.9
+   },
+   "wood": {
+    "color": "#8b5a3a",
+    "rough": 0.7
+   },
+   "skin": {
+    "color": "#e6b18c",
+    "rough": 0.7
+   },
+   "hair": {
+    "color": "#4a2c1d",
+    "rough": 0.8
+   },
+   "dark": {
+    "color": "#22222b",
+    "rough": 0.5
+   }
+  },
+  "parts": {
+   "square": [
+    {
+     "shape": "cylinder",
+     "size": [
+      17,
+      0.04
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "stone"
+    }
+   ],
+   "wheel rim": [
+    {
+     "shape": "ring",
+     "size": [
+      3.4,
+      0.07
+     ],
+     "at": [
+      0,
+      0,
+      0.45
+     ],
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "material": "white"
+    },
+    {
+     "shape": "ring",
+     "size": [
+      3.4,
+      0.07
+     ],
+     "at": [
+      0,
+      0,
+      -0.45
+     ],
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "material": "white"
+    },
+    {
+     "shape": "ring",
+     "size": [
+      2,
+      0.05
+     ],
+     "at": [
+      0,
+      0,
+      0.45
+     ],
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "material": "red"
+    },
+    {
+     "shape": "ring",
+     "size": [
+      2,
+      0.05
+     ],
+     "at": [
+      0,
+      0,
+      -0.45
+     ],
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "material": "red"
+    },
+    {
+     "repeat": "ring",
+     "count": 12,
+     "around": "z",
+     "of": [
+      {
+       "shape": "capsule",
+       "size": [
+        0.045
+       ],
+       "from": [
+        0,
+        0.2,
+        0.45
+       ],
+       "to": [
+        0,
+        3.4,
+        0.45
+       ],
+       "material": "steel"
+      },
+      {
+       "shape": "capsule",
+       "size": [
+        0.045
+       ],
+       "from": [
+        0,
+        0.2,
+        -0.45
+       ],
+       "to": [
+        0,
+        3.4,
+        -0.45
+       ],
+       "material": "steel"
+      },
+      {
+       "shape": "capsule",
+       "size": [
+        0.05
+       ],
+       "from": [
+        0,
+        3.4,
+        -0.45
+       ],
+       "to": [
+        0,
+        3.4,
+        0.45
+       ],
+       "material": "gold"
+      },
+      {
+       "shape": "ball",
+       "size": [
+        0.11
+       ],
+       "at": [
+        0.88,
+        3.28,
+        0.5
+       ],
+       "material": "bulb"
+      }
+     ]
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.35,
+      1.2
+     ],
+     "turn": [
+      90,
+      0,
+      0
+     ],
+     "round": 0.05,
+     "material": "gold"
+    }
+   ],
+   "stand": [
+    {
+     "shape": "capsule",
+     "size": [
+      0.13
+     ],
+     "from": [
+      1.7,
+      0,
+      0.8
+     ],
+     "to": [
+      0,
+      4.3,
+      0.8
+     ],
+     "mirror": true,
+     "material": "blue"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.13
+     ],
+     "from": [
+      1.7,
+      0,
+      -0.8
+     ],
+     "to": [
+      0,
+      4.3,
+      -0.8
+     ],
+     "mirror": true,
+     "material": "blue"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.16
+     ],
+     "from": [
+      0,
+      4.3,
+      -0.9
+     ],
+     "to": [
+      0,
+      4.3,
+      0.9
+     ],
+     "material": "steel"
+    },
+    {
+     "shape": "box",
+     "size": [
+      4.4,
+      0.2,
+      2.4
+     ],
+     "stand": true,
+     "round": 0.05,
+     "material": "wood"
+    },
+    {
+     "spot": "axle",
+     "at": [
+      0,
+      4.3,
+      0
+     ]
+    }
+   ],
+   "cabin": [
+    {
+     "shape": "cylinder",
+     "size": [
+      0.42,
+      0.45
+     ],
+     "at": [
+      0,
+      -0.75,
+      0
+     ],
+     "round": 0.1,
+     "material": "pink"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.5,
+      0.3,
+      0.05
+     ],
+     "at": [
+      0,
+      -0.12,
+      0
+     ],
+     "round": 0.03,
+     "material": "white"
+    },
+    {
+     "repeat": "ring",
+     "count": 4,
+     "around": "y",
+     "of": [
+      {
+       "shape": "capsule",
+       "size": [
+        0.025
+       ],
+       "from": [
+        0.36,
+        -0.6,
+        0
+       ],
+       "to": [
+        0.36,
+        -0.2,
+        0
+       ],
+       "material": "gold"
+      }
+     ]
+    },
+    {
+     "shape": "ball",
+     "size": [
+      0.05
+     ],
+     "at": [
+      0,
+      0.05,
+      0
+     ],
+     "material": "bulb2"
+    }
+   ],
+   "carousel": [
+    {
+     "shape": "cylinder",
+     "size": [
+      2.6,
+      0.3
+     ],
+     "stand": true,
+     "round": 0.06,
+     "material": "red"
+    },
+    {
+     "shape": "ring",
+     "size": [
+      2.6,
+      0.05
+     ],
+     "at": [
+      0,
+      0.3,
+      0
+     ],
+     "material": "gold"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.45,
+      3
+     ],
+     "at": [
+      0,
+      1.7,
+      0
+     ],
+     "round": 0.05,
+     "material": "white"
+    },
+    {
+     "repeat": "ring",
+     "count": 8,
+     "around": "y",
+     "of": [
+      {
+       "shape": "box",
+       "size": [
+        0.12,
+        2.4,
+        0.1
+       ],
+       "at": [
+        0,
+        1.6,
+        0.44
+       ],
+       "round": 0.03,
+       "material": "gold"
+      }
+     ]
+    }
+   ],
+   "roof": [
+    {
+     "shape": "cone",
+     "size": [
+      2.9,
+      1.2,
+      0.1
+     ],
+     "at": [
+      0,
+      0.6,
+      0
+     ],
+     "round": 0.04,
+     "material": "white"
+    },
+    {
+     "repeat": "ring",
+     "count": 8,
+     "around": "y",
+     "of": [
+      {
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         0.85,
+         0
+        ],
+        [
+         0,
+         1.2
+        ]
+       ],
+       "depth": 0.1,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "turn": [
+        0,
+        0,
+        0
+       ],
+       "material": "red"
+      }
+     ]
+    },
+    {
+     "repeat": "ring",
+     "count": 16,
+     "around": "y",
+     "of": [
+      {
+       "shape": "ball",
+       "size": [
+        0.09
+       ],
+       "at": [
+        0,
+        0,
+        2.85
+       ],
+       "material": "bulb"
+      }
+     ]
+    },
+    {
+     "shape": "ball",
+     "size": [
+      0.2
+     ],
+     "at": [
+      0,
+      1.35,
+      0
+     ],
+     "material": "gold"
+    }
+   ],
+   "horse": [
+    {
+     "name": "body",
+     "shape": "egg",
+     "size": [
+      0.2,
+      0.22,
+      0.42
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "material": "white"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.11
+     ],
+     "from": [
+      0,
+      0.1,
+      0.3
+     ],
+     "to": [
+      0,
+      0.45,
+      0.48
+     ],
+     "blend": 0.1,
+     "material": "white"
+    },
+    {
+     "shape": "egg",
+     "size": [
+      0.09,
+      0.1,
+      0.2
+     ],
+     "at": [
+      0,
+      0.5,
+      0.6
+     ],
+     "turn": [
+      25,
+      0,
+      0
+     ],
+     "blend": 0.06,
+     "material": "white"
+    },
+    {
+     "outline": [
+      [
+       0,
+       0
+      ],
+      [
+       0.12,
+       0.1
+      ],
+      [
+       0.1,
+       0.35
+      ],
+      [
+       0,
+       0.5
+      ],
+      [
+       -0.08,
+       0.3
+      ]
+     ],
+     "depth": 0.05,
+     "at": [
+      0,
+      0.15,
+      0.3
+     ],
+     "turn": [
+      0,
+      -90,
+      0
+     ],
+     "round": 0.02,
+     "material": "gold"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.05
+     ],
+     "from": [
+      0.1,
+      -0.1,
+      0.25
+     ],
+     "to": [
+      0.11,
+      -0.45,
+      0.4
+     ],
+     "mirror": true,
+     "blend": 0.04,
+     "material": "white"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.05
+     ],
+     "from": [
+      0.1,
+      -0.1,
+      -0.25
+     ],
+     "to": [
+      0.11,
+      -0.48,
+      -0.38
+     ],
+     "mirror": true,
+     "blend": 0.04,
+     "material": "white"
+    },
+    {
+     "tube": [
+      [
+       0,
+       0.05,
+       -0.38
+      ],
+      [
+       0,
+       0.1,
+       -0.6
+      ],
+      [
+       0,
+       -0.2,
+       -0.68
+      ]
+     ],
+     "thick": [
+      0.06,
+      0.02
+     ],
+     "smooth": true,
+     "material": "gold"
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.3,
+      0.08,
+      0.28
+     ],
+     "at": [
+      0,
+      0.2,
+      -0.02
+     ],
+     "round": 0.04,
+     "material": "teal"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.025,
+      2.4
+     ],
+     "at": [
+      0,
+      0.35,
+      0.05
+     ],
+     "material": "gold"
+    }
+   ],
+   "stall": [
+    {
+     "shape": "box",
+     "size": [
+      1.8,
+      0.9,
+      1
+     ],
+     "stand": true,
+     "round": 0.03,
+     "material": "wood"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.04,
+      2.2
+     ],
+     "at": [
+      0.85,
+      1.1,
+      0.45
+     ],
+     "mirror": true,
+     "material": "white"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.04,
+      2.2
+     ],
+     "at": [
+      0.85,
+      1.1,
+      -0.45
+     ],
+     "mirror": true,
+     "material": "white"
+    },
+    {
+     "repeat": "line",
+     "count": 6,
+     "step": [
+      0.34,
+      0,
+      0
+     ],
+     "of": [
+      {
+       "shape": "box",
+       "size": [
+        0.17,
+        0.08,
+        1.4
+       ],
+       "at": [
+        -0.93,
+        2.25,
+        0.1
+       ],
+       "turn": [
+        12,
+        0,
+        0
+       ],
+       "round": 0.03,
+       "material": "red"
+      }
+     ]
+    },
+    {
+     "repeat": "line",
+     "count": 6,
+     "step": [
+      0.34,
+      0,
+      0
+     ],
+     "of": [
+      {
+       "shape": "box",
+       "size": [
+        0.17,
+        0.08,
+        1.4
+       ],
+       "at": [
+        -0.76,
+        2.25,
+        0.1
+       ],
+       "turn": [
+        12,
+        0,
+        0
+       ],
+       "round": 0.03,
+       "material": "white"
+      }
+     ]
+    },
+    {
+     "shape": "ball",
+     "size": [
+      0.1
+     ],
+     "at": [
+      0,
+      1.95,
+      0.4
+     ],
+     "material": "bulb"
+    }
+   ],
+   "pole": [
+    {
+     "shape": "cylinder",
+     "size": [
+      0.05,
+      3.4
+     ],
+     "stand": true,
+     "material": "dark"
+    },
+    {
+     "shape": "ball",
+     "size": [
+      0.16
+     ],
+     "at": [
+      0,
+      3.45,
+      0
+     ],
+     "material": "bulb3"
+    }
+   ],
+   "person": [
+    {
+     "shape": "capsule",
+     "size": [
+      0.17,
+      0.35
+     ],
+     "at": [
+      0,
+      0.55,
+      0
+     ],
+     "material": "blue"
+    },
+    {
+     "shape": "ball",
+     "size": [
+      0.16
+     ],
+     "at": [
+      0,
+      1.05,
+      0
+     ],
+     "material": "skin"
+    },
+    {
+     "shape": "ball",
+     "size": [
+      0.17
+     ],
+     "at": [
+      0,
+      1.09,
+      -0.03
+     ],
+     "material": "hair"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.065
+     ],
+     "from": [
+      0.09,
+      0.35,
+      0
+     ],
+     "to": [
+      0.09,
+      0.065,
+      0
+     ],
+     "mirror": true,
+     "material": "dark"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.055
+     ],
+     "from": [
+      0.2,
+      0.7,
+      0
+     ],
+     "to": [
+      0.25,
+      0.42,
+      0.08
+     ],
+     "mirror": true,
+     "material": "blue"
+    }
+   ],
+   "person red": [
+    {
+     "shape": "cone",
+     "size": [
+      0.3,
+      0.7,
+      0.12
+     ],
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "round": 0.06,
+     "material": "red"
+    },
+    {
+     "shape": "ball",
+     "size": [
+      0.16
+     ],
+     "at": [
+      0,
+      1.02,
+      0
+     ],
+     "material": "skin"
+    },
+    {
+     "shape": "ball",
+     "size": [
+      0.18
+     ],
+     "at": [
+      0,
+      1.07,
+      -0.05
+     ],
+     "material": "hair"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.055
+     ],
+     "from": [
+      0.09,
+      0.2,
+      0
+     ],
+     "to": [
+      0.09,
+      0.055,
+      0
+     ],
+     "mirror": true,
+     "material": "dark"
+    }
+   ],
+   "balloon": [
+    {
+     "shape": "egg",
+     "size": [
+      0.3,
+      0.36,
+      0.3
+     ],
+     "at": [
+      0,
+      1.2,
+      0
+     ],
+     "material": "pink"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.05,
+      0.08,
+      0
+     ],
+     "at": [
+      0,
+      0.83,
+      0
+     ],
+     "material": "pink"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.008,
+      0.8
+     ],
+     "at": [
+      0,
+      0.4,
+      0
+     ],
+     "material": "white"
+    }
+   ]
+  }
+ },
+ "motion": {
+  "length": 16,
+  "things": [
+   {
+    "id": "square",
+    "part": "square"
+   },
+   {
+    "id": "stand",
+    "part": "stand",
+    "at": [
+     -4.5,
+     0,
+     -4
+    ]
+   },
+   {
+    "id": "big wheel",
+    "part": "wheel rim",
+    "on": "stand",
+    "spot": "axle"
+   },
+   {
+    "id": "seat 1",
+    "on": "big wheel",
+    "at": [
+     0,
+     3.4,
+     0
+    ]
+   },
+   {
+    "id": "seat 2",
+    "on": "big wheel",
+    "at": [
+     1.7,
+     2.9445,
+     0
+    ]
+   },
+   {
+    "id": "seat 3",
+    "on": "big wheel",
+    "at": [
+     2.9445,
+     1.7,
+     0
+    ]
+   },
+   {
+    "id": "seat 4",
+    "on": "big wheel",
+    "at": [
+     3.4,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "seat 5",
+    "on": "big wheel",
+    "at": [
+     2.9445,
+     -1.7,
+     0
+    ]
+   },
+   {
+    "id": "seat 6",
+    "on": "big wheel",
+    "at": [
+     1.7,
+     -2.9445,
+     0
+    ]
+   },
+   {
+    "id": "seat 7",
+    "on": "big wheel",
+    "at": [
+     0,
+     -3.4,
+     0
+    ]
+   },
+   {
+    "id": "seat 8",
+    "on": "big wheel",
+    "at": [
+     -1.7,
+     -2.9445,
+     0
+    ]
+   },
+   {
+    "id": "seat 9",
+    "on": "big wheel",
+    "at": [
+     -2.9445,
+     -1.7,
+     0
+    ]
+   },
+   {
+    "id": "seat 10",
+    "on": "big wheel",
+    "at": [
+     -3.4,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "seat 11",
+    "on": "big wheel",
+    "at": [
+     -2.9445,
+     1.7,
+     0
+    ]
+   },
+   {
+    "id": "seat 12",
+    "on": "big wheel",
+    "at": [
+     -1.7,
+     2.9445,
+     0
+    ]
+   },
+   {
+    "id": "cabin 1",
+    "part": "cabin",
+    "on": "seat 1"
+   },
+   {
+    "id": "cabin 2",
+    "part": "cabin",
+    "on": "seat 2"
+   },
+   {
+    "id": "cabin 3",
+    "part": "cabin",
+    "on": "seat 3"
+   },
+   {
+    "id": "cabin 4",
+    "part": "cabin",
+    "on": "seat 4"
+   },
+   {
+    "id": "cabin 5",
+    "part": "cabin",
+    "on": "seat 5"
+   },
+   {
+    "id": "cabin 6",
+    "part": "cabin",
+    "on": "seat 6"
+   },
+   {
+    "id": "cabin 7",
+    "part": "cabin",
+    "on": "seat 7"
+   },
+   {
+    "id": "cabin 8",
+    "part": "cabin",
+    "on": "seat 8"
+   },
+   {
+    "id": "cabin 9",
+    "part": "cabin",
+    "on": "seat 9"
+   },
+   {
+    "id": "cabin 10",
+    "part": "cabin",
+    "on": "seat 10"
+   },
+   {
+    "id": "cabin 11",
+    "part": "cabin",
+    "on": "seat 11"
+   },
+   {
+    "id": "cabin 12",
+    "part": "cabin",
+    "on": "seat 12"
+   },
+   {
+    "id": "carousel",
+    "part": "carousel",
+    "at": [
+     4.6,
+     0,
+     -2
+    ]
+   },
+   {
+    "id": "top",
+    "part": "roof",
+    "on": "carousel",
+    "at": [
+     0,
+     3.1,
+     0
+    ]
+   },
+   {
+    "id": "turntable",
+    "on": "carousel",
+    "at": [
+     0,
+     1.25,
+     0
+    ]
+   },
+   {
+    "repeat": "ring",
+    "count": 8,
+    "around": "y",
+    "of": {
+     "id": "horse",
+     "part": "horse",
+     "on": "turntable",
+     "at": [
+      0,
+      0,
+      1.9
+     ],
+     "turn": [
+      0,
+      90,
+      0
+     ]
+    }
+   },
+   {
+    "repeat": "ring",
+    "count": 9,
+    "around": "y",
+    "of": {
+     "id": "stall",
+     "part": "stall",
+     "at": [
+      0,
+      0,
+      -13
+     ]
+    }
+   },
+   {
+    "repeat": "ring",
+    "count": 18,
+    "around": "y",
+    "of": {
+     "id": "pole",
+     "part": "pole",
+     "at": [
+      0,
+      0,
+      11
+     ]
+    }
+   },
+   {
+    "repeat": "ring",
+    "count": 26,
+    "around": "y",
+    "of": {
+     "id": "guest",
+     "part": "person",
+     "at": [
+      1.5,
+      0,
+      8.4
+     ],
+     "turn": [
+      0,
+      120,
+      0
+     ]
+    }
+   },
+   {
+    "repeat": "ring",
+    "count": 22,
+    "around": "y",
+    "of": {
+     "id": "lady",
+     "part": "person red",
+     "at": [
+      0,
+      0,
+      6.6
+     ],
+     "turn": [
+      0,
+      -60,
+      0
+     ]
+    }
+   },
+   {
+    "repeat": "ring",
+    "count": 15,
+    "around": "y",
+    "of": {
+     "id": "visitor",
+     "part": "person",
+     "at": [
+      0,
+      0,
+      12
+     ],
+     "turn": [
+      0,
+      180,
+      0
+     ],
+     "scale": 0.8
+    }
+   },
+   {
+    "id": "girl",
+    "part": "person red",
+    "at": [
+     0,
+     0,
+     3.4
+    ]
+   },
+   {
+    "id": "balloon",
+    "part": "balloon",
+    "on": "girl",
+    "at": [
+     0.3,
+     0.7,
+     0.1
+    ]
+   }
+  ],
+  "moves": [
+   {
+    "who": "big wheel",
+    "do": "spin",
+    "around": "z",
+    "speed": 0.06
+   },
+   {
+    "who": "seat 1",
+    "do": "spin",
+    "around": "z",
+    "speed": -0.06
+   },
+   {
+    "who": "seat 2",
+    "do": "spin",
+    "around": "z",
+    "speed": -0.06
+   },
+   {
+    "who": "seat 3",
+    "do": "spin",
+    "around": "z",
+    "speed": -0.06
+   },
+   {
+    "who": "seat 4",
+    "do": "spin",
+    "around": "z",
+    "speed": -0.06
+   },
+   {
+    "who": "seat 5",
+    "do": "spin",
+    "around": "z",
+    "speed": -0.06
+   },
+   {
+    "who": "seat 6",
+    "do": "spin",
+    "around": "z",
+    "speed": -0.06
+   },
+   {
+    "who": "seat 7",
+    "do": "spin",
+    "around": "z",
+    "speed": -0.06
+   },
+   {
+    "who": "seat 8",
+    "do": "spin",
+    "around": "z",
+    "speed": -0.06
+   },
+   {
+    "who": "seat 9",
+    "do": "spin",
+    "around": "z",
+    "speed": -0.06
+   },
+   {
+    "who": "seat 10",
+    "do": "spin",
+    "around": "z",
+    "speed": -0.06
+   },
+   {
+    "who": "seat 11",
+    "do": "spin",
+    "around": "z",
+    "speed": -0.06
+   },
+   {
+    "who": "seat 12",
+    "do": "spin",
+    "around": "z",
+    "speed": -0.06
+   },
+   {
+    "who": [
+     "cabin 1",
+     "cabin 4",
+     "cabin 7",
+     "cabin 10"
+    ],
+    "do": "swing",
+    "around": "z",
+    "degrees": 6,
+    "every": 2.3
+   },
+   {
+    "who": [
+     "turntable",
+     "top"
+    ],
+    "do": "spin",
+    "speed": 0.12
+   },
+   {
+    "who": "horse 1",
+    "do": "bob",
+    "height": 0.45,
+    "every": 2,
+    "start": 0
+   },
+   {
+    "who": "horse 2",
+    "do": "bob",
+    "height": 0.45,
+    "every": 2,
+    "start": 0.5
+   },
+   {
+    "who": "horse 3",
+    "do": "bob",
+    "height": 0.45,
+    "every": 2,
+    "start": 0
+   },
+   {
+    "who": "horse 4",
+    "do": "bob",
+    "height": 0.45,
+    "every": 2,
+    "start": 0.5
+   },
+   {
+    "who": "horse 5",
+    "do": "bob",
+    "height": 0.45,
+    "every": 2,
+    "start": 0
+   },
+   {
+    "who": "horse 6",
+    "do": "bob",
+    "height": 0.45,
+    "every": 2,
+    "start": 0.5
+   },
+   {
+    "who": "horse 7",
+    "do": "bob",
+    "height": 0.45,
+    "every": 2,
+    "start": 0
+   },
+   {
+    "who": "horse 8",
+    "do": "bob",
+    "height": 0.45,
+    "every": 2,
+    "start": 0.5
+   },
+   {
+    "who": [
+     "guest 1",
+     "guest 2",
+     "guest 3",
+     "guest 4",
+     "guest 5",
+     "guest 6",
+     "guest 7",
+     "guest 8",
+     "guest 9",
+     "guest 10",
+     "guest 11",
+     "guest 12",
+     "guest 13",
+     "guest 14",
+     "guest 15",
+     "guest 16",
+     "guest 17",
+     "guest 18",
+     "guest 19",
+     "guest 20",
+     "guest 21",
+     "guest 22",
+     "guest 23",
+     "guest 24",
+     "guest 25",
+     "guest 26"
+    ],
+    "do": "hop",
+    "height": 0.12,
+    "times": 30,
+    "for": 15,
+    "stagger": 0.07,
+    "squash": 0.4,
+    "when": 0
+   },
+   {
+    "who": [
+     "lady 1",
+     "lady 2",
+     "lady 3",
+     "lady 4",
+     "lady 5",
+     "lady 6",
+     "lady 7",
+     "lady 8",
+     "lady 9",
+     "lady 10",
+     "lady 11",
+     "lady 12",
+     "lady 13",
+     "lady 14",
+     "lady 15",
+     "lady 16",
+     "lady 17",
+     "lady 18",
+     "lady 19",
+     "lady 20",
+     "lady 21",
+     "lady 22"
+    ],
+    "do": "swing",
+    "around": "y",
+    "degrees": 30,
+    "every": 1.6,
+    "start": 0.2
+   },
+   {
+    "who": "girl",
+    "do": "hop",
+    "height": 0.35,
+    "times": 3,
+    "when": 1
+   },
+   {
+    "who": "balloon",
+    "do": "moveTo",
+    "to": [
+     0.6,
+     7,
+     0.4
+    ],
+    "face": false,
+    "when": "girl.ends",
+    "for": 7,
+    "ease": "in"
+   },
+   {
+    "who": "balloon",
+    "do": "swing",
+    "around": "z",
+    "degrees": 9,
+    "every": 1.7
+   }
+  ]
+ },
+ "stage": {
+  "light": {
+   "look": "night"
+  },
+  "cameras": {
+   "all": {
+    "frame": [
+     "stand",
+     "carousel",
+     "top",
+     "girl"
+    ],
+    "orbit": 8,
+    "tilt": 12,
+    "fill": 0.95
+   },
+   "girl": {
+    "frame": [
+     "girl",
+     "balloon"
+    ],
+    "orbit": 20,
+    "tilt": 6,
+    "fill": 0.6
+   },
+   "horses": {
+    "frame": [
+     "carousel",
+     "top"
+    ],
+    "orbit": -15,
+    "tilt": 7,
+    "fill": 0.95
+   },
+   "wheel": {
+    "frame": [
+     "big wheel",
+     "stand"
+    ],
+    "orbit": 30,
+    "tilt": 4,
+    "fill": 0.95
+   }
+  }
+ },
+ "film": {
+  "filter": {
+   "look": "dream",
+   "glow": 0.7,
+   "exposure": 1.25
+  },
+  "fadeIn": 0.8,
+  "shots": [
+   {
+    "camera": "girl",
+    "until": "girl.ends + 1.4"
+   },
+   {
+    "camera": "horses",
+    "for": 3.6,
+    "move": "orbit left",
+    "enter": "dissolve"
+   },
+   {
+    "camera": "wheel",
+    "for": 3.4,
+    "move": "push in",
+    "enter": "dissolve"
+   },
+   {
+    "camera": "all",
+    "move": "pull out",
+    "enter": "dissolve"
+   }
+  ]
+ }
+}

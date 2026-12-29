@@ -14,7 +14,7 @@ import { placed } from './shapes.js';
  * @param {Vec3} at place of the first copy
  * @returns {Vec3}
  */
-export function firstWay({ middle, along }, at) {
+function firstWay({ middle, along }, at) {
   const out = subtract(at, middle);
   const flat = subtract(out, stretch(along, dot(out, along)));
   return dot(flat, flat) > 1e-8 ? unit(flat) : unit(cross(along, Math.abs(along[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));

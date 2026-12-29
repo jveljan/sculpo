@@ -13,7 +13,7 @@ import { complain, inside, number, points, vector, word } from '../base/read.js'
 /** @typedef {{lift: Vec3, extra: Quat, squash: Vec3}} Over what comes on top of that for a moment, so a thing can hop while it walks */
 /** @typedef {{at: Vec3, half: Vec3}} Other another thing, and half of its size */
 /** @typedef {{own: Own, half: Vec3, where: (id: string) => Other}} Seen the thing at the start of a move; where = another thing now, as seen from what this one rides on */
-/** @typedef {{lasts: number, at: (now: {seconds: number, share: number, where: Seen['where'], own: Own}) => Partial<Own & Over>, events?: Record<string, number | undefined>}} Going events: name -> seconds after the start */
+/** @typedef {{lasts: number, body?: boolean, kick?: Vec3, pull?: {towards: string, strength: number}, at: (now: {seconds: number, share: number, where: Seen['where'], own: Own}) => Partial<Own & Over>, events?: Record<string, number | undefined>}} Going events: name -> seconds after the start; body = it is for physics: kick = a speed it gets, pull = another thing is drawn to it as long as it lasts */
 /** @typedef {{needs: string[], read: (given: Fields, place: Place, ids: string[]) => ((seen: Seen) => Going)}} Verb needs = its fields besides who, do, when, for */
 
 const GRAVITY = 9.8;
@@ -47,7 +47,7 @@ const towards = ([x, , z], fallback) => (Math.hypot(x, z) < 1e-5 ? fallback : ar
  * @param {number} share
  * @returns {Quat}
  */
-export function turnBetween(from, to, share) {
+function turnBetween(from, to, share) {
   const near = from[0] * to[0] + from[1] * to[1] + from[2] * to[2] + from[3] * to[3];
   const sign = near < 0 ? -1 : 1;
   const angle = Math.acos(Math.min(1, Math.abs(near)));
@@ -143,6 +143,17 @@ function jumping({ from, to, height, share, soft }) {
   const at = mixVec(from, to, air);
   return { at: [at[0], at[1] + height * 4 * air * (1 - air), at[2]], squash: squashed(1 + 0.22 * soft * Math.abs(1 - 2 * air)) };
 }
+
+/**
+ * A speed in words, or in units per second.
+ * @param {unknown} value
+ * @param {Place} place
+ * @returns {number}
+ */
+const pace = (value, place) => (typeof value === 'number' ? number(value, 4, [0, 100], place) : PACES[word(value, Object.keys(PACES), place)]);
+
+/** @type {Record<string, number>} */
+const PACES = { normal: 4, slow: 1.5, fast: 9 };
 
 /** @type {Record<string, Verb>} */
 export const VERBS = {
@@ -416,6 +427,25 @@ export const VERBS = {
           },
         };
       };
+    },
+  },
+  push: {
+    needs: ['way', 'target', 'speed', 'up'],
+    read: (given, place, ids) => {
+      const target = given.target === undefined ? '' : other(given, 'target', place, ids);
+      if ((given.target === undefined) === (given.way === undefined)) complain(place, 'needs target: "id" to push it towards, or way: [x, y, z]');
+      const [way, speed, up] = [vector(given.way, [0, 0, 1], inside(place, '.way')), pace(given.speed, inside(place, '.speed')), number(given.up, 0, [-100, 100], inside(place, '.up'))];
+      return ({ own, where }) => {
+        const flat = target ? subtract(where(target).at, own.at) : way;
+        return { lasts: 0, body: true, kick: add(stretch(unit(target ? [flat[0], 0, flat[2]] : flat), speed), [0, up, 0]), at: () => ({}) };
+      };
+    },
+  },
+  attract: {
+    needs: ['target', 'strength'],
+    read: (given, place, ids) => {
+      const [towards, strength, lasts] = [other(given, 'target', place, ids), number(given.strength, 1, [-100, 100], inside(place, '.strength')), lasting(given, place, Infinity) ?? Infinity];
+      return () => ({ lasts, body: true, pull: { towards, strength }, at: () => ({}) });
     },
   },
 };

@@ -6,7 +6,7 @@ import { entries } from './part.js';
 /** @typedef {import('../base/read.js').Place} Place */
 /** @typedef {import('./shapes.js').Primitive} Primitive */
 /** @typedef {{color: Vec3, rough: number, metal: number, glow: number}} Material color is linear light, 0..1 */
-/** @typedef {{materials: Record<string, Material>, parts: Record<string, Primitive[]>}} Shapes */
+/** @typedef {{materials: Record<string, Material>, parts: Record<string, Primitive[]>, spots: Record<string, import('./part.js').Spots>}} Shapes */
 
 export const LIMITS = { solids: 64, parts: 64 };
 
@@ -29,12 +29,14 @@ function material(raw, place) {
  * @param {unknown} raw
  * @param {string[]} materials
  * @param {Place} place
- * @returns {Primitive[]}
+ * @returns {{solids: Primitive[], spots: import('./part.js').Spots}}
  */
 function part(raw, materials, place) {
-  const solids = entries(raw, { materials, material: '' }, place);
+  /** @type {import('./part.js').Spots} */
+  const spots = {};
+  const solids = entries(raw, { materials, material: '', spots }, place);
   if (solids.length > LIMITS.solids) complain(place, `at most ${LIMITS.solids} solids, has ${solids.length}${Array.isArray(raw) && raw.length < solids.length ? ' (copies that overlap in a repeat count one by one)' : ''}`);
-  return solids.length > LIMITS.solids ? solids.slice(0, LIMITS.solids).filter(({ op }) => op !== 'open' && op !== 'close') : solids;
+  return { solids, spots };
 }
 
 /**
@@ -43,14 +45,6 @@ function part(raw, materials, place) {
  * @returns {Record<string, Material>}
  */
 const readMaterials = (raw, place) => Object.fromEntries(Object.entries(fields(raw)).map(([name, value]) => [name, material(value, inside(place, `.${name}`))]));
-
-/**
- * @param {unknown} raw
- * @param {string[]} materials
- * @param {Place} place
- * @returns {Record<string, Primitive[]>}
- */
-const readParts = (raw, materials, place) => Object.fromEntries(Object.entries(fields(raw)).slice(0, LIMITS.parts).map(([name, value]) => [name, part(value, materials, inside(place, `.${name}`))]));
 
 /**
  * Check the "shape" section of a scene.
@@ -63,5 +57,6 @@ export function checkShape(raw, place) {
   refuseUnknown(given, ['materials', 'parts'], place);
   if (Object.keys(fields(given.parts)).length > LIMITS.parts) complain(inside(place, '.parts'), `at most ${LIMITS.parts}`);
   const materials = readMaterials(given.materials, inside(place, '.materials'));
-  return { materials, parts: readParts(given.parts, Object.keys(materials), inside(place, '.parts')) };
+  const parts = Object.entries(fields(given.parts)).slice(0, LIMITS.parts).map(([name, value]) => ({ name, ...part(value, Object.keys(materials), inside(place, `.parts.${name}`)) }));
+  return { materials, parts: Object.fromEntries(parts.map(({ name, solids }) => [name, solids])), spots: Object.fromEntries(parts.map(({ name, spots }) => [name, spots])) };
 }

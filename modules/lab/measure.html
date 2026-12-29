@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Sculpo: measure the engines</title></head>
+<body>
+<p>Milliseconds per frame at 1600 x 900, the middle of several runs. Lower is better.</p>
+<pre id="result">Measuring…</pre>
+<script type="module">
+// Draws the same moment many times with the engine in src/ and with both renderers of engine 2, and waits for the graphics chip.
+import * as old from '../../src/index.js';
+import { createRenderer, makeMovie } from '../index.js';
+
+const [WIDTH, HEIGHT, RUNS, FRAMES] = [1600, 900, 5, 12];
+const read = async (path) => (await fetch(path)).json();
+const middle = (list) => list.toSorted((one, other) => one - other)[Math.floor(list.length / 2)];
+const say = (line) => { document.getElementById('result').textContent += `\n${line}`; };
+const measure = (draw, finish) => {
+  draw(0); finish();
+  return middle(Array.from({ length: RUNS }, () => { const began = performance.now(); for (let frame = 0; frame < FRAMES; frame += 1) draw(frame / 60); finish(); return (performance.now() - began) / FRAMES; }));
+};
+const canvas = () => Object.assign(document.createElement('canvas'), { width: WIDTH, height: HEIGHT });
+// The parts and places of a scene of the first engine, without its cues.
+const converted = ({ materials, parts, things, camera = {} }) => {
+  const still = ({ spin, ...thing }) => thing;
+  const placed = things.map((thing) => (thing.repeat ? { ...thing, of: still(thing.of) } : still(thing)));
+  return { shape: { materials, parts }, motion: { things: placed, length: 1 }, stage: { light: { look: 'studio' }, cameras: { main: { look: camera.look ?? [0, 1, 0], distance: camera.distance ?? 8, orbit: camera.orbit ?? 30, tilt: camera.tilt ?? 18, fov: camera.fov ?? 35 } } } };
+};
+const withEngine2 = (raw, kind, second) => {
+  const { movie, errors } = makeMovie(raw);
+  if (!movie) return errors[0];
+  const renderer = createRenderer(canvas());
+  renderer.load(movie, kind); renderer.resize(WIDTH, HEIGHT);
+  while (!renderer.prepare());
+  const took = measure((more) => renderer.draw(second + more, false), renderer.finish);
+  renderer.dispose();
+  return took.toFixed(1);
+};
+const withOld = (raw) => {
+  const { scene } = old.checkScene(raw);
+  const renderer = old.createRenderer(canvas());
+  renderer.load(scene); renderer.resize(WIDTH, HEIGHT);
+  const took = measure((more) => renderer.draw(old.momentAt(scene, more), false), renderer.finish);
+  renderer.dispose();
+  return took.toFixed(1);
+};
+const pause = () => new Promise((resolve) => { setTimeout(resolve, 50); });
+const gl = document.createElement('canvas').getContext('webgl2');
+document.getElementById('result').textContent = gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER);
+say('scene | first engine | engine 2, rays | engine 2, triangles');
+for (const name of ['octopus', 'bicycle', 'ferris', 'temple', 'robot', 'chess']) {
+  const raw = await read(`../../examples/${name}.json`);
+  await pause(); const first = withOld(raw);
+  await pause(); const rays = withEngine2(converted(raw), 'rays', 0);
+  await pause(); say(`${name} | ${first} | ${rays} | ${withEngine2(converted(raw), 'triangles', 0)}`);
+}
+for (const [name, second] of [['dog-drive', 7], ['castle', 3], ['bowling', 2.6], ['fair', 7]]) {
+  const raw = await read(`../examples/${name}.json`);
+  await pause(); const rays = withEngine2(raw, 'rays', second);
+  await pause(); say(`${name} | – | ${rays} | ${withEngine2(raw, 'triangles', second)}`);
+}
+say('done');
+</script>
+</body>
+</html>
